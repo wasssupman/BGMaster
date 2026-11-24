@@ -1,0 +1,832 @@
+{
+ "arena": {
+  "width": 29.0,
+  "depth": 12.0
+ },
+ "camera": {
+  "position": [
+   0,
+   26.0,
+   25.05
+  ],
+  "pitch": 43.8,
+  "halfHeight": 10.6,
+  "halfWidth": 17.8
+ },
+ "props": [
+  {
+   "name": "StreetGround 01",
+   "prefab": "SM_StreetGround",
+   "zone": "Ground",
+   "position": [
+    0,
+    0.0,
+    0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "ArenaFloor 01",
+   "prefab": "SM_ArenaFloor",
+   "zone": "Ground",
+   "position": [
+    0,
+    0.0,
+    0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 01",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "North",
+   "position": [
+    18,
+    0.0,
+    -8.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 02",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "North",
+   "position": [
+    14,
+    0.0,
+    -8.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 03",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "North",
+   "position": [
+    10,
+    0.0,
+    -8.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 04",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "North",
+   "position": [
+    6,
+    0.0,
+    -8.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 05",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "North",
+   "position": [
+    2,
+    0.0,
+    -8.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 06",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "North",
+   "position": [
+    -2,
+    0.0,
+    -8.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 07",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "North",
+   "position": [
+    -6,
+    0.0,
+    -8.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 08",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "North",
+   "position": [
+    -10,
+    0.0,
+    -8.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 09",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "North",
+   "position": [
+    -14,
+    0.0,
+    -8.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 10",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "North",
+   "position": [
+    -18,
+    0.0,
+    -8.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 11",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "West",
+   "position": [
+    17.0,
+    0.0,
+    4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 12",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "East",
+   "position": [
+    -17.0,
+    0.0,
+    4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 13",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "West",
+   "position": [
+    17.0,
+    0.0,
+    0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 14",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "East",
+   "position": [
+    -17.0,
+    0.0,
+    0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 15",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "West",
+   "position": [
+    17.0,
+    0.0,
+    -4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SidewalkBlock 16",
+   "prefab": "SM_SidewalkBlock",
+   "zone": "East",
+   "position": [
+    -17.0,
+    0.0,
+    -4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Facade_A 01",
+   "prefab": "SM_Facade_A",
+   "zone": "North",
+   "position": [
+    16.0,
+    0.0,
+    -10.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Facade_C 01",
+   "prefab": "SM_Facade_C",
+   "zone": "North",
+   "position": [
+    9.6,
+    0.0,
+    -10.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Facade_B 01",
+   "prefab": "SM_Facade_B",
+   "zone": "North",
+   "position": [
+    3.2,
+    0.0,
+    -10.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Facade_D 01",
+   "prefab": "SM_Facade_D",
+   "zone": "North",
+   "position": [
+    -3.2,
+    0.0,
+    -10.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Facade_A 02",
+   "prefab": "SM_Facade_A",
+   "zone": "North",
+   "position": [
+    -9.6,
+    0.0,
+    -10.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Facade_C 02",
+   "prefab": "SM_Facade_C",
+   "zone": "North",
+   "position": [
+    -16.0,
+    0.0,
+    -10.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Exit Arch",
+   "prefab": "SM_ExitArch",
+   "zone": "North",
+   "position": [
+    -0.0,
+    0.15,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Stage 01",
+   "prefab": "SM_Stage",
+   "zone": "North",
+   "position": [
+    10.0,
+    0.15,
+    -8.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SpeakerStack 01",
+   "prefab": "SM_SpeakerStack",
+   "zone": "North",
+   "position": [
+    13.7,
+    0.15,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SpeakerStack 02",
+   "prefab": "SM_SpeakerStack",
+   "zone": "North",
+   "position": [
+    6.3,
+    0.15,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FoodTruck_A 01",
+   "prefab": "SM_FoodTruck_A",
+   "zone": "North",
+   "position": [
+    -6.9,
+    0.15,
+    -8.1
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FoodTruck_B 01",
+   "prefab": "SM_FoodTruck_B",
+   "zone": "North",
+   "position": [
+    -12.6,
+    0.15,
+    -8.2
+   ],
+   "yaw": 4
+  },
+  {
+   "name": "StreetLamp 01",
+   "prefab": "SM_StreetLamp",
+   "zone": "North",
+   "position": [
+    4.4,
+    0.15,
+    -7.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "StreetLamp 02",
+   "prefab": "SM_StreetLamp",
+   "zone": "North",
+   "position": [
+    -4.4,
+    0.15,
+    -7.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BalloonCluster 01",
+   "prefab": "SM_BalloonCluster",
+   "zone": "North",
+   "position": [
+    3.3,
+    0.15,
+    -7.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BalloonCluster 02",
+   "prefab": "SM_BalloonCluster",
+   "zone": "North",
+   "position": [
+    -3.3,
+    0.15,
+    -7.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Bunting 01",
+   "prefab": "SM_Bunting",
+   "zone": "Overhead",
+   "position": [
+    -0.0,
+    5.6,
+    -9.9
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BusShelter 01",
+   "prefab": "SM_BusShelter",
+   "zone": "West",
+   "position": [
+    16.7,
+    0.15,
+    -0.4
+   ],
+   "yaw": -70
+  },
+  {
+   "name": "VendingMachine 01",
+   "prefab": "SM_VendingMachine",
+   "zone": "West",
+   "position": [
+    16.1,
+    0.15,
+    -3.5
+   ],
+   "yaw": -45
+  },
+  {
+   "name": "VendingMachine 02",
+   "prefab": "SM_VendingMachine",
+   "zone": "West",
+   "position": [
+    16.0,
+    0.15,
+    -4.8
+   ],
+   "yaw": -45
+  },
+  {
+   "name": "Bins 01",
+   "prefab": "SM_Bins",
+   "zone": "West",
+   "position": [
+    15.9,
+    0.15,
+    2.4
+   ],
+   "yaw": -45
+  },
+  {
+   "name": "BikeRack 01",
+   "prefab": "SM_BikeRack",
+   "zone": "West",
+   "position": [
+    16.4,
+    0.15,
+    4.5
+   ],
+   "yaw": -70
+  },
+  {
+   "name": "StreetLamp 03",
+   "prefab": "SM_StreetLamp",
+   "zone": "West",
+   "position": [
+    15.4,
+    0.0,
+    6.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "StreetLamp 04",
+   "prefab": "SM_StreetLamp",
+   "zone": "West",
+   "position": [
+    15.4,
+    0.0,
+    -6.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CanopyTent_A 01",
+   "prefab": "SM_CanopyTent_A",
+   "zone": "East",
+   "position": [
+    -16.9,
+    0.0,
+    -3.1
+   ],
+   "yaw": 45
+  },
+  {
+   "name": "CanopyTent_B 01",
+   "prefab": "SM_CanopyTent_B",
+   "zone": "East",
+   "position": [
+    -16.9,
+    0.0,
+    0.9
+   ],
+   "yaw": 45
+  },
+  {
+   "name": "ScooterRow 01",
+   "prefab": "SM_ScooterRow",
+   "zone": "East",
+   "position": [
+    -16.2,
+    0.15,
+    4.2
+   ],
+   "yaw": 70
+  },
+  {
+   "name": "TrafficLight 01",
+   "prefab": "SM_TrafficLight",
+   "zone": "East",
+   "position": [
+    -15.6,
+    0.0,
+    -6.6
+   ],
+   "yaw": 90
+  },
+  {
+   "name": "StreetLamp 05",
+   "prefab": "SM_StreetLamp",
+   "zone": "East",
+   "position": [
+    -15.4,
+    0.0,
+    6.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PicnicSet 01",
+   "prefab": "SM_PicnicSet",
+   "zone": "East",
+   "position": [
+    -16.2,
+    0.0,
+    8.7
+   ],
+   "yaw": 20
+  },
+  {
+   "name": "PicnicSet 02",
+   "prefab": "SM_PicnicSet",
+   "zone": "East",
+   "position": [
+    -12.9,
+    0.0,
+    9.6
+   ],
+   "yaw": -15
+  },
+  {
+   "name": "WaterBarrier 01",
+   "prefab": "SM_WaterBarrier",
+   "zone": "South",
+   "position": [
+    12.6,
+    0.0,
+    7.3
+   ],
+   "yaw": 3
+  },
+  {
+   "name": "WaterBarrier 02",
+   "prefab": "SM_WaterBarrier",
+   "zone": "South",
+   "position": [
+    10.4,
+    0.0,
+    7.3
+   ],
+   "yaw": -2
+  },
+  {
+   "name": "WaterBarrier 03",
+   "prefab": "SM_WaterBarrier",
+   "zone": "South",
+   "position": [
+    -10.4,
+    0.0,
+    7.3
+   ],
+   "yaw": 2
+  },
+  {
+   "name": "WaterBarrier 04",
+   "prefab": "SM_WaterBarrier",
+   "zone": "South",
+   "position": [
+    -12.6,
+    0.0,
+    7.3
+   ],
+   "yaw": -4
+  },
+  {
+   "name": "CrowdBarricade 01",
+   "prefab": "SM_CrowdBarricade",
+   "zone": "South",
+   "position": [
+    7.4,
+    0.0,
+    7.2
+   ],
+   "yaw": -5
+  },
+  {
+   "name": "CrowdBarricade 02",
+   "prefab": "SM_CrowdBarricade",
+   "zone": "South",
+   "position": [
+    -7.4,
+    0.0,
+    7.2
+   ],
+   "yaw": 4
+  },
+  {
+   "name": "TrafficCone 01",
+   "prefab": "SM_TrafficCone",
+   "zone": "South",
+   "position": [
+    5.4,
+    0.0,
+    7.0
+   ],
+   "yaw": -28.19999999999999
+  },
+  {
+   "name": "TrafficCone 02",
+   "prefab": "SM_TrafficCone",
+   "zone": "South",
+   "position": [
+    4.8,
+    0.0,
+    7.6
+   ],
+   "yaw": -38.400000000000006
+  },
+  {
+   "name": "TrafficCone 03",
+   "prefab": "SM_TrafficCone",
+   "zone": "South",
+   "position": [
+    -5.0,
+    0.0,
+    7.1
+   ],
+   "yaw": -25.0
+  },
+  {
+   "name": "TrafficCone 04",
+   "prefab": "SM_TrafficCone",
+   "zone": "South",
+   "position": [
+    -5.6,
+    0.0,
+    7.7
+   ],
+   "yaw": -35.19999999999999
+  },
+  {
+   "name": "TrafficCone 05",
+   "prefab": "SM_TrafficCone",
+   "zone": "South",
+   "position": [
+    0.9,
+    0.0,
+    7.4
+   ],
+   "yaw": -44.7
+  },
+  {
+   "name": "TrafficCone 06",
+   "prefab": "SM_TrafficCone",
+   "zone": "South",
+   "position": [
+    -0.9,
+    0.0,
+    7.4
+   ],
+   "yaw": -15.3
+  },
+  {
+   "name": "Planter 01",
+   "prefab": "SM_Planter",
+   "zone": "South",
+   "position": [
+    2.7,
+    0.0,
+    8.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Planter 02",
+   "prefab": "SM_Planter",
+   "zone": "South",
+   "position": [
+    -2.7,
+    0.0,
+    8.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Bench 01",
+   "prefab": "SM_Bench",
+   "zone": "South",
+   "position": [
+    9.0,
+    0.0,
+    8.8
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "Bench 02",
+   "prefab": "SM_Bench",
+   "zone": "South",
+   "position": [
+    -9.0,
+    0.0,
+    8.8
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "AFrameSign 01",
+   "prefab": "SM_AFrameSign",
+   "zone": "South",
+   "position": [
+    14.2,
+    0.0,
+    7.6
+   ],
+   "yaw": -25
+  },
+  {
+   "name": "AFrameSign 02",
+   "prefab": "SM_AFrameSign",
+   "zone": "South",
+   "position": [
+    -14.0,
+    0.0,
+    7.5
+   ],
+   "yaw": 20
+  },
+  {
+   "name": "Planter 03",
+   "prefab": "SM_Planter",
+   "zone": "South",
+   "position": [
+    16.4,
+    0.0,
+    8.6
+   ],
+   "yaw": -90
+  },
+  {
+   "name": "LitterPatch 01",
+   "prefab": "SM_LitterPatch",
+   "zone": "North",
+   "position": [
+    -9.6,
+    0.0,
+    -6.3
+   ],
+   "yaw": -20
+  },
+  {
+   "name": "LitterPatch 02",
+   "prefab": "SM_LitterPatch",
+   "zone": "North",
+   "position": [
+    10.0,
+    0.0,
+    -6.3
+   ],
+   "yaw": 35
+  },
+  {
+   "name": "LitterPatch 03",
+   "prefab": "SM_LitterPatch",
+   "zone": "East",
+   "position": [
+    -15.6,
+    0.0,
+    6.6
+   ],
+   "yaw": -70
+  },
+  {
+   "name": "BulbString_A 01",
+   "prefab": "SM_BulbString_A",
+   "zone": "Overhead",
+   "position": [
+    15.4,
+    0.0,
+    -0.0
+   ],
+   "yaw": -90
+  },
+  {
+   "name": "BulbString_A 02",
+   "prefab": "SM_BulbString_A",
+   "zone": "Overhead",
+   "position": [
+    -15.5,
+    0.0,
+    -0.0
+   ],
+   "yaw": -90
+  },
+  {
+   "name": "BulbString_B 01",
+   "prefab": "SM_BulbString_B",
+   "zone": "Overhead",
+   "position": [
+    -0.0,
+    4.6,
+    -6.4
+   ],
+   "yaw": -0.0
+  }
+ ]
+}

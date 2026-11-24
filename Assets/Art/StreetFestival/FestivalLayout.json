@@ -1,0 +1,818 @@
+{
+ "arena": {
+  "width": 29.0,
+  "depth": 12.0
+ },
+ "camera": {
+  "position": [
+   0,
+   26.0,
+   25.05
+  ],
+  "pitch": 43.8,
+  "halfHeight": 10.6,
+  "halfWidth": 17.8
+ },
+ "props": [
+  {
+   "name": "StreetGround 01",
+   "prefab": "SM_StreetGround",
+   "position": [
+    0,
+    0.0,
+    0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "ArenaFloor 01",
+   "prefab": "SM_ArenaFloor",
+   "position": [
+    0,
+    0.0,
+    0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Stage 01",
+   "prefab": "SM_Stage",
+   "position": [
+    11.5,
+    0.0,
+    -8.2
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FoodStall_A 01",
+   "prefab": "SM_FoodStall_A",
+   "position": [
+    6.2,
+    0.0,
+    -7.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Exit Gate",
+   "prefab": "SM_FestivalGate",
+   "position": [
+    0,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FoodStall_B 01",
+   "prefab": "SM_FoodStall_B",
+   "position": [
+    -6.2,
+    0.0,
+    -7.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FoodStall_C 01",
+   "prefab": "SM_FoodStall_C",
+   "position": [
+    -9.7,
+    0.0,
+    -7.6
+   ],
+   "yaw": 3
+  },
+  {
+   "name": "FestivalDrum 01",
+   "prefab": "SM_FestivalDrum",
+   "position": [
+    -12.9,
+    0.0,
+    -7.4
+   ],
+   "yaw": 12
+  },
+  {
+   "name": "BannerPole_A 01",
+   "prefab": "SM_BannerPole_A",
+   "position": [
+    14.9,
+    0.0,
+    -6.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BannerPole_B 01",
+   "prefab": "SM_BannerPole_B",
+   "position": [
+    4.15,
+    0.0,
+    -6.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BannerPole_B 02",
+   "prefab": "SM_BannerPole_B",
+   "position": [
+    -4.15,
+    0.0,
+    -6.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BannerPole_A 02",
+   "prefab": "SM_BannerPole_A",
+   "position": [
+    -14.9,
+    0.0,
+    -6.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LanternString_A 01",
+   "prefab": "SM_LanternString_A",
+   "position": [
+    9.525,
+    4.2,
+    -6.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LanternString_A 02",
+   "prefab": "SM_LanternString_A",
+   "position": [
+    -9.525,
+    4.2,
+    -6.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BuntingString_B 01",
+   "prefab": "SM_BuntingString_B",
+   "position": [
+    11.5,
+    4.0,
+    -9.9
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CrateStack 01",
+   "prefab": "SM_CrateStack",
+   "position": [
+    8.4,
+    0.0,
+    -9.3
+   ],
+   "yaw": -8
+  },
+  {
+   "name": "FlowerPot_A 01",
+   "prefab": "SM_FlowerPot_A",
+   "position": [
+    -3.3,
+    0.0,
+    -8.9
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FlowerPot_C 01",
+   "prefab": "SM_FlowerPot_C",
+   "position": [
+    3.3,
+    0.0,
+    -8.9
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Barrel 01",
+   "prefab": "SM_Barrel",
+   "position": [
+    -11.4,
+    0.0,
+    -9.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "ConfettiPatch 01",
+   "prefab": "SM_ConfettiPatch",
+   "position": [
+    0,
+    0.0,
+    -9.2
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Facade_A 01",
+   "prefab": "SM_Facade_A",
+   "position": [
+    18.9,
+    0.0,
+    -10.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Facade_B 01",
+   "prefab": "SM_Facade_B",
+   "position": [
+    12.6,
+    0.0,
+    -10.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Facade_D 01",
+   "prefab": "SM_Facade_D",
+   "position": [
+    6.4,
+    0.0,
+    -10.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Facade_C 01",
+   "prefab": "SM_Facade_C",
+   "position": [
+    -5.9,
+    0.0,
+    -10.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Facade_A 02",
+   "prefab": "SM_Facade_A",
+   "position": [
+    -11.9,
+    0.0,
+    -10.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Facade_B 02",
+   "prefab": "SM_Facade_B",
+   "position": [
+    -18.2,
+    0.0,
+    -10.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LanternString_A 03",
+   "prefab": "SM_LanternString_A",
+   "position": [
+    0,
+    4.6,
+    -12.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BuntingString_B 02",
+   "prefab": "SM_BuntingString_B",
+   "position": [
+    0,
+    4.4,
+    -15.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Facade_C 02",
+   "prefab": "SM_Facade_C",
+   "position": [
+    6.1,
+    0.0,
+    -19.0
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Facade_A 03",
+   "prefab": "SM_Facade_A",
+   "position": [
+    -6.4,
+    0.0,
+    -19.0
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "FortuneTent 01",
+   "prefab": "SM_FortuneTent",
+   "position": [
+    17.4,
+    0.0,
+    -2.9
+   ],
+   "yaw": -38
+  },
+  {
+   "name": "LanternPost 01",
+   "prefab": "SM_LanternPost",
+   "position": [
+    15.35,
+    0.0,
+    -1.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BarrelStack 01",
+   "prefab": "SM_BarrelStack",
+   "position": [
+    16.6,
+    0.0,
+    1.6
+   ],
+   "yaw": -12
+  },
+  {
+   "name": "CrateStack 02",
+   "prefab": "SM_CrateStack",
+   "position": [
+    17.9,
+    0.0,
+    3.9
+   ],
+   "yaw": 20
+  },
+  {
+   "name": "FlowerPot_B 01",
+   "prefab": "SM_FlowerPot_B",
+   "position": [
+    15.45,
+    0.0,
+    -4.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FlowerPot_A 02",
+   "prefab": "SM_FlowerPot_A",
+   "position": [
+    15.45,
+    0.0,
+    3.1
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "TreePlanter 01",
+   "prefab": "SM_TreePlanter",
+   "position": [
+    17.9,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "ConfettiPatch 02",
+   "prefab": "SM_ConfettiPatch",
+   "position": [
+    16.2,
+    0.0,
+    -0.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SignPost 01",
+   "prefab": "SM_SignPost",
+   "position": [
+    15.5,
+    0.0,
+    5.2
+   ],
+   "yaw": -20
+  },
+  {
+   "name": "GameBooth 01",
+   "prefab": "SM_GameBooth",
+   "position": [
+    -17.3,
+    0.0,
+    -2.6
+   ],
+   "yaw": 42
+  },
+  {
+   "name": "LanternPost 02",
+   "prefab": "SM_LanternPost",
+   "position": [
+    -15.35,
+    0.0,
+    0.6
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "FruitCart 01",
+   "prefab": "SM_FruitCart",
+   "position": [
+    -16.8,
+    0.0,
+    2.9
+   ],
+   "yaw": 24
+  },
+  {
+   "name": "Barrel 02",
+   "prefab": "SM_Barrel",
+   "position": [
+    -15.7,
+    0.0,
+    -5.1
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Crate 01",
+   "prefab": "SM_Crate",
+   "position": [
+    -16.4,
+    0.0,
+    -5.5
+   ],
+   "yaw": -18
+  },
+  {
+   "name": "FlowerPot_C 02",
+   "prefab": "SM_FlowerPot_C",
+   "position": [
+    -15.45,
+    0.0,
+    5.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "TreePlanter 02",
+   "prefab": "SM_TreePlanter",
+   "position": [
+    -18.0,
+    0.0,
+    -7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "ConfettiPatch 03",
+   "prefab": "SM_ConfettiPatch",
+   "position": [
+    -16.0,
+    0.0,
+    -0.2
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LanternBollard 01",
+   "prefab": "SM_LanternBollard",
+   "position": [
+    15.2,
+    0.0,
+    6.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LanternBollard 02",
+   "prefab": "SM_LanternBollard",
+   "position": [
+    -15.2,
+    0.0,
+    6.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LowFence 01",
+   "prefab": "SM_LowFence",
+   "position": [
+    13.3,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LowFence 02",
+   "prefab": "SM_LowFence",
+   "position": [
+    -13.3,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LowFence 03",
+   "prefab": "SM_LowFence",
+   "position": [
+    11.3,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LowFence 04",
+   "prefab": "SM_LowFence",
+   "position": [
+    -11.3,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LowFence 05",
+   "prefab": "SM_LowFence",
+   "position": [
+    9.3,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LowFence 06",
+   "prefab": "SM_LowFence",
+   "position": [
+    -9.3,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LowFence 07",
+   "prefab": "SM_LowFence",
+   "position": [
+    7.300000000000001,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LowFence 08",
+   "prefab": "SM_LowFence",
+   "position": [
+    -7.300000000000001,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LowFence 09",
+   "prefab": "SM_LowFence",
+   "position": [
+    5.300000000000001,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LowFence 10",
+   "prefab": "SM_LowFence",
+   "position": [
+    -5.300000000000001,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LowFence 11",
+   "prefab": "SM_LowFence",
+   "position": [
+    3.3000000000000007,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LowFence 12",
+   "prefab": "SM_LowFence",
+   "position": [
+    -3.3000000000000007,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LanternBollard 03",
+   "prefab": "SM_LanternBollard",
+   "position": [
+    2.3,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LanternBollard 04",
+   "prefab": "SM_LanternBollard",
+   "position": [
+    -2.3,
+    0.0,
+    7.05
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Planter 01",
+   "prefab": "SM_Planter",
+   "position": [
+    11.2,
+    0.0,
+    7.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Planter 02",
+   "prefab": "SM_Planter",
+   "position": [
+    5.4,
+    0.0,
+    7.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Planter 03",
+   "prefab": "SM_Planter",
+   "position": [
+    -5.4,
+    0.0,
+    7.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Planter 04",
+   "prefab": "SM_Planter",
+   "position": [
+    -11.2,
+    0.0,
+    7.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Bench 01",
+   "prefab": "SM_Bench",
+   "position": [
+    8.3,
+    0.0,
+    8.25
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "Bench 02",
+   "prefab": "SM_Bench",
+   "position": [
+    -8.3,
+    0.0,
+    8.25
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "FoodTable 01",
+   "prefab": "SM_FoodTable",
+   "position": [
+    11.4,
+    0.0,
+    10.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FoodTable 02",
+   "prefab": "SM_FoodTable",
+   "position": [
+    -10.4,
+    0.0,
+    10.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LanternCluster 01",
+   "prefab": "SM_LanternCluster",
+   "position": [
+    16.3,
+    0.0,
+    9.6
+   ],
+   "yaw": -20
+  },
+  {
+   "name": "LanternCluster 02",
+   "prefab": "SM_LanternCluster",
+   "position": [
+    -16.0,
+    0.0,
+    9.8
+   ],
+   "yaw": 20
+  },
+  {
+   "name": "TreePlanter 03",
+   "prefab": "SM_TreePlanter",
+   "position": [
+    5.8,
+    0.0,
+    11.9
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "TreePlanter 04",
+   "prefab": "SM_TreePlanter",
+   "position": [
+    -6.2,
+    0.0,
+    12.1
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "ConfettiPatch 04",
+   "prefab": "SM_ConfettiPatch",
+   "position": [
+    6.0,
+    0.0,
+    9.2
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "ConfettiPatch 05",
+   "prefab": "SM_ConfettiPatch",
+   "position": [
+    -5.5,
+    0.0,
+    9.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BannerPole_C 01",
+   "prefab": "SM_BannerPole_C",
+   "position": [
+    0,
+    0.0,
+    12.9
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LanternString_B 01",
+   "prefab": "SM_LanternString_B",
+   "position": [
+    9.8,
+    4.2,
+    12.9
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LanternString_B 02",
+   "prefab": "SM_LanternString_B",
+   "position": [
+    -9.8,
+    4.2,
+    12.9
+   ],
+   "yaw": -0.0
+  }
+ ]
+}

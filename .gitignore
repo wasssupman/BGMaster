@@ -136,3 +136,11 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# --- BGMaster project additions ---
+.DS_Store
+*.blend1
+.claude/settings.local.json
+.claude/hooks/.state/
+.omc/state/
+/ProfilerCaptures/
