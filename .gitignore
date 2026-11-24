@@ -144,3 +144,6 @@ crashlytics-build.properties
 .claude/hooks/.state/
 .omc/state/
 /ProfilerCaptures/
+
+# dryforge working documents
+.dryforge/
