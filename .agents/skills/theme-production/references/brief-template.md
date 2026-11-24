@@ -1,7 +1,7 @@
 # Production Brief: <Theme name>
 
 Run under `theme-production`. Each gate is ticked only with its evidence, in the same edit that logs it,
-and with the judge named. Independent reviewers read only what is above `## Gate log`.
+and with the judge named. Independent reviewers read only what is above the gate log heading.
 
 ## Request (user, verbatim)
 
