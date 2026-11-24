@@ -1,0 +1,94 @@
+# Production Brief: <Theme name>
+
+Run under `theme-production`. Each gate is ticked only with its evidence, in the same edit that logs it,
+and with the judge named. Independent reviewers read only what is above `## Gate log`.
+
+## Request (user, verbatim)
+
+> <paste the user's words>
+
+## Scene answers
+
+- **Battle area:** <W> × <D> m (default 29 × 12)
+- **Required props (user ideas):** ...
+- **Exclusions:** ...
+- **Time of day / mood:** ...
+- **References:** <files or "none">
+- **Fixed conditions kept?** <user's answer>
+
+## Hard rules
+
+These are out of the realistic-imagine debate. Only the user changes them.
+
+1. No people.
+2. 1 Blender unit = 1 m = 1 Unity unit.
+3. Fixed 2.5D battle camera: ortho, pitch ~44°, ~50 px/m at 1080p. A point at height h shows ~1.04·h m
+   further north on screen.
+4. South (camera side) props ≤ 1.1 m.
+5. The battle area stays clear for fighters.
+6. Individually built theme props on all four sides.
+7. <each user exclusion, one per line>
+
+## Zone map
+
+The zone map replaces the old per-zone layout table, so height rules live here.
+
+| 구역 | 범위 | 높이 규칙 | 상상 | 허용되는 것 | 근거 |
+|---|---|---|---|---|---|
+| 전투영역 바닥 | | 평평 | 금지(고정) | | |
+| 전투영역 가장자리 | | | | | |
+| 북 | | | | | |
+| 남 | | ≤ 1.1 m | | | |
+| 서 / 동 | | | | | |
+| 머리 위 | | 화면에서 전투영역에 걸치면 안 됨 | | | |
+
+`상상` is exactly one of `금지(고정)`, `금지(합의)`, `허용`.
+
+## Final scene prompt
+
+<agreed by realistic-imagine, approved by the user>
+
+## Concept image
+
+`Renders/concept_<yyyyMMdd-HHmmss>.png`. Or: no image, with the user's words.
+
+Where the image disagrees with the zone map, the zone map wins.
+
+## Brief
+
+- **Type:** environment theme (battle backdrop) built from individual props
+- **Target:** Unity 6 URP, PC; fixed battle camera
+- **Style:** ...
+- **Pivot:** floor contact, base centre; prop front faces Blender -Y
+- **Export:** one FBX per prop (-Z forward, Y up, baked space transform, unit scale), layout JSON, Unity prefabs
+- **Budgets:** per prop S ≤ 150 / M ≤ 600 / L ≤ 1,500 tris; scene ≤ 30,000 tris and ≤ 35,000 GPU verts;
+  per frame target ≤ 120,000 verts
+- **Active skills:** ...
+
+## Gates
+
+- [ ] G0 Scene refinement
+- [ ] G1 Blockout
+- [ ] G2 Props
+- [ ] G3 Dressing and light
+- [ ] G4 Export
+- [ ] G5 Unity
+- [ ] G6 QA
+- [ ] G7 Hand-off
+
+## Gate log
+
+Entry shapes:
+
+```markdown
+- **G0 Scene refinement: PASS (user: "<prompt approval words>"; "<image approval words>")**
+  - **Realistic-imagine (text):** 합의 - ...
+- **G1 Blockout: PASS (user: "<words>")**
+  - **Capture:** `Renders/<file>`
+  - **Realistic-imagine (screen):** 위반 0건 - ...
+- **G3 Dressing and light: PASS (reviewer: SHIP WITH NOTES)**
+- **G4 Export: PASS (measured: FBX check 33/33, scene 9,833 tris)**
+- **G6 QA: PASS (reviewer: SHIP)**
+  - **Visual QA (independent):** SHIP - ...
+  - **Realistic-imagine (screen):** 위반 0건 - ...
+```
