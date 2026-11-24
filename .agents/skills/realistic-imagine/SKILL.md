@@ -23,7 +23,7 @@ never get built.
       prompt; log that you did.
 - [ ] Run up to **3 rounds** (tunable): imaginer proposes → realistic comments → imaginer accepts or
       argues. Pass each side's words to the other **verbatim**, never a summary.
-- [ ] Drop any proposal that breaks a hard rule. Log it as "excluded: breaks hard rule N".
+- [ ] Drop any proposal that breaks a hard rule. Log it as "고정 규칙 위반으로 제외 (rule N)".
 - [ ] Still disagreed after the last round → take imaginer's version and log both opinions.
 - [ ] Write the output into `ArtSource/<Theme>/PRODUCTION.md` (formats below) and the log line.
 - [ ] Screen mode with violations → fix, recapture under a new name, re-run screen mode; at most 3 times

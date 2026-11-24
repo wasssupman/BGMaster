@@ -28,7 +28,8 @@ Turn the user's words into an approved scene before anything is modelled. This i
 - [ ] 4. **Run `realistic-imagine` in text mode.** Write its zone map to `## Zone map`, the agreed prompt to
       `## Final scene prompt`, and the log line.
 - [ ] 5. **User approval 1: the final scene prompt** and the zone map. Change what they ask and show it again.
-      Log `PASS (user: "<their words>")` only when they approve.
+      When they approve, record their words under `## Final scene prompt`. The G0 PASS line is written
+      only at the last step, when the box is ticked.
 - [ ] 6. **Concept image with Codex**, from the approved prompt (see below).
       If Codex cannot be used (quota, error), **ask the user every time**: wait, or go on without an image.
       Record their words under `## Concept image`.

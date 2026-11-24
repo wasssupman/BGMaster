@@ -51,7 +51,7 @@ python3 ArtSource/CityFestival/Source/city_textures.py
 
 1. `Library/FestivalBridge/<명령>.cmd` 빈 파일을 만듭니다.
 2. 에디터가 다시 포커스를 받으면 명령을 처리합니다. 다른 앱으로 갔다가 Unity로 돌아오면 됩니다.
-3. 결과는 에디터 로그에 `[FestivalBridge]`로 시작하는 줄로 나옵니다. 로그 파일 위치는 실행 중인 Unity 프로세스의 `-logFile` 인자를 보면 됩니다.
+3. 결과는 에디터 로그에 `[FestivalBridge]`로 시작하는 줄로 나옵니다. `frames` 결과만은 `[FrameStats]`로 시작합니다. 로그 파일 위치는 실행 중인 Unity 프로세스의 `-logFile` 인자를 보면 됩니다.
 
 | 명령 | 하는 일 |
 |---|---|

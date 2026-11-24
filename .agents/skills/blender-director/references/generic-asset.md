@@ -119,7 +119,7 @@ Output this before executing:
 - Set polycount/texture budgets explicitly
 - Organize collections with `COL_` prefix from start
 - Validate before declaring complete
-- Run the Revision Protocol for every change request after a PASS, however small
+- Run `theme-revision` for every change request after a PASS, however small
 - Get the SHIP verdict from an independent reviewer agent (never self-approve)
 - Coordinate skills; don't try to do everything in one pass
 

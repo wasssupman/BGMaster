@@ -20,9 +20,13 @@ REMINDER = ("This prompt may be a new theme or new scene request. If it is, star
 
 def main():
     try:
-        prompt = (json.load(sys.stdin).get("prompt") or "").strip()
+        data = json.load(sys.stdin)
     except ValueError:
         return 0
+    prompt = data.get("prompt") if isinstance(data, dict) else None
+    if not isinstance(prompt, str):
+        return 0
+    prompt = prompt.strip()
     if not prompt or prompt.startswith(NOT_HUMAN):
         return 0
     low = prompt.lower()

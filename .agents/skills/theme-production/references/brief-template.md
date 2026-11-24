@@ -50,7 +50,7 @@ The zone map replaces the old per-zone layout table, so height rules live here.
 
 ## Concept image
 
-`Renders/concept_<yyyyMMdd-HHmmss>.png`. Or: no image, with the user's words.
+Renders/concept_<yyyyMMdd-HHmmss>.png (cite the real file in backticks once it exists). Or: no image, with the user's words.
 
 Where the image disagrees with the zone map, the zone map wins.
 
