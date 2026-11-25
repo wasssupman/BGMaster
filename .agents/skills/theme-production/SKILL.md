@@ -49,7 +49,7 @@ metadata:
 - No measuring script. These are judged by eye:
   - south height ≤ 1.1 m
   - nothing in or touching the arena
-  - overhead pieces not projecting onto the arena (a point at height h shows ~1.04·h m further north)
+  - overhead pieces not projecting onto the arena (a point at height h shows ~0.9·h m further north at screen centre, up to ~1.45·h at the top edge (perspective))
   - props sunk into or floating above the ground
   - hanging pieces at odd heights
 - The eyes are the realistic-imagine agents at G1 and G6, `qa-reviewer` at G3 and G6, and the user at G1.

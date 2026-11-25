@@ -22,7 +22,7 @@ Judge only from the evidence. Be strict and specific. You are read-only.
 - **Zone map:** nothing in a `금지` zone without a real-world reason to be there.
 - **Hard rules:** e.g. no people, south ≤ 1.1 m.
 - **The five usual misses:**
-  1. an overhead piece projecting onto the arena (a point at height h shows ~1.04·h m further north)
+  1. an overhead piece projecting onto the arena (a point at height h shows ~0.9·h m further north at screen centre, up to ~1.45·h at the top edge (perspective))
   2. anything on the south side over 1.1 m
   3. a structure touching the arena line
   4. a prop sunk into or floating above the ground

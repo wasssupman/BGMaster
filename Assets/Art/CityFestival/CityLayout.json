@@ -7,11 +7,11 @@
   "position": [
    0,
    26.0,
-   25.05
+   23.2
   ],
-  "pitch": 43.8,
-  "halfHeight": 10.6,
-  "halfWidth": 17.8
+  "pitch": 48.0,
+  "fov": 27.0,
+  "projection": "perspective"
  },
  "props": [
   {

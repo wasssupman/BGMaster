@@ -10896,8 +10896,8 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 200
-  field of view: 60
-  orthographic: 1
+  field of view: 27
+  orthographic: 0
   orthographic size: 10.6
   m_Depth: 0
   m_CullingMask:
@@ -11019,8 +11019,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1735061928}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.92788243, z: -0.37287298, w: 0}
-  m_LocalPosition: {x: 0, y: 26, z: 25.05}
+  m_LocalRotation: {x: 0, y: 0.9135455, z: -0.40673664, w: 0}
+  m_LocalPosition: {x: 0, y: 26, z: 23.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11207,7 +11207,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 40
+    FieldOfView: 27
     OrthographicSize: 10.6
     NearClipPlane: 0.1
     FarClipPlane: 200
@@ -11234,8 +11234,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1827080965}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.92788243, z: -0.37287298, w: 0}
-  m_LocalPosition: {x: 0, y: 26, z: 25.05}
+  m_LocalRotation: {x: 0, y: 0.9135455, z: -0.40673664, w: 0}
+  m_LocalPosition: {x: 0, y: 26, z: 23.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

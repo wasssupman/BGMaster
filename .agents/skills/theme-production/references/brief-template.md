@@ -22,8 +22,10 @@ These are out of the realistic-imagine debate. Only the user changes them.
 
 1. No people.
 2. 1 Blender unit = 1 m = 1 Unity unit.
-3. Fixed 2.5D battle camera: ortho, pitch ~44°, ~50 px/m at 1080p. A point at height h shows ~1.04·h m
-   further north on screen.
+3. Fixed battle camera `BattleCameraDefaults` (Assets/Art/Themes): perspective, vertical FOV 27°, 48° down, at
+   (0, 26, 23.2); ~64 px/m at the arena centre at 1080p. It sees ground only to about x ±15 m at the arena's
+   middle, so the West / East strips are narrow on screen. A point at height h shows ~0.9·h m further north at
+   screen centre, up to ~1.45·h at the top edge.
 4. South (camera side) props ≤ 1.1 m.
 5. The battle area stays clear for fighters.
 6. Individually built theme props on all four sides.

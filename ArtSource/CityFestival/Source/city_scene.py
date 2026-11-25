@@ -286,6 +286,6 @@ def export():
                             position=[-e["x"], e["z"], -e["y"]], yaw=-e["yaw"]))
     with open(LAYOUT_OUT, "w") as f:
         json.dump(dict(arena=dict(width=29.0, depth=12.0),
-                       camera=dict(position=[0, 26.0, 25.05], pitch=43.8, halfHeight=10.6, halfWidth=17.8),
+                       camera=dict(position=[0, 26.0, 23.2], pitch=48.0, fov=27.0, projection="perspective"),
                        props=records), f, indent=1)
     print("exported", len(lib), "props,", len(records), "placements")

@@ -259,13 +259,14 @@ def place_layout(masters):
 def setup_camera_and_world(res=(1920, 1080), pct=60):
     sc = bpy.context.scene
     cam_data = bpy.data.cameras.new("CAM_Battle")
-    cam_data.type = "ORTHO"
-    aspect = res[0] / res[1]
-    cam_data.ortho_scale = 2 * 10.6 * aspect
+    # same as Unity BattleCameraDefaults: perspective, vertical FOV 27, 48 deg down, Unity (0, 26, 23.2)
+    cam_data.type = "PERSP"
+    cam_data.sensor_fit = "VERTICAL"
+    cam_data.angle_y = math.radians(27.0)
     cam_data.clip_start, cam_data.clip_end = 0.1, 200
     cam = bpy.data.objects.new("CAM_Battle", cam_data)
-    cam.location = (0, -25.05, 26.0)
-    cam.rotation_euler = (math.radians(46.2), 0, 0)
+    cam.location = (0, -23.2, 26.0)
+    cam.rotation_euler = (math.radians(42.0), 0, 0)
     sc.collection.objects.link(cam)
     sc.camera = cam
     sun_d = bpy.data.lights.new("LGT_Dusk", "SUN")
@@ -358,7 +359,7 @@ def export(masters, records):
             mesh_smooth_type="OFF", use_tspace=False, colors_type="LINEAR", add_leaf_bones=False, bake_anim=False,
             path_mode="STRIP", embed_textures=False, use_custom_props=False)
     with open(LAYOUT_OUT, "w") as f:
-        json.dump(dict(arena=dict(width=29.0, depth=12.0), camera=dict(position=[0, 26.0, 25.05], pitch=43.8, halfHeight=10.6, halfWidth=17.8),
+        json.dump(dict(arena=dict(width=29.0, depth=12.0), camera=dict(position=[0, 26.0, 23.2], pitch=48.0, fov=27.0, projection="perspective"),
                        props=records), f, indent=1)
     print("exported", len(masters), "props,", len(records), "placements")
 

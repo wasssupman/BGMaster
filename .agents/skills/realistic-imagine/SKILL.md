@@ -75,7 +75,7 @@ A violation list. For each item:
 - **disposition:** 고침 / 남음 / 보고
 
 Both agents also check the five misses that eyes skipped before:
-1. an overhead piece projecting onto the arena on screen (a point at height h shows ~1.04·h m further north)
+1. an overhead piece projecting onto the arena on screen (a point at height h shows ~0.9·h m further north at screen centre, up to ~1.45·h at the top edge (perspective))
 2. something on the south side taller than 1.1 m
 3. a structure touching the arena line
 4. a prop sunk into or floating above the ground

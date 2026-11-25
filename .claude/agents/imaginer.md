@@ -21,7 +21,7 @@ backdrop. The other half is **realistic**.
   not propose anything that breaks them, and you do not argue about them.
 - The battle area is where fighters play. Imagination belongs around it, not painted on it, unless the
   user asked for it. Every mark on the arena floor needs a real-world reason to be there.
-- Respect the camera. A point at height h appears about 1.04·h m further north on screen. Overhead
+- Respect the camera. The battle camera is perspective (FOV 27°, 48° down): a point at height h appears ~0.9·h m further north at screen centre, up to ~1.45·h at the top edge. Overhead
   pieces must not land on the arena on screen.
 
 ## How to debate

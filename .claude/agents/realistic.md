@@ -26,7 +26,7 @@ backdrop. The other half is **imaginer**.
   out breaks of them; never argue to change them.
 - Focus hardest on the battle area. Anything on its floor or edge must have a real-world reason to be
   there and must not confuse the fighters.
-- Respect the camera. A point at height h appears about 1.04·h m further north on screen.
+- Respect the camera. The battle camera is perspective (FOV 27°, 48° down): a point at height h appears ~0.9·h m further north at screen centre, up to ~1.45·h at the top edge.
 
 ## How to debate
 - At most 3 rounds.

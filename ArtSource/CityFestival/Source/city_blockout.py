@@ -93,11 +93,13 @@ def camera(c):
         cam = bpy.data.objects.new("CAM_Battle", cd)
         c.objects.link(cam)
     cd = cam.data
-    cd.type = "ORTHO"
-    cd.ortho_scale = 2 * 10.6 * 16 / 9                 # same framing as the Unity battle camera
+    # same as Unity BattleCameraDefaults: perspective, vertical FOV 27, 48 deg down, Unity (0, 26, 23.2)
+    cd.type = "PERSP"
+    cd.sensor_fit = "VERTICAL"
+    cd.angle_y = math.radians(27.0)
     cd.clip_start, cd.clip_end = 0.1, 200
-    cam.location = (0, -25.05, 26.0)
-    cam.rotation_euler = (math.radians(46.2), 0, 0)
+    cam.location = (0, -23.2, 26.0)
+    cam.rotation_euler = (math.radians(42.0), 0, 0)
     bpy.context.scene.camera = cam
     return cam
 

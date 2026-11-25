@@ -1,12 +1,13 @@
 """City Festival layout: battle area in the centre, theme props on all four sides (user's standing rule).
 
 Blender axes: +X right, +Y back of the scene (top of screen), -Y toward the camera. Battle area x -14.5..14.5,
-y -6..6. The battle camera (ortho half-height 10.6, pitch 43.8 deg) sees ground x -17.8..17.8, so the West and
-East strips beyond the arena are only ~3 m wide. Props there turn 45-70 deg toward the arena: at +-90 their
+y -6..6. The layout was made for the old ortho camera (half-height 10.6, pitch 43.8 deg, ground x -17.8..17.8); since
+2026-11-25 the battle camera is perspective (BattleCameraDefaults: FOV 27, 48 deg down), which sees ground only
+to about x +-15 at the arena's middle, so the West and East strips are mostly off screen. Props there turn 45-70 deg toward the arena: at +-90 their
 front would be edge-on to the camera (only the side shows), diagonally it faces both the arena and the camera.
 South is the camera side: nothing there may rise above 1.1 m except the two corner lamps that carry the
-side bulb strings. Nothing overhead may cross the arena on screen: at this pitch a point at height h shows
-~1.04*h m further north, so the front bulb string (revision 2) moved to the West / East edges. Each entry: put(prop, x, y, yaw_deg, z, zone). FOOTPRINT is the blockout box (w, d, h) of a prop
+side bulb strings. Nothing overhead may cross the arena on screen: a point at height h shows ~0.9*h m further
+north at screen centre, up to ~1.45*h at the top edge, so the front bulb string (revision 2) moved to the West / East edges. Each entry: put(prop, x, y, yaw_deg, z, zone). FOOTPRINT is the blockout box (w, d, h) of a prop
 before rotation, used until the real prop exists.
 """
 FOOTPRINT = {

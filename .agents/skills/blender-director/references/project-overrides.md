@@ -7,6 +7,7 @@ These project conventions win over the generic pack: blender-director, its refer
 | Viewport screenshot | `get_viewport_screenshot` | the Blender MCP `look` tool, plus scene renders through the battle camera |
 | Unity format | GLB/GLTF preferred | one **FBX per prop**: `-Z` forward, `Y` up, baked space transform, unit scale 1 |
 | Scale | varies | 1 Blender unit = 1 m = 1 Unity unit |
+| Battle camera | per asset | one shared perspective camera, `Assets/Art/Themes/BattleCameraDefaults.cs`: FOV 27° (vertical), 48° down, at Unity (0, 26, 23.2) = Blender `CAM_Battle` (0, -23.2, 26), rot X 42°. New scenes get it from the builder; bridge `camdefaults` re-applies it to the battle scenes |
 | Prop budget | standard prop 5k-15k / 500-2k tris | S ≤ 150, M ≤ 600, L ≤ 1,500 tris; facade/stage/truck ≤ 2,000 |
 | Scene budget | none | ≤ 30,000 tris and ≤ 35,000 Unity GPU verts; per frame target ≤ 120,000 verts (bridge `frames`) |
 | Collections | three different templates | `COL_<Theme>` with `COL_Reference`, `COL_Blockout`, `COL_Geo` (`_North/_South/_West/_East/_Overhead/_Ground`), `COL_PropLibrary`, `COL_Lights`, `COL_Cameras` |

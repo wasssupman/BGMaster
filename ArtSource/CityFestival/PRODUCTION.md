@@ -4,7 +4,7 @@ Directed by `blender-director`. Every phase below is a gate: it is ticked only w
 and the skill that owns it is loaded before the phase starts.
 
 **Type:** environment theme (battle backdrop) built from individual props
-**Target:** Unity 6 URP game, PC; fixed 2.5D battle camera (ortho half-height 10.6, pitch 43.8 deg, ~50 px/m at 1080p)
+**Target:** Unity 6 URP game, PC; fixed battle camera, since revision 3 the shared perspective `BattleCameraDefaults` (vertical FOV 27 deg, 48 deg down, at (0, 26, 23.2), ~64 px/m at the arena centre); built with the old ortho camera (half-height 10.6, pitch 43.8 deg, ~50 px/m)
 **Style:** stylized NPR (Cult of the Lamb / Hades 2 read: chunky silhouettes, painted swatches, cel bands, ink outline)
 **Theme:** a downtown intersection closed for a night market / block party at blue hour. No people.
 **Scale:** 1 Blender unit = 1 m = 1 Unity unit. Battle area 29 x 12 m, centred on the origin.
@@ -19,7 +19,7 @@ and the skill that owns it is loaded before the phase starts.
 | South (camera side) | road closure | low only (<= 1.1 m) so the arena stays readable | water-filled barriers, traffic cones, crowd barricades, low planters, A-frame signs, benches, picnic tables without parasols (south-east corner) |
 | West | sidewalk corner | medium | bus shelter, vending machines, bike rack + bikes, bins, merch canopy, street lamp |
 | East | food court | medium | canopy food tents, traffic-light pole with banners, scooter row in a parking bay |
-| Overhead | festival dressing | above 3.2 m, never across the arena on screen (a point at height h shows ~1.04 h m further north) | bulb strings along the West / East lamps and across the storefronts, pennant bunting, balloon clusters |
+| Overhead | festival dressing | above 3.2 m, never across the arena on screen (a point at height h shows ~0.9 h m further north at screen centre, up to ~1.45 h at the top edge) | bulb strings along the West / East lamps and across the storefronts, pennant bunting, balloon clusters |
 | Arena floor | closed intersection | flat | plain asphalt, white boundary line, worn yellow lane dashes, manholes, confetti, curb ring (mural and crosswalks removed in revision 1) |
 
 ## Budgets (ref: polycount-budgets.md, tightened for this camera; see memory festival-geometry-budget)
@@ -281,3 +281,10 @@ and the skill that owns it is loaded before the phase starts.
     - **Minor regressions:** the side strings' wire cuts vertically through the bus shelter roof and the east tent canopies; confetti on the south road outside the arena (SE); a two-tone band on the stage deck.
     - **Blockers / majors:** none.
     - **Open, for the user:** whether to run a revision 3 for the lamp shadow, the bike tyres and the side-string routing.
+- **Revision 3 (user): "모든씬의 카메라와 앞으로 만들 카메라세팅도 기본값으로 너허둬" - the camera the user set by hand in the Street Festival scene becomes the default for every battle scene.**
+  - **Changes:** battle camera ortho (half-height 10.6, pitch 43.8 deg, at (0, 26, 25.05)) → perspective, vertical FOV 27 deg, 48 deg down, at (0, 26, 23.2). One source: `Assets/Art/Themes/BattleCameraDefaults.cs`; `ThemeSceneBuilder` builds with it; the editor bridge command `camdefaults` applied it to the City / Street Festival and Apricot Harbor plaza scenes (Main Camera + Cinemachine camera, Brain on, scenes saved). Blender `CAM_Battle` (`city_blockout.py`) and the layout JSON camera block follow it.
+  - **Effect on this theme:** the arena now spans almost the full frame width; the West / East strips and the outer storefronts are mostly off screen.
+  - **Before:** `Renders/unity_view_20261124-121034.png` (last capture with the old camera; the first bridge before-captures came out black and were deleted)
+  - **After:** `Renders/camera_after_CityFestival_20261125-105331.png`
+  - **Docs updated:** brief target line and overhead rule (projection now ~0.9 h at screen centre, ~1.45 h at the top edge), `city_layout.py` docstring, brief template hard rule 3, project-overrides, realistic-imagine / theme-production / qa-reviewer / imaginer / realistic camera notes.
+  - **Verification skipped (user instruction):** "캡처만 남기고 검수는 생략"

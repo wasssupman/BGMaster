@@ -349,17 +349,15 @@ public static class ThemeSceneBuilder
             rimGo.transform.rotation = Quaternion.LookRotation(t.RimDirection.normalized, Vector3.up);
         }
 
-        // camera: same framing contract as the Apricot Harbor plaza
+        // camera: the shared perspective battle camera (BattleCameraDefaults); the Cinemachine camera below matches it
         var camGo = new GameObject("Main Camera");
         camGo.tag = "MainCamera";
         var cam = camGo.AddComponent<Camera>();
-        cam.orthographic = true;
+        BattleCameraDefaults.ApplyTo(cam);
         cam.orthographicSize = 10.6f;
-        cam.nearClipPlane = .1f; cam.farClipPlane = 200f;
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = t.Background;
         cam.allowHDR = true;
-        camGo.transform.SetPositionAndRotation(new Vector3(0, 26f, 25.05f), new Quaternion(0, .92788243f, -.37287298f, 0));
         var camData = camGo.AddComponent<UniversalAdditionalCameraData>();
         camData.renderPostProcessing = true;
         camData.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
@@ -371,11 +369,8 @@ public static class ThemeSceneBuilder
         so.ApplyModifiedPropertiesWithoutUndo();
 
         var vcamGo = new GameObject("Battle overview");
-        vcamGo.transform.SetPositionAndRotation(camGo.transform.position, camGo.transform.rotation);
         var vcam = vcamGo.AddComponent<CinemachineCamera>();
-        var lens = vcam.Lens;
-        lens.OrthographicSize = 10.6f; lens.NearClipPlane = .1f; lens.FarClipPlane = 200f;
-        vcam.Lens = lens;
+        BattleCameraDefaults.ApplyTo(vcam);
         var framing = vcamGo.AddComponent<PlazaCameraFraming>();
         var fso = new SerializedObject(framing);
         fso.FindProperty("output").objectReferenceValue = cam;
@@ -540,6 +535,14 @@ public static class ThemeSceneBuilder
             Render(t, cam, path.Replace(".png", "_nopost.png"), 960, 540);
             data.renderPostProcessing = true;
         }
+    }
+
+    // 1920x1080 still of a camera as the game shows it (used by the editor bridge for before/after evidence)
+    public static void CaptureCamera(Camera cam, string path)
+    {
+        var t = new Theme { Key = "camera" };
+        Render(t, cam, null, 1920, 1080);     // warm-up frame (depth/normal history)
+        Render(t, cam, path, 1920, 1080);
     }
 
     static void Render(Theme t, Camera cam, string path, int W, int H)
