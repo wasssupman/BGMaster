@@ -18,6 +18,8 @@ using UnityEngine.SceneManagement;
 public static class ThemeSceneBuilder
 {
     public struct LightSpec { public Color color; public float range, intensity; }
+    public struct ExtraMaterial { public string mat, tex; public TextureWrapMode wrap; public bool glow; }
+    static bool Has(string s) => !string.IsNullOrEmpty(s);
 
     public sealed class Theme
     {
@@ -43,6 +45,11 @@ public static class ThemeSceneBuilder
         public HashSet<string> NoShadow = new();
         public string[] BoundsLog = Array.Empty<string>();
         public string ArenaName = "Battle Area 29 x 12", KeyLightName = "Key Light", PostName = "Post";
+        // optional: materials with their own texture (props with real UVs instead of palette cells, e.g. the
+        // steampunk landmarks). Each gets Festival Cel with _PaletteCells = 0 (or Festival Glow), the theme's cel
+        // tints, and is remapped by name on FBX import. Null / empty = none (the older themes build exactly as before).
+        // PlazaMat/PlazaTex and StreetMat/StreetTex may also be left null when the theme has no such floor.
+        public ExtraMaterial[] ExtraMaterials;
         string PropsDir => Root + "/Props";
         string PrefabDir => Root + "/Prefabs";
         string TexDir => Root + "/Textures";
@@ -110,8 +117,10 @@ public static class ThemeSceneBuilder
     static void ConfigureTextures(Theme t)
     {
         Tex(t, t.ColorsTex, TextureWrapMode.Clamp, 2048, 1);
-        Tex(t, t.PlazaTex, TextureWrapMode.Clamp, 4096, 4);
-        Tex(t, t.StreetTex, TextureWrapMode.Repeat, 1024, 4);
+        if (Has(t.PlazaTex)) Tex(t, t.PlazaTex, TextureWrapMode.Clamp, 4096, 4);
+        if (Has(t.StreetTex)) Tex(t, t.StreetTex, TextureWrapMode.Repeat, 1024, 4);
+        foreach (var x in t.ExtraMaterials ?? Array.Empty<ExtraMaterial>())
+            Tex(t, x.tex, x.wrap, 1024, 4);
     }
 
     static void Tex(Theme t, string name, TextureWrapMode wrap, int max, int aniso)
@@ -140,10 +149,12 @@ public static class ThemeSceneBuilder
         {
             [t.ColorsMat] = Mat(t, t.ColorsMat, cel, colors),
             [t.GlowMat] = Mat(t, t.GlowMat, glow, colors),
-            [t.PlazaMat] = Mat(t, t.PlazaMat, cel, Load(t.PlazaTex)),
-            [t.StreetMat] = Mat(t, t.StreetMat, cel, Load(t.StreetTex)),
         };
-        foreach (var n in new[] { t.ColorsMat, t.PlazaMat, t.StreetMat })
+        if (Has(t.PlazaMat)) result[t.PlazaMat] = Mat(t, t.PlazaMat, cel, Load(t.PlazaTex));
+        if (Has(t.StreetMat)) result[t.StreetMat] = Mat(t, t.StreetMat, cel, Load(t.StreetTex));
+        var extras = t.ExtraMaterials ?? Array.Empty<ExtraMaterial>();
+        foreach (var x in extras) result[x.mat] = Mat(t, x.mat, x.glow ? glow : cel, Load(x.tex));
+        foreach (var n in new[] { t.ColorsMat, t.PlazaMat, t.StreetMat }.Concat(extras.Where(x => !x.glow).Select(x => x.mat)).Where(Has))
         {
             var m = result[n];
             m.SetColor("_Shade", t.Shade);
@@ -155,8 +166,11 @@ public static class ThemeSceneBuilder
             m.SetTextureScale("_BaseMap", Vector2.one);
             m.SetTextureOffset("_BaseMap", Vector2.zero);
         }
-        result[t.GlowMat].SetFloat("_Glow", t.Glow);
-        result[t.GlowMat].SetFloat("_Flicker", t.Flicker);
+        foreach (var n in new[] { t.GlowMat }.Concat(extras.Where(x => x.glow).Select(x => x.mat)))
+        {
+            result[n].SetFloat("_Glow", t.Glow);
+            result[n].SetFloat("_Flicker", t.Flicker);
+        }
         if (!string.IsNullOrEmpty(t.GlowSoftMat))
         {
             var soft = Mat(t, t.GlowSoftMat, glow, colors);
@@ -168,7 +182,7 @@ public static class ThemeSceneBuilder
             soft.SetShaderPassEnabled("DepthNormals", false);
             result[t.GlowSoftMat] = soft;
         }
-        foreach (var n in new[] { t.ColorsMat, t.GlowMat, t.PlazaMat, t.StreetMat })
+        foreach (var n in new[] { t.ColorsMat, t.GlowMat, t.PlazaMat, t.StreetMat }.Concat(extras.Select(x => x.mat)).Where(Has))
         {
             result[n].SetFloat("_SwayAmount", .10f);
             result[n].SetFloat("_FlutterAmount", .06f);
@@ -208,7 +222,8 @@ public static class ThemeSceneBuilder
     // ------------------------------------------------------------------ models
     static void ConfigureModels(Theme t, Dictionary<string, Material> mats)
     {
-        var remapped = new[] { t.ColorsMat, t.GlowMat, t.PlazaMat, t.StreetMat, t.GlowSoftMat }.Where(n => !string.IsNullOrEmpty(n));
+        var remapped = new[] { t.ColorsMat, t.GlowMat, t.PlazaMat, t.StreetMat, t.GlowSoftMat }
+            .Concat((t.ExtraMaterials ?? Array.Empty<ExtraMaterial>()).Select(x => x.mat)).Where(Has);
         foreach (var path in Directory.GetFiles(t.Props, "*.fbx"))
         {
             var mi = (ModelImporter)AssetImporter.GetAtPath(path.Replace('\\', '/'));

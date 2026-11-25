@@ -1,0 +1,24 @@
+Use your image generation tool to create ONE concept art image. Do not write any code.
+STYLE REFERENCE IMAGE (attached; also at `ArtSource/ApricotHarbor/UnityView.png`): a frame from our own game. Match its rendering style closely — it is the main style reference. Use it ONLY for style, not for content or layout.
+After the image is generated, copy the resulting PNG to `ArtSource/Steampunk/Renders/concept_20261125-140210.png`
+(create the folder if needed) and reply with only the saved path.
+
+Image brief:
+- Original game environment concept art for a 2.5D action combat arena. Wide landscape 16:9 (largest landscape size available).
+- Camera: fixed high front camera looking down about 48 degrees, mild perspective, looking straight at the long side of the arena (arena edges parallel to the image edges, no diagonal rotation).
+- Setting: a steampunk airship dock on top of an iron tower, high above a sea of clouds. Late afternoon, warm brass sunlight from the lower-left of the image (south-south-west), sun fairly high (about 35-40 degrees), long soft shadows falling toward the top of the image, soft steam. NO people, NO characters, NO animals, NO text, NO letters, NO numbers, NO UI, NO logos, NO stencils.
+- Center: a wide rectangular timber deck about 29 wide by 12 deep (about 2.4 : 1). This is the combat floor and must stay completely CLEAR. Only these flat details are allowed on it: planks running left-right, and sparse, evenly spaced rows of bolt heads crossing the planks. Nothing else: no painted motifs, no patterns, no markings, no iron plates, no stains, no rails, no hatches, no gears, no shadow stripes. Its edges are only changes of material (top: meets an iron apron; left/right: meets iron machine bases; bottom: planks continue to the deck edge) - no uniform picture-frame border.
+- Top of the image (behind the arena): a riveted iron mooring apron with bollards, capstans, and low caged lamps on a railing with a gap for the gangway. A gas pipe runs along the apron and rises over the gangway on a small pipe bridge; a hose climbs to a fill valve on the airship belly. A long boat-hull-shaped wooden gondola with brass propellers on outriggers at its two ends is moored alongside; a short brass exhaust at its stern vents steam sideways into open air. The patched canvas envelope with brass ribs hangs low over the apron and shows only as a big curved band cut off by the top edge of the image. A brass dock crane jib reaches in from the right edge and lowers a netted load onto the apron beside the gangway. Beyond, BELOW deck level: glowing sunset cloud sea, small brass gas buoys on tethers floating just above the clouds, a distant airship seen from above.
+- Top-left corner: a big riveted boiler house with glowing amber sight-glass tubes, pressure gauges with tick marks only, a bundle of steam whistles, low riveted gas tanks; its tall stack and a lattice mooring tower with vertical pennants are cut off by the top corner; a tall gas lamp.
+- Top-right corner: a cargo yard with crate stacks, barrels, a winch, a hand cart, a cargo-lift cage, the crane base with an exposed slewing gear, a wind vane and cup anemometer mast with vertical pennants, a tall gas lamp.
+- Bottom of the image (camera side): ONLY LOW props, all below hip height, so the arena floor stays fully visible: an open iron railing with wide-spaced posts topped by small caged lanterns, sand ballast bags and a tool chest in front, a fire hose reel by the railing. Past it a thin deck edge over an open riveted truss with clouds showing through below.
+- Nothing hangs over the central deck; no ropes, wires or bunting crossing the sky over the arena or the bottom of the image.
+- Style (most important): it must look like an in-game screenshot of a real-time 3D cartoon game, matching the attached reference frame, NOT a detailed hand-painted illustration.
+  - Shapes: big, simple, chunky low-poly masses with visible flat facets and exaggerated proportions. Small details (rivets, bolts, wood grain) are painted on the textures, not modelled; keep the silhouettes clean and uncluttered.
+  - Outlines: dark navy ink outlines of uneven, hand-drawn width around shapes.
+  - Shading: 2-3 flat cel-shading bands per surface; shadows are cool blue / violet, never black; flat colour per facet.
+  - Textures: broad painted colour areas with visible brush strokes, no fine noise, no photoreal detail.
+  - Colour: saturated but soft — brass, copper and amber lamp glow contrasted with verdigris teal-green, cream highlights, sky-blue bounce light.
+  - Sky and clouds: brush-painted cumulus clouds like the reference, in late-afternoon peach and lavender.
+  - Mood reference: The Dragon Prince (cel-shaded 3D animation, soft rim light, painterly fantasy backgrounds).
+- Every prop must be clearly separated and readable, because this image will be used as the reference to model each prop individually in 3D.

@@ -1,0 +1,1360 @@
+{
+ "arena": {
+  "width": 29.0,
+  "depth": 12.0
+ },
+ "camera": {
+  "position": [
+   0,
+   26.0,
+   23.2
+  ],
+  "pitch": 48.0,
+  "fov": 27.0,
+  "projection": "perspective"
+ },
+ "props": [
+  {
+   "name": "DeckFloor 01",
+   "prefab": "SM_DeckFloor",
+   "zone": "Ground",
+   "position": [
+    0,
+    0.0,
+    0.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Apron 01",
+   "prefab": "SM_Apron",
+   "zone": "Ground",
+   "position": [
+    0,
+    0.0,
+    -7.9
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "MachineBase 01",
+   "prefab": "SM_MachineBase",
+   "zone": "Ground",
+   "position": [
+    19.65,
+    0.0,
+    -0.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "MachineBase 02",
+   "prefab": "SM_MachineBase",
+   "zone": "Ground",
+   "position": [
+    -19.65,
+    0.0,
+    -0.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "TowerPlinth 01",
+   "prefab": "SM_TowerPlinth",
+   "zone": "Ground",
+   "position": [
+    19.65,
+    0.0,
+    -10.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "DeckEdgeTruss 01",
+   "prefab": "SM_DeckEdgeTruss",
+   "zone": "Ground",
+   "position": [
+    0,
+    -4.0,
+    7.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CloudSea 01",
+   "prefab": "SM_CloudSea",
+   "zone": "Ground",
+   "position": [
+    0,
+    -28.0,
+    0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Gondola 01",
+   "prefab": "SM_Gondola",
+   "zone": "North",
+   "position": [
+    1.5,
+    0.0,
+    -10.65
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Propeller 01",
+   "prefab": "SM_Propeller",
+   "zone": "North",
+   "position": [
+    11.6,
+    0.2,
+    -10.65
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Propeller 02",
+   "prefab": "SM_Propeller",
+   "zone": "North",
+   "position": [
+    -8.6,
+    0.2,
+    -10.65
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "StemExhaust 01",
+   "prefab": "SM_StemExhaust",
+   "zone": "Overhead",
+   "position": [
+    10.6,
+    2.5,
+    -9.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Envelope 01",
+   "prefab": "SM_Envelope",
+   "zone": "Overhead",
+   "position": [
+    1.0,
+    3.6,
+    -11.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Gangway 01",
+   "prefab": "SM_Gangway",
+   "zone": "North",
+   "position": [
+    -0.0,
+    0.0,
+    -9.15
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GasTankRack 01",
+   "prefab": "SM_GasTankRack",
+   "zone": "North",
+   "position": [
+    13.9,
+    0.0,
+    -7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GasPipe 01",
+   "prefab": "SM_GasPipe",
+   "zone": "North",
+   "position": [
+    7.05,
+    0.0,
+    -8.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GasPipeLink 01",
+   "prefab": "SM_GasPipeLink",
+   "zone": "North",
+   "position": [
+    12.8,
+    0.0,
+    -8.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PipeBridgeLeg 01",
+   "prefab": "SM_PipeBridgeLeg",
+   "zone": "North",
+   "position": [
+    1.35,
+    0.0,
+    -8.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PipeBridgeLeg 02",
+   "prefab": "SM_PipeBridgeLeg",
+   "zone": "North",
+   "position": [
+    -1.35,
+    0.0,
+    -8.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PipeBridgeBeam 01",
+   "prefab": "SM_PipeBridgeBeam",
+   "zone": "Overhead",
+   "position": [
+    -0.0,
+    2.1,
+    -8.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FillHose 01",
+   "prefab": "SM_FillHose",
+   "zone": "Overhead",
+   "position": [
+    -1.35,
+    2.81,
+    -8.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Bollard 01",
+   "prefab": "SM_Bollard",
+   "zone": "North",
+   "position": [
+    11.0,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Bollard 02",
+   "prefab": "SM_Bollard",
+   "zone": "North",
+   "position": [
+    5.5,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Bollard 03",
+   "prefab": "SM_Bollard",
+   "zone": "North",
+   "position": [
+    -5.5,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Bollard 04",
+   "prefab": "SM_Bollard",
+   "zone": "North",
+   "position": [
+    -9.5,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Capstan 01",
+   "prefab": "SM_Capstan",
+   "zone": "North",
+   "position": [
+    8.5,
+    0.0,
+    -7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Capstan 02",
+   "prefab": "SM_Capstan",
+   "zone": "North",
+   "position": [
+    -3.6,
+    0.0,
+    -7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "NorthRailing 01",
+   "prefab": "SM_NorthRailing",
+   "zone": "North",
+   "position": [
+    8.25,
+    0.0,
+    -8.95
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "NorthRailing 02",
+   "prefab": "SM_NorthRailing",
+   "zone": "North",
+   "position": [
+    -8.25,
+    0.0,
+    -8.95
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CagedLampLow 01",
+   "prefab": "SM_CagedLampLow",
+   "zone": "North",
+   "position": [
+    12.0,
+    0.0,
+    -8.95
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CagedLampLow 02",
+   "prefab": "SM_CagedLampLow",
+   "zone": "North",
+   "position": [
+    6.0,
+    0.0,
+    -8.95
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CagedLampLow 03",
+   "prefab": "SM_CagedLampLow",
+   "zone": "North",
+   "position": [
+    -6.0,
+    0.0,
+    -8.95
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CagedLampLow 04",
+   "prefab": "SM_CagedLampLow",
+   "zone": "North",
+   "position": [
+    -12.0,
+    0.0,
+    -8.95
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CraneJib 01",
+   "prefab": "SM_CraneJib",
+   "zone": "Overhead",
+   "position": [
+    -14.3,
+    3.6,
+    -8.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CraneLoad 01",
+   "prefab": "SM_CraneLoad",
+   "zone": "Overhead",
+   "position": [
+    -12.0,
+    2.0,
+    -8.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CraneHookLine 01",
+   "prefab": "SM_CraneHookLine",
+   "zone": "Overhead",
+   "position": [
+    -12.0,
+    3.5,
+    -8.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "MooringLines 01",
+   "prefab": "SM_MooringLines",
+   "zone": "Overhead",
+   "position": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SteamExhaust 01",
+   "prefab": "SM_SteamExhaust",
+   "zone": "Overhead",
+   "position": [
+    11.0,
+    3.0,
+    -9.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SteamStack 01",
+   "prefab": "SM_SteamStack",
+   "zone": "Overhead",
+   "position": [
+    17.2,
+    14.0,
+    -8.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GasBuoy 01",
+   "prefab": "SM_GasBuoy",
+   "zone": "Background",
+   "position": [
+    -11.4,
+    -2.5,
+    -14.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GasBuoy 02",
+   "prefab": "SM_GasBuoy",
+   "zone": "Background",
+   "position": [
+    -12.4,
+    -3.0,
+    -15.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GasBuoy 03",
+   "prefab": "SM_GasBuoy",
+   "zone": "Background",
+   "position": [
+    -13.8,
+    -2.8,
+    -16.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "DistantAirship 01",
+   "prefab": "SM_DistantAirship",
+   "zone": "Background",
+   "position": [
+    24.0,
+    -18.0,
+    -38.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BoilerHouse 01",
+   "prefab": "SM_BoilerHouse",
+   "zone": "West",
+   "position": [
+    18.4,
+    0.0,
+    -6.4
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "BoilerStack 01",
+   "prefab": "SM_BoilerStack",
+   "zone": "West",
+   "position": [
+    17.2,
+    0.0,
+    -8.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BoilerFront 01",
+   "prefab": "SM_BoilerFront",
+   "zone": "West",
+   "position": [
+    15.85,
+    0.0,
+    -5.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "MooringTower 01",
+   "prefab": "SM_MooringTower",
+   "zone": "West",
+   "position": [
+    17.0,
+    0.0,
+    -10.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "TallGasLamp 01",
+   "prefab": "SM_TallGasLamp",
+   "zone": "West",
+   "position": [
+    15.5,
+    0.0,
+    -6.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CraneBase 01",
+   "prefab": "SM_CraneBase",
+   "zone": "East",
+   "position": [
+    -16.6,
+    0.0,
+    -8.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CraneWorkLamp 01",
+   "prefab": "SM_CraneWorkLamp",
+   "zone": "Overhead",
+   "position": [
+    -15.6,
+    3.0,
+    -7.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CrateStack 01",
+   "prefab": "SM_CrateStack",
+   "zone": "East",
+   "position": [
+    -16.4,
+    0.0,
+    -5.3
+   ],
+   "yaw": -8
+  },
+  {
+   "name": "Crate 01",
+   "prefab": "SM_Crate",
+   "zone": "East",
+   "position": [
+    -18.0,
+    0.0,
+    -6.2
+   ],
+   "yaw": 12
+  },
+  {
+   "name": "Barrels 01",
+   "prefab": "SM_Barrels",
+   "zone": "East",
+   "position": [
+    -16.2,
+    0.0,
+    -3.7
+   ],
+   "yaw": 20
+  },
+  {
+   "name": "Winch 01",
+   "prefab": "SM_Winch",
+   "zone": "East",
+   "position": [
+    -16.1,
+    0.0,
+    -2.4
+   ],
+   "yaw": 30
+  },
+  {
+   "name": "HandCart 01",
+   "prefab": "SM_HandCart",
+   "zone": "North",
+   "position": [
+    -13.4,
+    0.0,
+    -7.6
+   ],
+   "yaw": 10
+  },
+  {
+   "name": "LiftCage 01",
+   "prefab": "SM_LiftCage",
+   "zone": "East",
+   "position": [
+    -18.6,
+    0.0,
+    -4.2
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "WindMast 01",
+   "prefab": "SM_WindMast",
+   "zone": "East",
+   "position": [
+    -15.6,
+    0.0,
+    -6.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SouthRailing 01",
+   "prefab": "SM_SouthRailing",
+   "zone": "South",
+   "position": [
+    6.6,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SouthRailing 02",
+   "prefab": "SM_SouthRailing",
+   "zone": "South",
+   "position": [
+    -6.6,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PneumaticTube 01",
+   "prefab": "SM_PneumaticTube",
+   "zone": "South",
+   "position": [
+    6.6,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PneumaticTube 02",
+   "prefab": "SM_PneumaticTube",
+   "zone": "South",
+   "position": [
+    -6.6,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "RailLantern 01",
+   "prefab": "SM_RailLantern",
+   "zone": "South",
+   "position": [
+    12.0,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "RailLantern 02",
+   "prefab": "SM_RailLantern",
+   "zone": "South",
+   "position": [
+    8.0,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "RailLantern 03",
+   "prefab": "SM_RailLantern",
+   "zone": "South",
+   "position": [
+    4.0,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "RailLantern 04",
+   "prefab": "SM_RailLantern",
+   "zone": "South",
+   "position": [
+    -0.0,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "RailLantern 05",
+   "prefab": "SM_RailLantern",
+   "zone": "South",
+   "position": [
+    -4.0,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "RailLantern 06",
+   "prefab": "SM_RailLantern",
+   "zone": "South",
+   "position": [
+    -8.0,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "RailLantern 07",
+   "prefab": "SM_RailLantern",
+   "zone": "South",
+   "position": [
+    -12.0,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "RailPost 01",
+   "prefab": "SM_RailPost",
+   "zone": "South",
+   "position": [
+    10.0,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "RailPost 02",
+   "prefab": "SM_RailPost",
+   "zone": "South",
+   "position": [
+    6.0,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "RailPost 03",
+   "prefab": "SM_RailPost",
+   "zone": "South",
+   "position": [
+    2.0,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "RailPost 04",
+   "prefab": "SM_RailPost",
+   "zone": "South",
+   "position": [
+    -2.0,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "RailPost 05",
+   "prefab": "SM_RailPost",
+   "zone": "South",
+   "position": [
+    -6.0,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "RailPost 06",
+   "prefab": "SM_RailPost",
+   "zone": "South",
+   "position": [
+    -10.0,
+    0.0,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BallastBags 01",
+   "prefab": "SM_BallastBags",
+   "zone": "South",
+   "position": [
+    9.8,
+    0.0,
+    7.17
+   ],
+   "yaw": -4
+  },
+  {
+   "name": "BallastBags 02",
+   "prefab": "SM_BallastBags",
+   "zone": "South",
+   "position": [
+    -3.2,
+    0.0,
+    7.17
+   ],
+   "yaw": 6
+  },
+  {
+   "name": "ToolChest 01",
+   "prefab": "SM_ToolChest",
+   "zone": "South",
+   "position": [
+    5.6,
+    0.0,
+    7.1
+   ],
+   "yaw": 3
+  },
+  {
+   "name": "HoseReel 01",
+   "prefab": "SM_HoseReel",
+   "zone": "South",
+   "position": [
+    -7.0,
+    0.0,
+    7.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Governor 01",
+   "prefab": "SM_Governor",
+   "zone": "North",
+   "position": [
+    13.9,
+    2.5,
+    -7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GovernorSpin 01",
+   "prefab": "SM_GovernorSpin",
+   "zone": "Overhead",
+   "position": [
+    13.9,
+    2.95,
+    -7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GasGlass 01",
+   "prefab": "SM_GasGlass",
+   "zone": "North",
+   "position": [
+    10.4,
+    0.0,
+    -8.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GasGlass 02",
+   "prefab": "SM_GasGlass",
+   "zone": "North",
+   "position": [
+    7.0,
+    0.0,
+    -8.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GasGlass 03",
+   "prefab": "SM_GasGlass",
+   "zone": "North",
+   "position": [
+    3.9,
+    0.0,
+    -8.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GasGlassV 01",
+   "prefab": "SM_GasGlassV",
+   "zone": "North",
+   "position": [
+    1.35,
+    0.0,
+    -8.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GasGlassV 02",
+   "prefab": "SM_GasGlassV",
+   "zone": "North",
+   "position": [
+    -1.35,
+    0.0,
+    -8.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BridgeDial 01",
+   "prefab": "SM_BridgeDial",
+   "zone": "Overhead",
+   "position": [
+    -0.0,
+    2.5,
+    -8.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "DialNeedle 01",
+   "prefab": "SM_DialNeedle",
+   "zone": "Overhead",
+   "position": [
+    -0.0,
+    3.021,
+    -8.441
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FlowMeter 01",
+   "prefab": "SM_FlowMeter",
+   "zone": "Overhead",
+   "position": [
+    -1.35,
+    2.46,
+    -8.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FlowPaddle 01",
+   "prefab": "SM_FlowPaddle",
+   "zone": "Overhead",
+   "position": [
+    -1.35,
+    2.635,
+    -8.55
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "ArmillaryRod 01",
+   "prefab": "SM_ArmillaryRod",
+   "zone": "Overhead",
+   "position": [
+    4.0,
+    3.0,
+    -8.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "ArmillaryRing1 01",
+   "prefab": "SM_ArmillaryRing1",
+   "zone": "Overhead",
+   "position": [
+    4.0,
+    3.0,
+    -8.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "ArmillaryRing2 01",
+   "prefab": "SM_ArmillaryRing2",
+   "zone": "Overhead",
+   "position": [
+    4.0,
+    3.0,
+    -8.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "ArmillaryRing3 01",
+   "prefab": "SM_ArmillaryRing3",
+   "zone": "Overhead",
+   "position": [
+    4.0,
+    3.0,
+    -8.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GondolaDrive 01",
+   "prefab": "SM_GondolaDrive",
+   "zone": "North",
+   "position": [
+    1.5,
+    0.0,
+    -10.65
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GondolaGear 01",
+   "prefab": "SM_GondolaGear",
+   "zone": "North",
+   "position": [
+    8.0,
+    2.05,
+    -9.205
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GondolaPinion 01",
+   "prefab": "SM_GondolaPinion",
+   "zone": "North",
+   "position": [
+    8.58,
+    2.05,
+    -9.205
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GondolaGear 02",
+   "prefab": "SM_GondolaGear",
+   "zone": "North",
+   "position": [
+    5.85,
+    2.05,
+    -9.205
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GondolaPinion 02",
+   "prefab": "SM_GondolaPinion",
+   "zone": "North",
+   "position": [
+    5.27,
+    2.05,
+    -9.205
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GondolaGear 03",
+   "prefab": "SM_GondolaGear",
+   "zone": "North",
+   "position": [
+    -4.5,
+    2.05,
+    -9.205
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "GondolaPinion 03",
+   "prefab": "SM_GondolaPinion",
+   "zone": "North",
+   "position": [
+    -3.92,
+    2.05,
+    -9.205
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PropellerBlades 01",
+   "prefab": "SM_PropellerBlades",
+   "zone": "North",
+   "position": [
+    11.55,
+    1.3,
+    -10.65
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PropellerBlades 02",
+   "prefab": "SM_PropellerBlades",
+   "zone": "North",
+   "position": [
+    -8.65,
+    1.3,
+    -10.65
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CapstanFlywheel 01",
+   "prefab": "SM_CapstanFlywheel",
+   "zone": "North",
+   "position": [
+    8.5,
+    1.05,
+    -7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CapstanFlywheel 02",
+   "prefab": "SM_CapstanFlywheel",
+   "zone": "North",
+   "position": [
+    -3.6,
+    1.05,
+    -7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "EnvelopeLantern 01",
+   "prefab": "SM_EnvelopeLantern",
+   "zone": "Overhead",
+   "position": [
+    7.0,
+    2.9,
+    -8.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "EnvelopeLantern 02",
+   "prefab": "SM_EnvelopeLantern",
+   "zone": "Overhead",
+   "position": [
+    2.4,
+    2.9,
+    -7.9
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "EnvelopeLantern 03",
+   "prefab": "SM_EnvelopeLantern",
+   "zone": "Overhead",
+   "position": [
+    -2.2,
+    2.9,
+    -7.9
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "EnvelopeLantern 04",
+   "prefab": "SM_EnvelopeLantern",
+   "zone": "Overhead",
+   "position": [
+    -6.6,
+    2.9,
+    -8.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SignalLamp 01",
+   "prefab": "SM_SignalLamp",
+   "zone": "West",
+   "position": [
+    15.2,
+    2.6,
+    -9.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SemaphoreMast 01",
+   "prefab": "SM_SemaphoreMast",
+   "zone": "West",
+   "position": [
+    15.3,
+    0.0,
+    -9.2
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SemaphoreArm 01",
+   "prefab": "SM_SemaphoreArm",
+   "zone": "West",
+   "position": [
+    15.3,
+    2.95,
+    -9.13
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SemaphoreArm 02",
+   "prefab": "SM_SemaphoreArm",
+   "zone": "West",
+   "position": [
+    15.3,
+    2.3,
+    -9.13
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CalliopePuff 01",
+   "prefab": "SM_CalliopePuff",
+   "zone": "West",
+   "position": [
+    15.53,
+    1.6360000000000001,
+    -5.082
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CalliopePuff 02",
+   "prefab": "SM_CalliopePuff",
+   "zone": "West",
+   "position": [
+    15.53,
+    1.802,
+    -5.214
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CalliopePuff 03",
+   "prefab": "SM_CalliopePuff",
+   "zone": "West",
+   "position": [
+    15.53,
+    1.968,
+    -5.346
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CraneBigGear 01",
+   "prefab": "SM_CraneBigGear",
+   "zone": "East",
+   "position": [
+    -16.1,
+    1.3,
+    -6.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "WindVane 01",
+   "prefab": "SM_WindVane",
+   "zone": "East",
+   "position": [
+    -15.6,
+    2.75,
+    -6.5
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "TubeReceiver 01",
+   "prefab": "SM_TubeReceiver",
+   "zone": "South",
+   "position": [
+    11.0,
+    0.0,
+    7.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "TubeReceiver 02",
+   "prefab": "SM_TubeReceiver",
+   "zone": "South",
+   "position": [
+    -11.0,
+    0.0,
+    7.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "TubeCapsule 01",
+   "prefab": "SM_TubeCapsule",
+   "zone": "South",
+   "position": [
+    10.6,
+    0.75,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "TubeCapsule 02",
+   "prefab": "SM_TubeCapsule",
+   "zone": "South",
+   "position": [
+    -10.6,
+    0.75,
+    7.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Telegraph 01",
+   "prefab": "SM_Telegraph",
+   "zone": "South",
+   "position": [
+    1.0,
+    0.0,
+    7.59
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "TelegraphLever 01",
+   "prefab": "SM_TelegraphLever",
+   "zone": "South",
+   "position": [
+    0.76,
+    0.66,
+    7.59
+   ],
+   "yaw": -0.0
+  }
+ ]
+}
