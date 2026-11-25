@@ -67,9 +67,10 @@ def build():
     lib = coll("COL_PropLibrary", bpy.data.collections["COL_CityFestival"])
     wipe(lib)
     M, Y = mats(), yaws()
+    south = fest_kit.south_props(city_layout.L)
     rows, total = [], 0
     for name, fn in city_props.PROPS.items():
-        ob = fn().build(lib, M, Y.get(name))
+        ob = fn().build(lib, M, Y.get(name), keep_back=name in south)
         tris = sum(len(p.vertices) - 2 for p in ob.data.polygons)
         tier = city_props.TIERS.get(name)
         budget = city_props.BUDGET.get(tier)

@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 for m in ("fest_palette", "fest_kit", "fest_props"):
     sys.modules.pop(m, None)
-import fest_props  # noqa: E402
+import fest_kit, fest_props  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 TEX = os.path.join(ROOT, "Assets", "Art", "StreetFestival", "Textures")
@@ -210,10 +210,11 @@ def build_props(mats):
     yaws = {}
     for e in L:  # faces no placement can show (camera or sun) are dropped per prop
         yaws.setdefault(e["prop"], []).append(e["yaw"])
+    south = fest_kit.south_props(L)
     for name, fn in fest_props.PROPS.items():
         p = fn()
         p.mats = [m if m in mats else m for m in p.mats]
-        ob = p.build(lib, mats, yaws.get(name))
+        ob = p.build(lib, mats, yaws.get(name), keep_back=name in south)
         masters[name] = ob
     lib.hide_render = True
     lib.hide_viewport = True

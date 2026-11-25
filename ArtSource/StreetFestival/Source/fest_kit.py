@@ -13,8 +13,11 @@ pitch ~44 deg), about 50 px per metre at 1080p. Detail below ~2 px is not modell
   * bevels thinner than MIN_BEVEL are skipped (a 2.5 cm chamfer is one pixel, but quadruples a box's vertices);
   * round parts get their segment count from their radius (see segs_for);
   * tiny spheres become an octahedron / icosahedron;
-  * build() deletes faces that neither the camera nor the dusk sun can face (TO_CAMERA / TO_SUN) at any of
-    the yaws the layout places the prop at (+-YAW_SLACK); with no yaws given only the always-hidden ones go.
+  * build() deletes faces that no battle camera in the whole allowed range (CAM_PITCH, perspective, any point
+    on screen) and not the dusk sun (TO_SUN) can face, at any of the yaws the layout places the prop at
+    (+-YAW_SLACK). So the cull does not change when the camera angle is tuned inside that range: what goes is
+    the back (north-facing sides) and the undersides. keep_back=True (props in the south strip, which a steep
+    camera sees from the north) keeps the back too. With no yaws given, every yaw counts.
 
 Vertex sharing (Unity duplicates a vertex wherever its normal or UV differs):
   * every part gets ONE uv per swatch: a point inside its palette cell whose position inside the cell is the
@@ -24,6 +27,7 @@ Vertex sharing (Unity duplicates a vertex wherever its normal or UV differs):
     face normal from screen-space derivatives. Smooth parts keep alpha = 1 and real hard edges above SMOOTH_ANGLE.
 """
 import bpy, bmesh, math, os, random
+import numpy as np
 from contextlib import contextmanager
 from mathutils import Vector, Matrix, Euler
 
@@ -32,7 +36,12 @@ MARGIN = 14.0 / CELL_PX          # in cell units
 INNER = 1.0 - 2.0 * MARGIN
 METERS_PER_CELL = 2.2            # texel scale: one swatch spans 2.2 m before shrinking to fit
 MIN_BEVEL = 0.04                 # metres; thinner chamfers are under 2 px from the battle camera
-TO_CAMERA = Vector((0.0, -0.7218, 0.6921))                 # battle camera (pitch 43.8 deg), Blender axes
+# Battle camera range the cull must hold for (user, 2026-11-25): 2.5D top-down from the south (-Y), pitch
+# 30-90 deg, perspective. Half view angles: FOV 27 at 16:9 is 23 x 13.5 deg; a little margin on top.
+CAM_PITCH = (30.0, 90.0)
+CAM_HALF_FOV = (25.0, 15.0)      # horizontal, vertical, degrees
+BACK_RAY = 0.15                  # see Prop._view_dirs
+ARENA_SOUTH_Y = -6.0            # battle area y -6..6; a prop placed south of it keeps its back (keep_back)
 TO_SUN = Vector((-0.42, -0.62, 0.66)).normalized()         # StreetFestivalBuilder "Dusk Light", Blender axes
 YAW_SLACK = 15.0                 # degrees a placed prop may still be turned without showing a hole
 KEEP_HIDDEN = os.environ.get("FEST_KEEP_HIDDEN") == "1"  # measurement switch: export without the hidden-face cull
@@ -373,22 +382,43 @@ class Prop:
 
     # ------------------------------------------------------------------ output
     @staticmethod
-    def _seen(n, yaws):
-        """Can the camera or the sun face this prop-space normal at any of the yaws (deg) it is placed at?"""
+    def _view_dirs(keep_back):
+        """World unit vectors from the scene toward the battle camera: every pitch in CAM_PITCH, every edge and
+        centre point of the screen, plus the sun. Without keep_back the rays that come from the north or from
+        nearly straight overhead (less than BACK_RAY toward the south) are left out: from there a steep camera
+        sees north-facing sides only edge-on, or looks back at props low on screen. That is the back. The margin
+        also covers the +-YAW_SLACK turn of a placed prop, which tips a back face slightly toward a sideways ray."""
+        th, tv = (math.tan(math.radians(a)) for a in CAM_HALF_FOV)
+        out = [np.array(TO_SUN)]
+        for p in np.radians(np.linspace(*CAM_PITCH, 13)):
+            fwd = np.array((0.0, math.cos(p), -math.sin(p)))      # camera south of the scene, looking north and down
+            up = np.array((0.0, math.sin(p), math.cos(p)))
+            for s in np.linspace(-1, 1, 5):
+                for t in np.linspace(-1, 1, 5):
+                    ray = fwd + s * th * np.array((1.0, 0, 0)) + t * tv * up
+                    d = -ray / np.linalg.norm(ray)
+                    if keep_back or d[1] < -BACK_RAY:
+                        out.append(d)
+        return np.array(out)
+
+    @classmethod
+    def _seen_mask(cls, normals, yaws, keep_back):
+        """Per prop-space face normal: can a battle camera in range, or the sun, face it at a placed yaw (deg)?
+        Faces pointing up at all are always kept (a top-down camera sees them)."""
         eps = 0.03
-        if not yaws:  # unknown placement: drop only what no yaw can show (mostly undersides)
-            nxy = math.hypot(n.x, n.y)
-            return any(nxy * math.hypot(d.x, d.y) + n.z * d.z > -eps for d in (TO_CAMERA, TO_SUN))
-        for yaw in yaws:
+        yaws = yaws or range(0, 360, 15)                          # unknown placement: every yaw counts
+        dirs = cls._view_dirs(keep_back)
+        local = []
+        for yaw in set(yaws):
             for k in range(-2, 3):
                 a = math.radians(yaw + k * YAW_SLACK / 2)
                 c, s = math.cos(a), math.sin(a)
-                w = Vector((n.x * c - n.y * s, n.x * s + n.y * c, n.z))
-                if w.dot(TO_CAMERA) > -eps or w.dot(TO_SUN) > -eps:
-                    return True
-        return False
+                rz = np.array(((c, -s, 0.0), (s, c, 0.0), (0.0, 0.0, 1.0)))
+                local.append(dirs @ rz)                           # n . (Rz^T d) == (Rz n) . d
+        local = np.concatenate(local)
+        return ((normals @ local.T) > -eps).any(axis=1) | (normals[:, 2] > eps)
 
-    def build(self, collection, mats, yaws=None):
+    def build(self, collection, mats, yaws=None, keep_back=False):
         bm = self.bm
         bm.normal_update()
         hard = math.radians(SMOOTH_ANGLE)
@@ -409,7 +439,11 @@ class Prop:
         tmp.attributes["lid"].data.foreach_get("value", ids)
         full = {i: tuple(c.vector) for i, c in zip(ids, tmp.corner_normals)}
         bpy.data.meshes.remove(tmp)
-        hidden = [] if KEEP_HIDDEN else [f for f in bm.faces if not self._seen(f.normal, yaws)]
+        hidden = []
+        if not KEEP_HIDDEN and len(bm.faces):
+            faces = list(bm.faces)
+            seen = self._seen_mask(np.array([tuple(f.normal) for f in faces]), yaws, keep_back)
+            hidden = [f for f, ok in zip(faces, seen) if not ok]
         bmesh.ops.delete(bm, geom=hidden, context="FACES_ONLY")
         bmesh.ops.delete(bm, geom=[e for e in bm.edges if not e.link_faces], context="EDGES")   # no loose edges
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
@@ -449,6 +483,11 @@ class Prop:
             e.parent = ob
             collection.objects.link(e)
         return ob
+
+
+def south_props(layout):
+    """Names of the props with at least one instance in the south strip (they are built with keep_back)."""
+    return {e["prop"] for e in layout if e["y"] < ARENA_SOUTH_Y}
 
 
 def _area(pts):
