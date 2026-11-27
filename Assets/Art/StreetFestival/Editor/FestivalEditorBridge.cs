@@ -22,8 +22,9 @@ using UnityEngine.SceneManagement;
 //   celparity : Theme Cel parity check of the open theme scene: two captures as it is (their difference is the
 //           frame-to-frame noise), then one with every Festival Cel material switched to Theme Cel in memory, into
 //           Renders/celparity_<a1|a2|b>_<scene>_<stamp>.png; the shaders are restored, nothing saved
-//   steamcelapply : ThemeSceneBuilder.RefreshMaterials(SteampunkBuilder.Theme) - writes the theme's shader choice and
-//           material values to its material assets; the scene file is not touched
+//   steamcelapply | citycelapply | streetcelapply : ThemeSceneBuilder.RefreshMaterials(<theme>) - writes the theme's
+//           shader choice and material values to its material assets; the scene file is not touched
+//   scenedirty : log whether the open scenes have unsaved changes
 //   camdump : log the open scene's cameras (Camera, CinemachineBrain, CinemachineCamera lens, framing) and the Scene view camera
 //   harborbefore | harborafter : leave Play mode, snapshot both harbor scenes (HarborMeshTools.Snapshot);
 //   harborafter applies the shared-vertex import settings first. Ends with the harbor scene open.
@@ -424,6 +425,16 @@ static class FestivalEditorBridge
                     break;
                 case "steamcelapply":
                     if (!EditorApplication.isPlaying) ThemeSceneBuilder.RefreshMaterials(SteampunkBuilder.Theme);
+                    break;
+                case "citycelapply":
+                    if (!EditorApplication.isPlaying) ThemeSceneBuilder.RefreshMaterials(CityFestivalBuilder.Theme);
+                    break;
+                case "streetcelapply":
+                    if (!EditorApplication.isPlaying) ThemeSceneBuilder.RefreshMaterials(StreetFestivalBuilder.Theme);
+                    break;
+                case "scenedirty":
+                    for (int si = 0; si < SceneManager.sceneCount; si++)
+                        Debug.Log($"[FestivalBridge] scenedirty {SceneManager.GetSceneAt(si).path} dirty={SceneManager.GetSceneAt(si).isDirty}");
                     break;
                 case "camdump":
                     LogCameras();

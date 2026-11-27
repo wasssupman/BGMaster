@@ -38,7 +38,7 @@ and the skill that owns it is loaded before the phase starts.
 - **Materials:**
   - Props: 2 (CityColors cel, CityGlow neon/bulbs).
   - Ground: 2 (plaza, street).
-  - Shared shaders: Festival Cel / Glow / Particle; post: HarborInk (silhouette 2.65 px at 1080p, same as every theme; was 3.0 until Revision 5).
+  - Shared shaders: Theme Cel (since Revision 6; Festival Cel before, same picture) / Festival Glow / Particle; post: HarborInk (silhouette 2.65 px at 1080p, same as every theme; was 3.0 until Revision 5).
 
 ## Active skills (pipeline order) and what each one owns
 1. blender-director: brief, routing, gates, final sign-off
@@ -311,3 +311,12 @@ and the skill that owns it is loaded before the phase starts.
     - 기존 항목(둘 다): 서쪽 바닥 x 55-165, y 650-725의 검은 자국이 구멍이나 기름처럼 읽힘. realistic이 고칠 가치가 가장 크다고 봄.
     - realistic 의견: 차선 점선 양 끝이 갑자기 끊김, 출구 아치 뒤가 가게 벽, 고깔이 흩어져 있음, 낮은 화분이 화분으로 안 읽힘.
     - imaginer: 이 브리프에 `## Zone map`과 `## Hard rules`가 없어 가장자리 판정이 약하다고 지적. 브리프에 있는 머리 위 장식이 화면에 보이지 않음.
+- **Revision 6 (user): "ㄱㄱ" - move this theme to the shared cel shader (Uber plan, `docs/style-improvement-plan.md` section 4), with no change to the picture.**
+  - **Changes:** `CityFestivalBuilder.cs`: `CelShader = "BGMaster/Theme Cel"`; the painted materials (`MAT_City_Colors`, `MAT_City_Plaza`, `MAT_City_Street`) now point at `Assets/Art/Themes/Shaders/ThemeCel.shader` (added in Steampunk Revision 3; with default properties it computes what Festival Cel computes, including the point-light pools). Applied with `ThemeSceneBuilder.RefreshMaterials` (material assets only); the scene file was not rebuilt or saved. No lighting fix yet (shadow cut, pool sum).
+  - **Before:** `Renders/celparity_a2_CityFestival_20261127-144625.png` (second of two captures of the unchanged scene; first: `Renders/celparity_a1_CityFestival_20261127-144625.png`)
+  - **After:** `Renders/revision_after_CityFestival_20261127-144817.png`
+  - **Re-verified:** scripts and shader compiled without errors in the open editor. Pixel comparison, 1920x1080, pixels differing by more than 2/255: two captures of the unchanged scene 0.323 % (sway and flicker between frames); Before vs After 0.302 %. In-memory switch before applying: `Renders/celparity_b_CityFestival_20261127-144625.png`. Difference x8: `Renders/themecel_diff_x8_CityFestival_20261127-144817.png`. No geometry, layout or material value change.
+  - **Not tested:** Mobile renderer (Forward), player build, static batching, SRP Batcher state of the new shader.
+  - **Docs updated:** this entry; `.agents/skills/blender-director/references/style/unity-look.md` (shader rows).
+  - **QA (independent):** SHIP WITH NOTES - no blocker or major. Minor (fixed): the brief's shader line still said Festival Cel - updated. Differences only on swaying parts (street-light banners, arch knots, tent edge, folded flags in the planters); light pools, cast shadows, cel bands, texture placement and glows match. Reviewer's limit - no difference image of the two unchanged captures, weak wide changes not visible at x8 - answered after the review: noise image `Renders/themecel_noise_x8_CityFestival_20261127-144625.png`; mean difference inside the pool regions is below the noise (pavement 0.55 vs 0.85 /255, truck front 0.11 vs 0.16, battle floor 0.00 vs 0.00). Out of scope, also in Before: overlapping pool blotches (style S1), some reaching inside the arena line. Style questions 9 and 10 not judged (no test-character or `_nopost` capture).
+  - **Realistic-imagine (screen):** skipped - the change has no visible effect (Before vs After within frame-to-frame noise).

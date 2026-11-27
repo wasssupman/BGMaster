@@ -44,6 +44,7 @@ public static class CityFestivalBuilder
         BloomThreshold = 1.0f, BloomIntensity = .85f, BloomScatter = .6f, BloomTint = new Color(.86f, .82f, 1f),
         VignetteIntensity = .34f, VignetteSmoothness = .5f, VignetteColor = new Color(.03f, .04f, .12f),
         Contrast = 10f, PostSaturation = 18f,
+        CelShader = "BGMaster/Theme Cel",   // Revision 6 (2026-11-27): shared cel shader, same picture
         ConfettiColors = new Color[]
         {
             new(.95f, .30f, .58f), new(.18f, .78f, .86f), new(.98f, .84f, .26f), new(.52f, .34f, .80f),

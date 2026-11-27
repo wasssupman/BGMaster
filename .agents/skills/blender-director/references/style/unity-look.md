@@ -22,7 +22,7 @@
 | 항목 | Harbor | FestivalCel 계열 (Street, City, Steampunk) |
 |---|---|---|
 | 셰이더 | `ApricotHarbor/HarborCel.shader` | `StreetFestival/FestivalCel.shader` + `Festival*.hlsl` |
-| 공용 셰이더 이전 | 아직 `HarborCel` | Steampunk는 2026-11-27부터 `Themes/Shaders/ThemeCel.shader`(화면은 `FestivalCel`과 같음, Steampunk Revision 3). Street와 City는 아직 `FestivalCel` |
+| 공용 셰이더 이전 | 아직 `HarborCel` | Steampunk, City, Street 모두 2026-11-27부터 `Themes/Shaders/ThemeCel.shader`(화면은 `FestivalCel`과 같음. Steampunk Revision 3, City Revision 6, Street Revision 5). `FestivalCel.shader`는 Harbor 이전이 끝날 때까지 남겨 둠 |
 | 셀 경계 | .16→.18, .54→.565 | .15→.17, .52→.545 |
 | 주광 색 | 쓰지 않음 | 색상 + 세기. 세기(색×세기의 최대 성분)가 그림자 색 위로 올라오는 중간·양지 단계와 반짝임을 비례로 키움: 1 = 재질 색 그대로, 0 = 전부 그림자 색. 단계 경계는 세기와 무관 (`FestivalCel.shader:82-95`, 2026-11-26) |
 | 그림자 바닥값 | 상수 `(.012, .014, .034)` (`HarborCel.shader:76`) | 상수 `(.010, .008, .030)` |
