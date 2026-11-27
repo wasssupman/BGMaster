@@ -5,6 +5,7 @@ Builds Assets/Art/ApricotHarbor/Plaza/BlossomPaving.png from the original painte
   1. the medallion, with its ring and compass points (they reach 262 px from the centre), is covered row by row with
      paving copied from 700 px to its left; each row is replaced between two vertical joints of the copied paving,
      so every seam lies on a joint line;
+     the two groups of three small diamonds at the left and right middle are covered the same way (Revision 2);
   2. the stone inside the border frame is turned to a cool blue-grey. The frame (outer rim, teal band, cream line,
      edge diamonds: the outer 52 px) and the inlays inside it (corner brackets and diamonds, side dots: greenish
      pixels) keep the original colours.
@@ -19,10 +20,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "BlossomPaving_original.png")
 DST = os.path.join(HERE, "..", "..", "..", "Assets", "Art", "ApricotHarbor", "Plaza", "BlossomPaving.png")
 
-MEDALLION_RADIUS = 300      # px, around the image centre: where paving rows are looked for
 MEDALLION_REACH = 272       # px: the compass points reach 262 px from the centre
 PATCH_SHIFT = 700           # px to the left: where the covering paving comes from (clear of the medallion and
                             # of the three small diamonds at x 425-495)
+DIAMOND_GROUPS_X = (458, 2789)   # px: centres of the two groups of three small diamonds, on the joint at mid height
+DIAMOND_REACH, DIAMOND_SHIFT = 48, 400
 MIN_STONE = 40              # px: shortest stone a seam may leave
 SOURCE_MIN, SOURCE_MAX = 512, 1328   # px: columns the copied paving may come from (between the diamonds and the medallion)
 STONE_HUE = 215 / 360       # blue-grey
@@ -50,30 +52,29 @@ def _runs(dark):
     return out
 
 
-def remove_medallion(im):
-    """Cover the medallion row by row with paving from PATCH_SHIFT px to the left.
+def cover(a, cx, cy, reach, shift, source_min, source_max):
+    """Cover a round area (centre cx, cy, radius reach) of the paving `a`, in place, row by row with paving from
+    `shift` px to the left (negative: from the right), taken only from columns source_min..source_max.
 
-    Each paving row is replaced between two vertical joints of the copied paving, so every seam lies on a real
-    joint line: no cut stones, no round trace."""
-    a = np.asarray(im).copy()
+    Each paving row is replaced between two vertical joints, so every seam lies on a real joint line: no cut
+    stones, no round trace."""
     g = a.astype(float).mean(2)
-    h, w = g.shape
-    cx, cy, r = w // 2, h // 2, MEDALLION_RADIUS
-    # horizontal joints, measured left of the medallion where the rows are undisturbed
-    rows = _joints(g[cy - r - 40:cy + r + 40, cx - 1000:cx - r - 40].mean(1))
-    rows = [(t + cy - r - 40, b + cy - r - 40) for t, b in rows]
+    span = reach + 68
+    # horizontal joints, measured where the copied paving comes from
+    rows = _joints(g[cy - span:cy + span, source_min:source_max].mean(1))
+    rows = [(t + cy - span, b + cy - span) for t, b in rows]
     for (t0, b0), (t1, b1) in zip(rows, rows[1:]):
         top, bottom = b0 + 1, t1 - 1                       # stone rows of this band
         dy = 0 if top <= cy <= bottom else min(abs(top - cy), abs(bottom - cy))
-        if dy >= MEDALLION_REACH:
+        if dy >= reach:
             continue
-        half = int((MEDALLION_REACH ** 2 - dy ** 2) ** 0.5) + 12
+        half = int((reach ** 2 - dy ** 2) ** 0.5) + 12
         col = g[top + 4:bottom - 3, :].mean(0)             # column brightness of this band
-        limit = np.median(col[SOURCE_MIN:cx - r]) - 6.0
+        limit = np.median(col[source_min:source_max]) - 6.0
         joints = [(x0, x1) for x0, x1 in _runs(col < limit)]
         here = joints                                      # joints of the paving in place
-        there = [(x0 + PATCH_SHIFT, x1 + PATCH_SHIFT) for x0, x1 in joints
-                 if SOURCE_MIN <= x0 and x1 <= SOURCE_MAX]  # joints of the copied paving, where they will land
+        there = [(x0 + shift, x1 + shift) for x0, x1 in joints
+                 if source_min <= x0 and x1 <= source_max]  # joints of the copied paving, where they will land
 
         def near(js, lo, hi):
             return any(x1 >= lo and x0 <= hi for x0, x1 in js)
@@ -81,7 +82,7 @@ def remove_medallion(im):
         def seam(need, side):
             """First joint outwards from `need` that leaves no stone shorter than MIN_STONE on either side.
             side -1: left end of the copied strip (returns its first column); +1: right end (its last column)."""
-            lo, hi = SOURCE_MIN + PATCH_SHIFT, SOURCE_MAX + PATCH_SHIFT
+            lo, hi = source_min + shift, source_max + shift
             cands = []
             for x0, x1 in there:                           # cut on a copied joint: the joint comes along
                 edge = x0 if side < 0 else x1
@@ -99,7 +100,19 @@ def remove_medallion(im):
             return cands[0][0]
 
         left, right = seam(cx - half, -1), seam(cx + half, +1)
-        a[t0:b1 + 1, left:right + 1] = a[t0:b1 + 1, left - PATCH_SHIFT:right + 1 - PATCH_SHIFT]
+        a[t0:b1 + 1, left:right + 1] = a[t0:b1 + 1, left - shift:right + 1 - shift]
+
+
+def remove_motifs(im):
+    """The centre medallion and the two groups of three small diamonds on the middle joint line (Revision 2)."""
+    a = np.asarray(im).copy()
+    h, w = a.shape[:2]
+    cover(a, w // 2, h // 2, MEDALLION_REACH, PATCH_SHIFT, SOURCE_MIN, SOURCE_MAX)
+    for x in DIAMOND_GROUPS_X:
+        from_left = x > w // 2                             # copy from the side towards the centre
+        cover(a, x, h // 2, DIAMOND_REACH, DIAMOND_SHIFT if from_left else -DIAMOND_SHIFT,
+              x - DIAMOND_SHIFT - 330 if from_left else x + DIAMOND_SHIFT - 330,
+              x - DIAMOND_SHIFT + 330 if from_left else x + DIAMOND_SHIFT + 330)
     return Image.fromarray(a)
 
 
@@ -120,6 +133,6 @@ def recolour_stone(im):
 
 
 if __name__ == "__main__":
-    floor = recolour_stone(remove_medallion(Image.open(SRC).convert("RGB")))
+    floor = recolour_stone(remove_motifs(Image.open(SRC).convert("RGB")))
     floor.save(DST)
     print("wrote", os.path.normpath(DST), floor.size)

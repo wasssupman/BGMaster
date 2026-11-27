@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 //   open | play | stop | status | stats | rebuild | capture   (capture = 8 Game-view frames into ArtSource/StreetFestival/Renders/play_NN.png)
 //   rebuild leaves Play mode first, then runs StreetFestivalBuilder.Build (reimports the props, rebuilds the scene).
 //   cityrebuild | cityopen : City Festival theme (CityFestivalBuilder)
+//   forestrebuild | open-ForestSpring : Forest Spring theme (ForestSpringBuilder.Build; refused while a scene has unsaved changes)
 //   frames : per-frame Game view stats of the three art scenes (FrameStatsProbe)
 //   camdefaults : apply BattleCameraDefaults to the battle scenes (Street / City Festival, Apricot Harbor plaza):
 //                 before/after captures into each theme's Renders/, Brain on, scene saved; refuses if a scene is dirty
@@ -28,6 +29,7 @@ using UnityEngine.SceneManagement;
 //   open-Steampunk | open-ApricotHarborPlaza | open-ApricotHarbor : open that scene (refused with unsaved changes)
 //   floorab : harbor plaza floor A/B - each PNG in Library/FestivalBridge/floor/ on the plaza floor in memory, one capture
 //           each into ArtSource/ApricotHarbor/Renders/floorab_<name>_<scene>_<stamp>.png; nothing saved
+//   harbor-removefishmongers : delete every object named Fishmonger from the open harbor plaza scene and save it
 //   scenedirty : log whether the open scenes have unsaved changes
 //   camdump : log the open scene's cameras (Camera, CinemachineBrain, CinemachineCamera lens, framing) and the Scene view camera
 //   harborbefore | harborafter : leave Play mode, snapshot both harbor scenes (HarborMeshTools.Snapshot);
@@ -40,7 +42,7 @@ static class FestivalEditorBridge
     const string ScenePath = "Assets/Scenes/StreetFestival.unity";
     static double nextPoll, nextShot;
     static int shotsLeft, shotIndex;
-    static bool pendingRebuild, pendingCity;
+    static bool pendingRebuild, pendingCity, pendingForest;
     static string pendingHarbor;
 
     static FestivalEditorBridge() => EditorApplication.update += Poll;
@@ -419,6 +421,18 @@ static class FestivalEditorBridge
             CityFestivalBuilder.Build();
             Debug.Log("[FestivalBridge] cityrebuild done");
         }
+        if (pendingForest && !EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isCompiling)
+        {
+            pendingForest = false;
+            bool dirty = false;
+            for (int si = 0; si < SceneManager.sceneCount; si++) dirty |= SceneManager.GetSceneAt(si).isDirty;
+            if (dirty) Debug.LogWarning("[FestivalBridge] forestrebuild refused: a scene has unsaved changes - save it first");
+            else
+            {
+                try { ForestSpringBuilder.Build(); Debug.Log("[FestivalBridge] forestrebuild done"); }
+                catch (System.Exception e) { Debug.LogException(e); Debug.LogError("[FestivalBridge] forestrebuild FAILED"); }
+            }
+        }
         if (pendingHarbor != null && !EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isCompiling)
         {
             string tag = pendingHarbor; pendingHarbor = null;
@@ -473,6 +487,10 @@ static class FestivalEditorBridge
                     pendingCity = true;
                     if (EditorApplication.isPlaying) EditorApplication.isPlaying = false;
                     break;
+                case "forestrebuild":           // ForestSpringBuilder.Build (leaves Play mode first)
+                    pendingForest = true;
+                    if (EditorApplication.isPlaying) EditorApplication.isPlaying = false;
+                    break;
                 case "cityopen":
                     if (!EditorApplication.isPlaying) CityFestivalBuilder.OpenInEditor();
                     break;
@@ -506,6 +524,7 @@ static class FestivalEditorBridge
                     if (!EditorApplication.isPlaying) CaptureCelParity("BGMaster/Harbor Cel", HarborThemeCelValues);
                     break;
                 case "open-Steampunk":
+                case "open-ForestSpring":
                 case "open-ApricotHarborPlaza":
                 case "open-ApricotHarbor":
                 {
@@ -527,6 +546,22 @@ static class FestivalEditorBridge
                 case "floorab":
                     if (!EditorApplication.isPlaying) CaptureFloorAB();
                     break;
+                case "harbor-removefishmongers":   // Apricot Harbor Revision 2: delete the person figures, save the plaza scene
+                {
+                    const string plaza = "Assets/Scenes/ApricotHarborPlaza.unity";
+                    if (EditorApplication.isPlaying || SceneManager.GetActiveScene().path != plaza)
+                    { Debug.LogWarning("[FestivalBridge] harbor-removefishmongers refused: open the harbor plaza scene, not in Play mode"); break; }
+                    int removed = 0;
+                    foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                        if (t && t.name == "Fishmonger")
+                        {
+                            Debug.Log($"[FestivalBridge] removing Fishmonger at {V(t.position)} under '{(t.parent ? t.parent.name : "-")}'");
+                            Object.DestroyImmediate(t.gameObject); removed++;
+                        }
+                    if (removed > 0) UnityEditor.SceneManagement.EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
+                    Debug.Log($"[FestivalBridge] harbor-removefishmongers removed {removed}, scene saved");
+                    break;
+                }
                 case "scenedirty":
                     for (int si = 0; si < SceneManager.sceneCount; si++)
                         Debug.Log($"[FestivalBridge] scenedirty {SceneManager.GetSceneAt(si).path} dirty={SceneManager.GetSceneAt(si).isDirty}");

@@ -6,13 +6,14 @@
 ## Request (user, verbatim)
 
 > 제작 당시 원문은 남아 있지 않습니다(이 절차 이전).
+> Revision 2 (2026-11-27): 바닥 좌우의 작은 마름모 점에 대해 "지워", 잔교 위 사람 형체(`Fishmonger`)에 대해 "지워".
 > Revision 1 (2026-11-27): "항구에 바닥 색깔좀 바꿔봐" → 색 후보 3개 미리보기 뒤 "A로 적용해". 문양 질문의 답: "문양을 지운다".
 
-## Current state (2026-11-27, Revision 1 이후)
+## Current state (2026-11-27, Revision 2 이후)
 
-- **장면:** 맑은 아침의 운하 항구 광장. 사람 없음.
+- **장면:** 맑은 아침의 운하 항구 광장. 사람 없음(Revision 2에서 생선 장수 형체 3개를 지움).
 - **씬:** 전투 씬은 `Assets/Scenes/ApricotHarborPlaza.unity`입니다. `Assets/Scenes/ApricotHarbor.unity`는 광장이 없는 항구 전경 씬입니다.
-- **전투영역:** 직사각형 돌 포장 광장. 바닥은 차가운 회청색 돌이고 문양이 없습니다(Revision 1에서 크림색 석회암과 가운데 벚꽃 문양을 바꿈). 청록 테두리선이 광장을 두릅니다.
+- **전투영역:** 직사각형 돌 포장 광장. 바닥은 차가운 회청색 돌이고 문양이 없습니다(Revision 1에서 크림색 석회암과 가운데 벚꽃 문양을 바꿈, Revision 2에서 좌우 가운데의 작은 마름모 점 3개씩을 지움). 청록 테두리선이 광장을 두릅니다.
   - 텍스처는 `Assets/Art/ApricotHarbor/Plaza/BlossomPaving.png`이고, `Source/plaza_floor.py`가 원본 `Source/BlossomPaving_original.png`에서 만듭니다.
   - 재질은 `Plaza/BlossomLimestone.mat`(URP SimpleLit)입니다.
 - **화면 위쪽(뒤):** 광장 뒤 보도(벤치, 화분, 가로등, 볼라드), 그 뒤 찻길(횡단보도 2곳, 노면전차와 정류장 표지, 건널목 신호기), 그 뒤 줄무늬 차양 상점들.
@@ -41,7 +42,7 @@ realistic-imagine 텍스트 모드 1라운드 합의(2026-11-27). 이미 지어�
 
 | 구역 | 범위 | 높이 규칙 | 상상 | 허용되는 것 | 근거 |
 |---|---|---|---|---|---|
-| 전투영역 바닥 | 청록 테두리선 안쪽의 직사각형 광장 | 바닥면. 돋을새김이나 데칼 없음 | 금지(고정) | 차가운 회청색 돌 포장과 줄눈만. 가운데 벚꽃 문양(꽃잎, 원형 테, 나침반 꼭짓점)은 없음. 문양이 있던 자리도 주변과 같은 직사각 줄눈으로 이어짐(원형 자국이나 색이 다른 조각 없음). 새 무늬, 글자 없음 | 사용자 "A로 적용해", "문양을 지운다" |
+| 전투영역 바닥 | 청록 테두리선 안쪽의 직사각형 광장 | 바닥면. 돋을새김이나 데칼 없음 | 금지(고정) | 차가운 회청색 돌 포장과 줄눈만. 가운데 벚꽃 문양(꽃잎, 원형 테, 나침반 꼭짓점)과 좌우 가운데의 작은 마름모 점은 없음. 문양이 있던 자리도 주변과 같은 직사각 줄눈으로 이어짐(원형 자국이나 색이 다른 조각 없음). 새 무늬, 글자 없음 | 사용자 "A로 적용해", "문양을 지운다" |
 | 전투영역 프랍 | 전투영역 안 | 해당 없음 | 금지(고정) | 없음 (`## Battle props`: none) | 고정 규칙 5 |
 | 전투영역 가장자리 | 청록 테두리선부터 보도 시설물 줄 앞까지의 모래색 띠(아래쪽은 부두 가장자리 앞까지) | 바닥면. 선 위에 세우는 구조물 없음 | 금지(합의) | 지금 있는 청록 테두리선, 모서리의 마름모 상감, 변의 작은 마름모 점. 모래색 띠는 색을 바꾸지 않음 | 광장 경계가 읽혀야 합니다. 모래색 띠가 회청색 광장과 회청색 찻길을 갈라 줍니다 |
 | 화면 위쪽(북) | 보도 시설물 줄, 찻길, 상점 줄 | 제한 없음. 화면에서 광장 선 아래로 내려오지 않음 | 허용 | 벤치, 화분, 가로등, 볼라드, 노면전차와 정류장 표지, 건널목 신호기, 횡단보도 2곳, 줄무늬 차양 상점 | 전투영역 밖이고 카메라 반대쪽 |
@@ -50,7 +51,7 @@ realistic-imagine 텍스트 모드 1라운드 합의(2026-11-27). 이미 지어�
 | 머리 위 | 광장 위 공중 | 화면에서 광장에 드리워 보이는 것 없음 | 금지(합의) | 지금은 없음. 가로등 머리, 전차 집전봉, 차양은 북쪽에 있어 해당 없음 | 카메라 투영 (고정 규칙 3) |
 
 **이미 지어진 것 가운데 기록해 둔 점 (이번 수정 범위 밖):**
-- 화면 왼쪽 아래 잔교 위의 흰 형체(약 60~130, 1015~1080 px): 사람처럼 보입니다. 씬에 `Fishmonger` 오브젝트가 있습니다. 고정 규칙 1에 걸리는지 사용자 확인이 필요합니다.
+- (해결, Revision 2) 화면 왼쪽 아래 잔교 위의 흰 형체는 `Fishmonger` 오브젝트였고, 사용자 지시로 씬의 3개를 모두 지웠습니다.
 - 위쪽 왼쪽 횡단보도(약 360~430, 115~215 px): 보도 쪽 끝이 화분에 거의 막혀 있습니다.
 - 광장 중간 높이의 좌우에 테마 프랍이 거의 보이지 않습니다(고정 규칙 6 경계).
 - 씬의 `Festival bunting` 2개(광장 좌우 바깥): 전투 카메라 화면에는 보이지 않습니다.
@@ -106,4 +107,13 @@ realistic-imagine 텍스트 모드 1라운드 합의(2026-11-27). 이미 지어�
   - **QA (independent):** SHIP WITH NOTES - round 3 on `Renders/revision_after_ApricotHarborPlaza_20261127-153217.png` (round 1 NO-SHIP, round 2 SHIP WITH NOTES). The request is met: blue-grey floor, no petals, ring or compass points in the capture; nothing outside the floor changed; style questions 1-10 yes (10 conditional: no `_nopost` capture). Findings: round-boundary **fixed**; joint stubs **partial** - they became two new minors in the texture centre, not noticeable in the capture: four stones with a vertical tone step and no joint (texture-centre crop x≈97 y 235-285, x≈222 y 290-340, x≈755 y 180-230, x≈884 y 400-455) and three stones 12-18 px wide ((98-113, 400-455), (817-835, 290-340), (843-860, 458-510)); corner brackets reading olive **open** (the pixels are the original's; a neighbour-colour effect, a colour change is the user's call); teal line weaker **open** (the border still reads). Notes: three small diamond dots at the left and right middle of the floor are in the original too - whether "joints only" covers them is the user's call.
   - **Realistic-imagine (screen):** 위반 2건 - 3 rounds. Round 3: both agents agree the round trace is gone and both list the same two leftovers in the texture, against the battle-floor row ("no patch of another colour", "joints continue"): the narrow stones and the tone steps above (imaginer also counts a 28 px stone at crop (280-308, 122-175)). Both say they are barely visible on screen (about 8 px). Five standard checks: nothing. Not fixed: the three-round limit is reached; reported to the user.
   - **Open after this revision (reported):** the two texture leftovers above; brackets and teal line against the new floor colour; the three diamond dots; hard rules not confirmed by the user; the person-like figure on the south-west jetty (`Fishmonger`) against hard rule 1.
+- **Revision 2 (user): "지워" (바닥 좌우의 작은 마름모 점), "지워" (잔교 위 사람 형체) - remove the small diamond dots from the floor and the Fishmonger figures from the scene.**
+  - **Changes:** (1) `Source/plaza_floor.py`: the patch routine is now `cover(...)`, used for the medallion as before (the texture centre is pixel-identical to Revision 1) and for the two groups of three small diamonds on the middle joint line (texture x≈427-490 and x≈2757-2820, y≈672): the two paving rows beside them are replaced between joint lines with paving from 400 px towards the centre. `Assets/Art/ApricotHarbor/Plaza/BlossomPaving.png` rebuilt. (2) `Assets/Scenes/ApricotHarborPlaza.unity`: the three objects named `Fishmonger` (mesh + renderer, no children) deleted - under `Canal and landings` at (10.64, -0.04, 9.35), the one seen on the south-west jetty; under `Market lane` at (-17.13, 0, 2); under `Cafe lane` at (16.8, 0, 0.36) - by the new bridge command `harbor-removefishmongers`, scene saved. `Assets/Scenes/ApricotHarbor.unity` has no Fishmonger.
+  - **Before:** `Renders/revision_before_ApricotHarborPlaza_20261127-163033.png`
+  - **After:** `Renders/revision_after_ApricotHarborPlaza_20261127-163145.png`; texture at full size where the dots were: `Renders/floor_texture_left_dots_20261127-rev2.png`, `Renders/floor_texture_right_dots_20261127-rev2.png`
+  - **Re-verified:** scripts compiled without errors; texture reimported; `grep -c "m_Name: Fishmonger"` on the plaza scene is 0; the scene had no unsaved changes before the edit.
+  - **Capture note:** the two Spine test characters are still in the scene and in both captures. The saved scene file also carries the user's earlier, uncommitted tweaks to them (animation names, position, scale).
+  - **Docs updated:** this brief (request, current state, zone map floor row and notes).
+  - **QA (independent):** SHIP WITH NOTES - no blocker, major or minor for this revision. Diamond dots gone in the capture and the texture (continuous joints, ordinary stones, no tone step); jetty figure gone with nothing left behind; no person-like figure anywhere in the capture; no other change seen (by eye; 1-2 px differences not excluded). Carried from Revision 1, still open: narrow stones and tone steps at the medallion seams, corner brackets reading olive, weaker teal border line. Style question 10 not judged (no `_nopost` capture).
+  - **Realistic-imagine (screen):** 위반 0건 - 1 round. imaginer: both requested removals done, no new violation, five checks clear (the tram-window dots are glass glints, the same before and after). realistic: paving where the dots were is ordinary stonework, the empty jetty reads naturally, five checks clear. Both note the Revision 1 leftovers as recorded.
 
