@@ -19,7 +19,8 @@ Turn the user's words into an approved scene before anything is modelled. This i
       1. battle-area size. The default is 29 × 12 m.
       2. battle props: the N × M theme props inside the battle area. Ask it as written in
          `.agents/skills/blender-director/references/battle-props.md`; the default is the 6-kind set there.
-      3. ideas for required props
+      3. ideas for required props. Whatever the user answers, step 3 below also builds the place inventory;
+         the user's ideas are added to it, they do not replace it.
       4. exclusions: what must NOT appear
       5. time of day and mood. Offer the presets in
          `.agents/skills/blender-director/references/style/moods.md`; the default is the closest one.
@@ -30,6 +31,10 @@ Turn the user's words into an approved scene before anything is modelled. This i
       `## Hard rules`, numbered.
 - [ ] 3. **Write the scene-concretization prompt** from the request and the answers.
       Propose a theme-fitting prop for every battle-prop slot and list them in `## Battle props`.
+      **Place inventory:** list at least 30 kinds of things that are really found in such a place (fixtures,
+      furniture, signs, machines, clutter, plants, light sources), each with the zone it goes in. Write it under
+      `## Scene answers` as `Place inventory`. It is the dressing list for G2 and G3: a kind is dropped only
+      with a reason written next to it. An empty-looking theme is a defect, the same as a rule break.
 - [ ] 4. **Run `realistic-imagine` in text mode.** Write its zone map to `## Zone map`, the agreed prompt to
       `## Final scene prompt`, and the log line.
 - [ ] 5. **User approval 1: the final scene prompt** and the zone map. Change what they ask and show it again.
@@ -59,12 +64,24 @@ Turn the user's words into an approved scene before anything is modelled. This i
 - Delegate to Codex through the Codex plugin, for example the `codex:rescue` agent. Give it a prompt
   file written like `ArtSource/StreetFestival/Source/codex_concept_prompt.md`: one image, no code, save
   the PNG to the given path.
-- Build the image brief **from the zone map**, not from free imagination.
-  - **Arena floor:** list only what its `허용되는 것` cell allows. Add "no painted motifs, no
-    crosswalks, no road markings unless listed".
+- **Attach reference images** (Codex has never seen the project's look; text alone does not carry it):
+  - `.agents/skills/blender-director/references/style/ref_full_harbor.png` and `ref_full_street.png`: whole
+    frames through the battle camera;
+  - two or three of the crops `ref_ink_on_lit.png`, `ref_ink_on_shade.png`, `ref_swatches.png`;
+  - any reference image the user gave.
+  Say in the prompt what they are for: "match the line and shading method, the painted surface quality and
+  how fully the surroundings are dressed; do not copy their colours, time of day, subject or props".
+  Record the attached files under `## Concept image`.
+- Build the image brief from the zone map **and the place inventory**.
+  - **Arena floor:** list what its `허용되는 것` cell allows. Add "no painted motifs, no
+    crosswalks, no road markings unless listed". The floor is calm, not blank: ask for a painted surface
+    whose stones, tiles or planks read one by one, weaker than the characters.
   - **Battle props:** the approved list only, low and on the floor, with open routes between them.
+  - **Surroundings (`허용` zones):** name the inventory items that go in each zone, by name. Describe what
+    is there. **Write prohibitions only for the arena floor, the arena edge and the hard rules**; do not
+    write lists of things to leave out of the surroundings ("no bins, no posters, no carts").
   - **Imagined elements:** put them only in `허용` zones.
-  - **Other requirements:** the fixed camera, no people / text / logos, and low props on the camera side.
+  - **Other requirements:** the fixed camera, the hard rules, and low props on the camera side.
   - **Style block:** end the image brief with the fixed block in
     `.agents/skills/blender-director/references/style/concept-prompt.md`, copied verbatim. Change only
     its `Mood` line. If the image breaks the block, record it as that file says.

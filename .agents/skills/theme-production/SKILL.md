@@ -13,8 +13,8 @@ metadata:
 
 - [ ] **G0 Scene refinement**: run `scene-refine` to the end. It needs two user approvals (prompt + zone map, then concept image) or the user's recorded decision to go on without an image. Fill the brief from `references/brief-template.md`. **Judge: user.**
 - [ ] **G1 Blockout**: greybox the arena, ground, four zones and the battle props on their cells (`## Battle props`); match `CAM_Battle`; render a time-stamped capture. Run `realistic-imagine` in screen mode on it, then show the capture to the user. **Judge: user.**
-- [ ] **G2 Props**: model, clean, UV and assign materials (one FBX-ready mesh per prop, `SM_` names). The build script's budget gate reports 0 FAIL. Render a prop sheet capture. **Judge: the measured numbers.**
-- [ ] **G3 Dressing and light**: place on all four sides; light; at most 3 lookdev passes, one variable at a time, a capture each. Then the interim independent review (`qa-reviewer`). **Judge: reviewer.**
+- [ ] **G2 Props**: model, clean, UV and assign materials (one FBX-ready mesh per prop, `SM_` names). Load `prop-artist` (and `vehicle-artist` / `environment-artist` where they fit) before modelling. Every kind in the place inventory is built or has its reason for being dropped. The build script's budget gate reports 0 FAIL. Render a prop sheet capture. **Judge: the measured numbers.**
+- [ ] **G3 Dressing and light**: load `set-dressing`, `lighting` and `lookdev` first, and write in the log that you did. Place on all four sides in story clusters; light, with the theme's light sources as point lights; at most 3 lookdev passes, one variable at a time, a capture each. Run the concept comparison and the richness check below. Then the interim independent review (`qa-reviewer`). **Judge: reviewer.**
 - [ ] **G4 Export**: scene totals (tris, GPU verts); export the FBX and layout JSON; the FBX re-import check is all OK. **Judge: the measured numbers.**
 - [ ] **G5 Unity**: rebuild through the editor bridge; time-stamped capture (`unity_view_<stamp>.png`); objects / verts / tris and the per-frame `frames` numbers. With battle props: their three marks (component, `Battle` group, manifest) agree. **Judge: the measured numbers.**
 - [ ] **G6 QA**: final independent QA (`qa-reviewer`), plus `realistic-imagine` in screen mode on the G5 capture. The log needs `**Visual QA (independent):** <SHIP|SHIP WITH NOTES|NO-SHIP>`. **Judge: reviewer.**
@@ -28,10 +28,35 @@ inside it. Brightness, colour and time of day are the theme's own; only S1-S8 ar
 | Gate | Style work | Rules |
 |---|---|---|
 | G0 | Mood preset in `## Look`; the concept prompt ends with the fixed style block (`style/concept-prompt.md`) | all |
-| G2 | List every part under 0.1 m per prop and move it to texture or enlarge it; textures are broad colour, large mottling, no fine noise (`style/blender.md`) | S5, S6 |
-| G3 | Fill `## Look`; check three tones, tinted shadows, calm arena floor in the lookdev captures | S1, S2, S7 |
+| G2 | List every part under 0.1 m per prop and move it to texture or enlarge it; textures are broad colour with large mottling and brush direction through `paint_swatch`, no fine noise (`style/blender.md`) | S5, S6 |
+| G3 | Fill `## Look`; check three tones, tinted shadows, and an arena floor that is calm but painted, in the lookdev captures; open the `ref_*.png` images | S1, S2, S7 |
 | G5 | Record in the log: `HarborInkCamera` enabled on the main camera, sun shadow type, Tonemapping from the volume stack (`style/unity-look.md`) | S3, S8 |
 | G3, G6 | `qa-reviewer` also answers the 10 questions in `style/qa.md` | S1-S8 |
+
+## What makes the picture (do these; the rules above only say what not to do)
+
+These are how the existing themes got their look. Skipping one is how the Subway theme came out empty.
+
+| Do | How | Where it is |
+|---|---|---|
+| Paint the palette | every palette cell through `paint_swatch` (blotches, brush direction, material kind), never a flat colour or a plain gradient | `ArtSource/StreetFestival/Source/fest_textures.py`, used as `ft.paint_swatch` by `city_textures.py` and `steam_textures.py` |
+| Paint the floor as one big picture | about 100 px per metre over the whole arena (2900 x 1200 for 29 x 12 m); every stone, tile or plank drawn with its own tone and wear; calm against the characters, never a small blank tile repeated | `build_plaza` in `fest_textures.py`; `ArtSource/ApricotHarbor/Source/BlossomPaving_original.png` |
+| Give big props their own texture | the largest things on screen (vehicles, facades, landmarks) get a painted texture of their own through `ExtraMaterials`, not palette cells | `SteampunkBuilder.cs`, `steam_landmarks.py` |
+| Place the theme's lights | every lamp, window, sign or fire gets an `LGT_<Kind>_...` socket and a `Lights` entry in the builder; an interior or night theme without point lights is not lit | `fest_kit` light sockets, `ThemeSceneBuilder.Theme.Lights` |
+| Keep the colour | builder `Saturation` 1.15 unless the theme has a reason written in `## Look`; compare the capture's colour with the approved concept | `ThemeSceneBuilder.Theme` |
+| Dress in clusters | build the place inventory; group props in clusters of 3-7 around a use (a kiosk with its bin and its queue rail), not one of each in a row | `set-dressing` skill |
+
+## Concept comparison and richness check (G3, again at G6)
+
+- Open the approved concept image and your capture side by side. Write a **gap list**: every element, light,
+  colour area or surface quality that is in the concept and missing or weaker in the capture. Fix the gaps,
+  recapture, at most 3 passes. An element is left out only for the zone map, a hard rule or the user's words,
+  and the log says which.
+- Open `../blender-director/references/style/ref_full_harbor.png` and `ref_full_street.png` beside your capture.
+  Compare three things and write one line each in the log: how painted the surfaces are, how many different
+  kinds of things the surroundings hold, how many layers of light there are. Much emptier than both is a
+  finding to fix, not a note.
+- The zone map still wins inside `금지` zones. Everywhere else the concept is to be matched.
 
 ## Logging a gate
 
@@ -71,8 +96,8 @@ inside it. Brightness, colour and time of day are the theme's own; only S1-S8 ar
 
 ## Concept image vs zone map
 
-The zone map wins. Do not copy anything from the concept image into a `금지` zone. This also applies to
-`blender-director`'s reference-image workflow.
+The zone map wins **inside `금지` zones**: do not copy anything from the concept image into one. Outside
+them the approved concept is the target, checked with the gap list above.
 
 ## Build facts (City Festival layout, reused by new themes)
 

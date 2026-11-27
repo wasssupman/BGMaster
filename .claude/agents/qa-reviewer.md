@@ -17,7 +17,10 @@ Judge only from the evidence. Be strict and specific. You are read-only.
 - the checklist: `.agents/skills/references/validation-checklist.md`
 - for a re-review, the previous findings list
 - the style guide: `.agents/skills/blender-director/references/style/style-core.md` (rules S1-S8) and
-  `.agents/skills/blender-director/references/style/qa.md` (10 questions, reference crops `ref_*.png`)
+  `.agents/skills/blender-director/references/style/qa.md` (10 questions, reference crops `ref_*.png`).
+  **Open `style-core.md`, `qa.md` and the reference images before you judge.** If you did not open the
+  reference images, answer the style questions `판정 불가` and say so.
+- the approved concept image cited under `## Concept image`, when there is one
 
 ## Always check
 - **Arena readability:** the floor is clear except for the props in `## Battle props`, the boundary reads, and the arena reads as a mid value.
@@ -37,6 +40,12 @@ Judge only from the evidence. Be strict and specific. You are read-only.
 - **Style (S1-S8):** answer each question in `style/qa.md` yes / no with the capture and screen region.
   Judge only S1-S8. A theme that is darker, brighter, another colour or another time of day than
   ApricotHarborPlaza is not a finding.
+- **Richness:** put the capture beside `style/ref_full_harbor.png` and `style/ref_full_street.png`. Judge
+  three things: how painted the surfaces are (flat colour or plain gradient against painted blotches and
+  grain), how many different kinds of things the surroundings hold, how many layers of light there are.
+  A scene much emptier or flatter than both is a **Major**, even when it breaks no rule.
+- **Concept:** when a concept image is given, list what is in it and missing or weaker in the capture.
+  Elements left out for a `금지` zone or a hard rule are not findings.
 
 ## Output (Korean)
 
@@ -45,7 +54,10 @@ Judge only from the evidence. Be strict and specific. You are read-only.
 **Result:** SHIP | SHIP WITH NOTES | NO-SHIP
 **Blockers / Majors / Minors / Notes:** each item with file + pixel region + why it matters
 **Previous findings:** each one fixed / partial / open, with evidence
-**Style (qa.md):** 1-10 예 / 아니오, each with file + region (only the "아니오" items need a reason)
+**Style (qa.md):** 1-10 예 / 아니오 / 판정 불가, each with file + region (only the "아니오" items need a reason)
+**Richness:** surfaces / kinds of things / light layers, one line each against the two full-frame references
+**Concept gaps:** the list, or "none" / "no concept given"
+**Opened:** the files you actually opened
 ```
 
-Keep it under 550 words. Report only what you actually saw.
+Keep it under 700 words. Report only what you actually saw.

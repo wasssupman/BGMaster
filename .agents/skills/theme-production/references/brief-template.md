@@ -11,6 +11,8 @@ and with the judge named. Independent reviewers read only what is above the gate
 
 - **Battle area:** <W> × <D> m (default 29 × 12)
 - **Required props (user ideas):** ...
+- **Place inventory:** at least 30 kinds of things really found in such a place, each with its zone
+  (north / south / west / east / overhead); built at G2-G3, or dropped with a reason
 - **Exclusions:** ...
 - **Time of day / mood:** ...
 - **References:** <files or "none">
@@ -67,6 +69,8 @@ The zone map replaces the old per-zone layout table, so height rules live here.
 ## Concept image
 
 Renders/concept_<yyyyMMdd-HHmmss>.png (cite the real file in backticks once it exists). Or: no image, with the user's words.
+
+Reference images attached to the concept request: <files>
 
 Where the image disagrees with the zone map, the zone map wins.
 
