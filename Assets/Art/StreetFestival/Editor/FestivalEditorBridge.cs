@@ -24,6 +24,8 @@ using UnityEngine.SceneManagement;
 //           Renders/celparity_<a1|a2|b>_<scene>_<stamp>.png; the shaders are restored, nothing saved
 //   steamcelapply | citycelapply | streetcelapply : ThemeSceneBuilder.RefreshMaterials(<theme>) - writes the theme's
 //           shader choice and material values to its material assets; the scene file is not touched
+//   harborcelparity : the same check for the open harbor scene (Harbor Cel -> Theme Cel with HarborThemeCelValues)
+//   open-Steampunk | open-ApricotHarborPlaza | open-ApricotHarbor : open that scene (refused with unsaved changes)
 //   scenedirty : log whether the open scenes have unsaved changes
 //   camdump : log the open scene's cameras (Camera, CinemachineBrain, CinemachineCamera lens, framing) and the Scene view camera
 //   harborbefore | harborafter : leave Play mode, snapshot both harbor scenes (HarborMeshTools.Snapshot);
@@ -202,16 +204,16 @@ static class FestivalEditorBridge
     // Theme Cel parity (docs/style-improvement-plan.md section 4, step A): the shared shader must draw a Festival Cel
     // theme exactly as before. Captures a1 and a2 are the scene as it is (sway and flicker make two frames differ; that
     // difference is the noise floor); b has the Festival Cel materials on Theme Cel, in memory only.
-    static void CaptureCelParity()
+    static void CaptureCelParity(string fromName = "BGMaster/Festival Cel", System.Action<Material> afterSwitch = null)
     {
         string scenePath = SceneManager.GetActiveScene().path;
         string renders = null;
         foreach (var (s, r) in BattleScenes) if (s == scenePath) renders = r;
         foreach (var (s, r) in CelScenes) if (s == scenePath) renders = r;
-        var from = Shader.Find("BGMaster/Festival Cel");
+        var from = Shader.Find(fromName);
         var to = Shader.Find("BGMaster/Theme Cel");
         if (renders == null || !from || !to || !Camera.main)
-        { Debug.LogWarning($"[FestivalBridge] celparity refused: scene '{scenePath}', Festival Cel {(bool)from}, Theme Cel {(bool)to}"); return; }
+        { Debug.LogWarning($"[FestivalBridge] celparity refused: scene '{scenePath}', {fromName} {(bool)from}, Theme Cel {(bool)to}"); return; }
         var mats = new System.Collections.Generic.HashSet<Material>();
         foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
             foreach (var m in r.sharedMaterials)
@@ -232,28 +234,57 @@ static class FestivalEditorBridge
             foreach (var m in mats)
             {
                 m.shader = to;
-                // properties Festival Cel does not have: the shader defaults (a material keeps stale values in memory)
-                for (int i = 0; i < to.GetPropertyCount(); i++)
-                {
-                    string n = to.GetPropertyName(i);
-                    if (from.FindPropertyIndex(n) >= 0) continue;
-                    switch (to.GetPropertyType(i))
-                    {
-                        case UnityEngine.Rendering.ShaderPropertyType.Color: m.SetColor(n, to.GetPropertyDefaultVectorValue(i)); break;
-                        case UnityEngine.Rendering.ShaderPropertyType.Vector: m.SetVector(n, to.GetPropertyDefaultVectorValue(i)); break;
-                        case UnityEngine.Rendering.ShaderPropertyType.Float:
-                        case UnityEngine.Rendering.ShaderPropertyType.Range: m.SetFloat(n, to.GetPropertyDefaultFloatValue(i)); break;
-                    }
-                }
+                ThemeCelDefaults(m, to, from);
+                afterSwitch?.Invoke(m);
             }
         });
         camSteps.Enqueue(() => Shot("b"));
         camSteps.Enqueue(() =>
         {
-            foreach (var m in mats) m.shader = from;
-            Debug.Log($"[FestivalBridge] celparity finished: {mats.Count} materials switched and restored");
+            foreach (var m in mats) { m.shader = from; m.DisableKeyword("_WATER_GLINT"); m.DisableKeyword("_GLASS_STRIPES"); }
+            Debug.Log($"[FestivalBridge] celparity finished: {mats.Count} materials switched from {fromName} and restored");
         });
         camNext = EditorApplication.timeSinceStartup + 1.0;
+    }
+
+    // properties the old shader does not have: the new shader's defaults (a material keeps stale values in memory)
+    static void ThemeCelDefaults(Material m, Shader to, Shader from)
+    {
+        for (int i = 0; i < to.GetPropertyCount(); i++)
+        {
+            string n = to.GetPropertyName(i);
+            if (from && from.FindPropertyIndex(n) >= 0) continue;
+            switch (to.GetPropertyType(i))
+            {
+                case UnityEngine.Rendering.ShaderPropertyType.Color: m.SetColor(n, to.GetPropertyDefaultVectorValue(i)); break;
+                case UnityEngine.Rendering.ShaderPropertyType.Vector: m.SetVector(n, to.GetPropertyDefaultVectorValue(i)); break;
+                case UnityEngine.Rendering.ShaderPropertyType.Float:
+                case UnityEngine.Rendering.ShaderPropertyType.Range: m.SetFloat(n, to.GetPropertyDefaultFloatValue(i)); break;
+            }
+        }
+    }
+
+    // Harbor Cel -> Theme Cel: the values that make Theme Cel draw what Harbor Cel draws. Harbor Cel's constants are
+    // linear; colour properties are sRGB, hence .gamma. The material must already be on Theme Cel.
+    // Reads _Water and _PaletteCells, which both shaders have.
+    static void HarborThemeCelValues(Material m)
+    {
+        bool cells = m.GetFloat("_PaletteCells") > .5f, water = m.GetFloat("_Water") > .5f;
+        m.SetColor("_ShadeFloor", new Color(.012f, .014f, .034f, 1f).gamma);
+        m.SetColor("_Rim", new Color(.105f, .083f, .048f, 1f).gamma);
+        m.SetColor("_GlassColor", new Color(.25f, .56f, .69f, 1f).gamma);
+        m.SetColor("_WaterColor", new Color(.57f, .90f, .85f, 1f).gamma);
+        m.SetFloat("_Saturation", 1.15f);
+        m.SetFloat("_KeyResponse", 0f);                               // Harbor Cel ignores the light's colour and intensity
+        m.SetVector("_Bands", new Vector4(.16f, .18f, .54f, .565f));
+        m.SetFloat("_FacetMode", cells ? 1f : 2f);
+        m.SetVector("_PaletteTile", new Vector4(3.87f, .06f, .05f, 1f));
+        m.SetVector("_PaletteGrid", new Vector4(8f, 4f, 0f, 0f));
+        m.SetFloat("_SwayAmount", 0f); m.SetFloat("_FlutterAmount", 0f);   // no vertex colour on the harbor meshes
+        m.SetFloat("_LanternGain", 0f);                               // Harbor Cel has no point-light pools
+        m.SetFloat("_Glass", 1f); m.EnableKeyword("_GLASS_STRIPES");
+        m.SetVector("_GlassRect", new Vector4(.25f, .375f, .75f, 2f));  // Harbor Cel has no upper v limit
+        if (water) m.EnableKeyword("_WATER_GLINT"); else m.DisableKeyword("_WATER_GLINT");
     }
 
     static void StepCameraDefaults(double now)
@@ -423,6 +454,19 @@ static class FestivalEditorBridge
                 case "celparity":
                     if (!EditorApplication.isPlaying) CaptureCelParity();
                     break;
+                case "harborcelparity":     // the open harbor scene: Harbor Cel materials on Theme Cel with HarborThemeCelValues, in memory
+                    if (!EditorApplication.isPlaying) CaptureCelParity("BGMaster/Harbor Cel", HarborThemeCelValues);
+                    break;
+                case "open-Steampunk":
+                case "open-ApricotHarborPlaza":
+                case "open-ApricotHarbor":
+                {
+                    bool dirty = false;
+                    for (int si = 0; si < SceneManager.sceneCount; si++) dirty |= SceneManager.GetSceneAt(si).isDirty;
+                    if (dirty || EditorApplication.isPlaying) { Debug.LogWarning($"[FestivalBridge] {cmd} refused: unsaved scene changes or Play mode"); break; }
+                    UnityEditor.SceneManagement.EditorSceneManager.OpenScene($"Assets/Scenes/{cmd.Substring(5)}.unity");
+                    break;
+                }
                 case "steamcelapply":
                     if (!EditorApplication.isPlaying) ThemeSceneBuilder.RefreshMaterials(SteampunkBuilder.Theme);
                     break;

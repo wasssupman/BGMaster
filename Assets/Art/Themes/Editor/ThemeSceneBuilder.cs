@@ -44,7 +44,18 @@ public static class ThemeSceneBuilder
         public Color InkColor; public float InkWidth, InkCrease;
         // cel shader of the theme's painted materials. "BGMaster/Theme Cel" is the shared shader every theme is moving
         // to (docs/style-improvement-plan.md section 4); a theme switches by setting this, one theme-revision each.
-        public string CelShader = "BGMaster/Festival Cel";
+        public string CelShader = "BGMaster/Theme Cel";
+        // Theme Cel look values (null = the shader default, which is the Festival kit look). Colours are sRGB, as the
+        // material inspector shows them.
+        public Color? ShadeFloor;                    // added to every shadow: lifts the shadows of dark surfaces
+        public Color? RimGlint;                      // glint on lit silhouette corners
+        public float KeyResponse = 1f;               // 0 = surfaces ignore the key light's colour and intensity
+        public Vector4? Bands;                       // band thresholds: half-light from, to; lit from, to
+        public bool ShadowStep, PoolMerge;           // lighting options: cut cast shadows first / sum point lights then step
+        public float Sway = .10f, Flutter = .06f;    // metres
+        public Vector2 Wind = new(.94f, .34f);       // x, z
+        public Vector4? PaletteTile;                 // metres per tile, phase margin, paint margin, mirror
+        public Vector2 PaletteGrid = new(8f, 4f);    // palette cells across, down
         public HashSet<string> NoShadow = new();
         public string[] BoundsLog = Array.Empty<string>();
         public string ArenaName = "Battle Area 29 x 12", KeyLightName = "Key Light", PostName = "Post";
@@ -166,18 +177,22 @@ public static class ThemeSceneBuilder
             m.SetFloat("_LanternGain", t.LanternGain);
             m.SetFloat("_Saturation", t.Saturation);
             m.SetFloat("_PaletteCells", n == t.ColorsMat ? 1f : 0f); // props: uv = swatch cell (FestivalSurface.hlsl)
-            // Theme Cel only: its extra properties start from the shader defaults (the Festival kit values), so a
-            // material that was on another shader carries nothing stale over
-            foreach (var extra in new[] { "_ShadeFloor", "_PaletteTile", "_FacetMode", "_GlassRect" })
-            {
-                int pi = cel.FindPropertyIndex(extra);
-                if (pi < 0) continue;
-                if (cel.GetPropertyType(pi) == UnityEngine.Rendering.ShaderPropertyType.Color) m.SetColor(extra, cel.GetPropertyDefaultVectorValue(pi));
-                else if (cel.GetPropertyType(pi) == UnityEngine.Rendering.ShaderPropertyType.Vector) m.SetVector(extra, cel.GetPropertyDefaultVectorValue(pi));
-                else m.SetFloat(extra, cel.GetPropertyDefaultFloatValue(pi));
-            }
-            m.SetTextureScale("_BaseMap", Vector2.one);
-            m.SetTextureOffset("_BaseMap", Vector2.zero);
+            // Theme Cel look values: from the theme, or the shader default when the theme leaves one null (so a
+            // material that was on another shader carries nothing stale over). Skipped on a shader without them.
+            void Col(string prop, Color? v) { int pi = cel.FindPropertyIndex(prop); if (pi >= 0) m.SetColor(prop, v ?? (Color)cel.GetPropertyDefaultVectorValue(pi)); }
+            void Vec(string prop, Vector4? v) { int pi = cel.FindPropertyIndex(prop); if (pi >= 0) m.SetVector(prop, v ?? cel.GetPropertyDefaultVectorValue(pi)); }
+            void Num(string prop, float v) { if (cel.FindPropertyIndex(prop) >= 0) m.SetFloat(prop, v); }
+            Col("_ShadeFloor", t.ShadeFloor);
+            Col("_Rim", t.RimGlint);
+            Vec("_Bands", t.Bands);
+            Vec("_PaletteTile", t.PaletteTile);
+            Vec("_PaletteGrid", new Vector4(t.PaletteGrid.x, t.PaletteGrid.y, 0f, 0f));
+            Vec("_Wind", new Vector4(t.Wind.x, t.Wind.y, 0f, 0f));
+            Vec("_GlassRect", null); Col("_GlassColor", null); Col("_WaterColor", null);
+            Num("_KeyResponse", t.KeyResponse);
+            Num("_ShadowStep", t.ShadowStep ? 1f : 0f);
+            Num("_PoolMerge", t.PoolMerge ? 1f : 0f);
+            Num("_FacetMode", 0f);   // the kit marks smooth parts in vertex colour alpha
         }
         foreach (var n in new[] { t.GlowMat }.Concat(extras.Where(x => x.glow).Select(x => x.mat)))
         {
@@ -189,16 +204,16 @@ public static class ThemeSceneBuilder
             var soft = Mat(t, t.GlowSoftMat, glow, colors);
             soft.SetFloat("_Glow", t.Glow);
             soft.SetFloat("_Flicker", t.Flicker);
-            soft.SetFloat("_SwayAmount", .10f);
-            soft.SetFloat("_FlutterAmount", .06f);
+            soft.SetFloat("_SwayAmount", t.Sway);
+            soft.SetFloat("_FlutterAmount", t.Flutter);
             soft.SetShaderPassEnabled("DepthOnly", false);
             soft.SetShaderPassEnabled("DepthNormals", false);
             result[t.GlowSoftMat] = soft;
         }
         foreach (var n in new[] { t.ColorsMat, t.GlowMat, t.PlazaMat, t.StreetMat }.Concat(extras.Select(x => x.mat)).Where(Has))
         {
-            result[n].SetFloat("_SwayAmount", .10f);
-            result[n].SetFloat("_FlutterAmount", .06f);
+            result[n].SetFloat("_SwayAmount", t.Sway);
+            result[n].SetFloat("_FlutterAmount", t.Flutter);
         }
         var particle = Shader.Find("BGMaster/Festival Particle");
         if (!particle) throw new Exception("Festival particle shader failed to compile");

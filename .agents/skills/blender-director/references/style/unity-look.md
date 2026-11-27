@@ -35,6 +35,29 @@
 
 **결과:** 빌더의 `Ambient`는 셀 면의 밝기에 영향을 주지 않습니다. `KeyIntensity`는 2026-11-26부터 FestivalCel 면의 중간·양지 단계 밝기를 바꿉니다(Harbor Cel 면은 여전히 영향 없음). 그 밖에 어둡기를 바꿀 수단은 팔레트, `_Shade`·`_Mid`·`_Sun`, 후처리입니다.
 
+## 공용 셀 셰이더 `ThemeCel` (2026-11-27)
+
+- **위치:** `Assets/Art/Themes/Shaders/`. Steampunk, City, Street가 씁니다. Harbor는 아직 `HarborCel`입니다(메모리에서 바꿔 본 화면은 같았고, 실제 이전은 아직입니다).
+- **고정 상수 (`ThemeStyle.hlsl`, 테마가 못 바꿈):** 반짝임 경계, 채도 기준, 점광 웅덩이의 단계 값과 감쌈, 그림자 끊는 기준.
+- **테마 값 (재질 속성, 빌더의 `Theme` 필드에서 옴):**
+
+  | 속성 | `Theme` 필드 | 기본값 |
+  |---|---|---|
+  | `_Shade`, `_Mid`, `_Sun` | `Shade`, `Mid`, `Sun` | 테마가 정함 |
+  | `_ShadeFloor` | `ShadeFloor` | Festival 값 |
+  | `_Rim` | `RimGlint` | Festival 값 |
+  | `_Saturation`, `_LanternGain` | `Saturation`, `LanternGain` | 1.15, 1.05 |
+  | `_KeyResponse` | `KeyResponse` | 1 (0이면 주광 색과 세기를 무시) |
+  | `_Bands` | `Bands` | .15, .17, .52, .545 (Harbor는 .16, .18, .54, .565. 통일은 사용자 결정) |
+  | `_SwayAmount`, `_FlutterAmount`, `_Wind` | `Sway`, `Flutter`, `Wind` | .10, .06, (.94, .34) |
+  | `_PaletteTile`, `_PaletteGrid` | `PaletteTile`, `PaletteGrid` | 2.2 m 반복 타일, 8 × 4 |
+- **선택 기능 (기본은 꺼짐 = 지금 화면):**
+  - `_ShadowStep` (`Theme.ShadowStep`): 드리운 그림자를 먼저 끊어 반음영 후광을 없앱니다.
+  - `_PoolMerge` (`Theme.PoolMerge`): 점광 세기를 합친 뒤 한 번만 끊어 겹침 얼룩을 없앱니다.
+  - 키워드 `_WATER_GLINT`, `_GLASS_STRIPES` (+ `_GlassRect`, `_GlassColor`, `_WaterColor`): 지금은 Harbor용입니다.
+- **색 속성은 sRGB 값입니다.** 옛 셰이더의 상수는 선형 값이었으므로 옮길 때 변환합니다.
+- **아직 없는 것:** 안개, 점광 그림자, Forward+에서의 추가 방향광(Rim Light). 발광 셰이더(`FestivalGlow`)는 아직 `Festival*.hlsl`을 씁니다.
+
 ## 테마별 현재 값
 
 | 테마 | 그림자 곱 | 잉크 색 / 굵기 / 꺾임선 | 테마 Volume |

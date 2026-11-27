@@ -6,13 +6,13 @@
 //  * the facet normal is rebuilt from screen-space derivatives of the position (exact per triangle);
 //  * each part has ONE uv inside its palette cell (8 x 4 grid). The uv's offset inside the cell is the texture
 //    phase; the cell's painted square is projected on the facet's dominant object axis.
-// Needs _FacetMode and _PaletteTile in the including shader's UnityPerMaterial CBUFFER.
+// Needs _FacetMode, _PaletteTile and _PaletteGrid in the including shader's UnityPerMaterial CBUFFER.
 //   _FacetMode    0 = vertex colour alpha decides (alpha > .5 = smooth part), 1 = every face flat, 2 = every face smooth
 //   _PaletteTile  x = metres per tile, y = phase margin (where a part's uv sits inside its cell),
 //                 z = paint margin (painted square used for tiling), w = 1 mirror-tiled (non-periodic swatches)
 //   Festival kit: (2.2, 14/256, 14/256, 0)     Harbor: (3.87, 0.06, 0.05, 1)
 
-#define THEME_GRID float2(8.0, 4.0)
+#define THEME_GRID _PaletteGrid.xy   // palette cells across and down the atlas (8 x 4 in every theme so far)
 
 // Derivatives are taken unconditionally so this is safe in any control flow.
 half3 ThemeNormalWS(float3 positionWS, half3 normalWS, half smoothPart)
