@@ -44,7 +44,7 @@ public static class StreetFestivalBuilder
             new(.99f, .93f, .77f), new(.67f, .57f, .85f), new(.98f, .56f, .16f),
         },
         MotesName = "Lantern Motes", MoteA = new Color(1f, .72f, .38f), MoteB = new Color(1f, .52f, .22f),
-        InkColor = new Color(.085f, .045f, .14f, 1f), InkWidth = 3.1f, InkCrease = .62f,
+        InkColor = new Color(.085f, .045f, .14f, 1f), InkWidth = 2.65f, InkCrease = .62f,
         NoShadow = new HashSet<string> { "SM_StreetGround", "SM_ConfettiPatch" },
         BoundsLog = new[] { "SM_FoodStall_A", "SM_FestivalGate", "SM_LanternPost", "SM_ArenaFloor" },
         ArenaName = "Battle Festival 29 x 12", KeyLightName = "Dusk Light", PostName = "Festival Post",

@@ -1,0 +1,7 @@
+{
+  "package": "com.bgmaster.themes",
+  "displayName": "BGMaster Themes",
+  "themes": {
+    "Steampunk": { "scenes": ["Assets/Scenes/Steampunk.unity"] }
+  }
+}

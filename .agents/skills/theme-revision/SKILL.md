@@ -11,16 +11,23 @@ metadata:
 
 ## Checklist (fixed order)
 
-- [ ] 1. **Scope**: name the gates (or old phases) the change touches.
+- [ ] 1. **Scope**: name the gates (or old phases) the change touches. If the request concerns battle props and
+      the brief has no `## Battle props`, ask the question in
+      `../blender-director/references/battle-props.md`, get the prop list and placement approved, and record it, with the hard-rule change in the
+      user's words, before editing.
 - [ ] 2. **Before**: capture the current state through the same camera **before editing**, as a new
       time-stamped file. Never reuse an older capture, even if "nothing changed since".
 - [ ] 3. **Change**: apply it, in `Source/*.py` (or the Unity builder), not by hand in the scene.
+      Follow the style rules in `../blender-director/references/style/style-core.md`; a change that
+      breaks one of S1-S8 needs the user's words.
 - [ ] 4. **Re-verify**: re-run the checks of every touched gate (counts, audits, FBX check, Unity numbers).
 - [ ] 5. **After**: capture again with the same camera and settings, under a **new file name**.
 - [ ] 6. **Docs**: fix the brief tables and source comments that still describe the old state.
       Do this **before** QA, so the reviewer reads the current brief.
 - [ ] 7. **QA**:
-      - Run `qa-reviewer` on Before and After, and wait for its result.
+      - Run `qa-reviewer` on Before and After, and wait for its result. For a visible change, it also
+        answers the questions in `../blender-director/references/style/qa.md` (style rules S1-S8 in
+        `style/style-core.md`).
       - If the change is visible (floor, props, layout, colour, light), also run `realistic-imagine` in
         screen mode on the After capture.
       - If nothing visible changed, write `**Realistic-imagine (screen):** skipped - <reason>`.

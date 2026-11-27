@@ -1,0 +1,158 @@
+BEGIN round 1 back=Assets/Scenes/ApricotHarborPlaza.unity sceneCount=1 time=17:10:53
+pipeline=PC_RPAsset quality=PC colorSpace=Linear srpBatcher=True buildTarget=StandaloneOSX gfx=Metal
+urpAsset volumeProfile=SampleSceneProfile hdr=True shadowDistance=50 cascades=4 softShadows=True softQuality=3
+rendererData=PC_Renderer mode=ForwardPlus depthPriming=Disabled dirty=False features=[ScreenSpaceAmbientOcclusion(ScreenSpaceAmbientOcclusion) active=True]
+volumeManager globalDefault=DefaultVolumeProfile qualityDefault=SampleSceneProfile
+playerSettings staticBatching=1 dynamicBatching=0
+srpCompat api code=Shader,Int32 why=Shader,Int32,Int32
+srpCompat BGMaster/Harbor Cel: subshaders=1 | sub0 code=0 reason='OK ()' passes=[CelForward,DepthNormals,ShadowCaster,DepthOnly]
+srpCompat BGMaster/Festival Cel: subshaders=1 | sub0 code=0 reason='OK ()' passes=[CelForward,ShadowCaster,DepthOnly,DepthNormals]
+srpCompat BGMaster/Festival Glow: subshaders=1 | sub0 code=0 reason='OK ()' passes=[GlowForward,DepthOnly,DepthNormals]
+srpCompat BGMaster/Festival Particle: subshaders=1 | sub0 code=0 reason='OK ()' passes=[FestivalParticle]
+srpCompat BGMaster/Harbor Ink: subshaders=1 | sub0 code=0 reason='OK ()' passes=[<Unnamed Pass 0>]
+srpCompat Universal Render Pipeline/Simple Lit: subshaders=3 | sub0 code=0 reason='OK ()' passes=[ForwardLit,ShadowCaster,GBuffer,DepthOnly,DepthNormals,Meta,Universal2D,MotionVectors,XRMotionVectors] | sub1 code=0 reason='OK ()' passes=[<Unnamed Pass 0>] | sub2 code=0 reason='OK ()' passes=[<Unnamed Pass 0>]
+srpCompat Universal Render Pipeline/Lit: subshaders=3 | sub0 code=0 reason='OK ()' passes=[ForwardLit,ShadowCaster,GBuffer,DepthOnly,DepthNormals,Meta,Universal2D,MotionVectors,XRMotionVectors] | sub1 code=0 reason='OK ()' passes=[<Unnamed Pass 0>] | sub2 code=0 reason='OK ()' passes=[<Unnamed Pass 0>]
+---- opened Assets/Scenes/ApricotHarborPlaza.unity
+Harbor: camera=Plaza view pos=(0.00, 26.00, 23.20) euler=(48.0, 180.0, 0.0) fov=27 hdr=True post=True aa=SubpixelMorphologicalAntiAliasing ink=yes cameras=1
+Harbor: ambientMode=Trilight ambientLight=(0.72,0.8,0.9) fog=False sun=Morning Sun
+Harbor: dirLight 'Morning Sun' enabled=True color=(1,0.9,0.78) intensity=1.75 shadows=Hard strength=1 fwd=(-0.520, -0.736, -0.433)
+Harbor: localLights=0 
+Harbor: renderers=70 meshRenderers=70 batchingStatic=0 withPropertyBlock=0 slotsByShader=[BGMaster/Harbor Cel x64] [Spine/Skeleton x1] [Universal Render Pipeline/Unlit x3] [Universal Render Pipeline/Simple Lit x1] [Spine/Sprite/Unlit x1]
+Harbor: materials BlossomLimestone<Universal Render Pipeline/Simple Lit> Greatsword_Material<Spine/Skeleton> GreenElf_Material<Spine/Sprite/Unlit> HarborColors<BGMaster/Harbor Cel> HarborColorsShared<BGMaster/Harbor Cel> HarborWater<BGMaster/Harbor Cel> Signal<Universal Render Pipeline/Unlit> SummerHorizon<Universal Render Pipeline/Unlit>
+Harbor: mat HarborColorsShared shade=(0.43,0.51,0.78) mid=(0.79,0.84,0.97) sun=(1,0.975,0.895) paletteCells=1 tex=HarborColors
+Harbor: mat HarborColors shade=(0.43,0.51,0.78) mid=(0.79,0.84,0.97) sun=(1,0.975,0.895) paletteCells=0 tex=HarborColors
+Harbor: mat HarborWater shade=(0.43,0.51,0.78) mid=(0.79,0.84,0.97) sun=(1,0.975,0.895) paletteCells=0 tex=HarborColors
+Harbor: ink on 'Plaza view' mat=HarborInk color=(0.1,0.13,0.23) width=2.65 crease=0.57
+captured Harbor_base.png
+Harbor: STACK tonemapping=Neutral (active=True) bloom intensity=0.25 threshold=1 scatter=0.5 tint=(1,1,1) vignette intensity=0.2 smooth=0.2 color=(0,0,0) colorAdj contrast=0 saturation=0 exposure=0 motionBlur=0
+captured Harbor_base2.png
+captured Harbor_noink.png
+captured Harbor_nopost.png
+captured Harbor_nopost_noink.png
+captured Harbor_ssaooff.png
+captured Harbor_key03.png
+captured Harbor_key20.png
+captured Harbor_ambmagenta.png
+Harbor: no local lights
+captured Harbor_hardshadow.png
+captured Harbor_noshadow.png
+captured Harbor_sun60.png
+Harbor: PARTS total=4803 maxDim<0.2m=682 secondDim<0.2m=2028 | onScreen=1056 maxDim<0.2m=257 secondDim<0.2m=475 screenMax<12px=265 screenMin<12px=499
+Harbor: STATICBATCH no BatchingStatic renderers
+---- opened Assets/Scenes/StreetFestival.unity
+Street: camera=Main Camera pos=(0.00, 26.00, 23.20) euler=(48.0, 180.0, 0.0) fov=27 hdr=True post=True aa=SubpixelMorphologicalAntiAliasing ink=yes cameras=1
+Street: ambientMode=Flat ambientLight=(0.16,0.12,0.26) fog=False sun=Dusk Light
+Street: dirLight 'Dusk Light' enabled=True color=(0.8,0.78,1) intensity=1 shadows=Soft strength=1 fwd=(-0.421, -0.661, -0.621)
+Street: localLights=47 [Point r=3 i=1 c=(1,0.72,0.46) x8] [Point r=3.2 i=0.8 c=(1,0.68,0.4) x10] [Point r=4.2 i=1.4 c=(1,0.66,0.38) x25] [Point r=3.4 i=1.6 c=(0.72,0.55,1) x1] [Point r=6.5 i=2 c=(1,0.62,0.34) x3]
+Street: volume 'Festival Post' global=True priority=0 weight=1 profile=Assets/Art/StreetFestival/FestivalVolume.asset components=[Bloom,Vignette,ColorAdjustments]
+Street: renderers=82 meshRenderers=80 batchingStatic=80 withPropertyBlock=2 slotsByShader=[BGMaster/Festival Cel x81] [BGMaster/Festival Glow x32] [BGMaster/Festival Particle x2]
+Street: materials FestivalColors<BGMaster/Festival Cel> FestivalConfetti<BGMaster/Festival Particle> FestivalGlow<BGMaster/Festival Glow> FestivalMotes<BGMaster/Festival Particle> FestivalPlaza<BGMaster/Festival Cel> FestivalStreet<BGMaster/Festival Cel>
+Street: mat FestivalColors shade=(0.34,0.29,0.56) mid=(0.64,0.6,0.86) sun=(1,0.96,0.92) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=1 tex=FestivalColors
+Street: mat FestivalStreet shade=(0.34,0.29,0.56) mid=(0.64,0.6,0.86) sun=(0.9,0.86,0.88) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=0 tex=FestivalStreet
+Street: mat FestivalPlaza shade=(0.34,0.29,0.56) mid=(0.64,0.6,0.86) sun=(1,0.96,0.92) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=0 tex=FestivalPlaza
+Street: ink on 'Main Camera' mat=FestivalInk color=(0.085,0.045,0.14) width=3.1 crease=0.62
+captured Street_base.png
+Street: STACK tonemapping=Neutral (active=True) bloom intensity=0.7 threshold=1.1 scatter=0.62 tint=(1,0.82,0.62) vignette intensity=0.36 smooth=0.48 color=(0.08,0.02,0.13) colorAdj contrast=8 saturation=15 exposure=0 motionBlur=0
+captured Street_base2.png
+captured Street_noink.png
+captured Street_nopost.png
+captured Street_nopost_noink.png
+captured Street_ssaooff.png
+captured Street_key03.png
+captured Street_key20.png
+captured Street_ambmagenta.png
+captured Street_nopoint.png
+captured Street_hardshadow.png
+captured Street_noshadow.png
+captured Street_sun60.png
+Street: PARTS total=2315 maxDim<0.2m=784 secondDim<0.2m=1199 | onScreen=1050 maxDim<0.2m=374 secondDim<0.2m=599 screenMax<12px=354 screenMin<12px=505
+Street: STATICBATCH combined 80/80 renderers
+captured Street_staticbatch.png
+---- opened Assets/Scenes/CityFestival.unity
+City: camera=Main Camera pos=(0.00, 26.00, 23.20) euler=(48.0, 180.0, 0.0) fov=27 hdr=True post=True aa=SubpixelMorphologicalAntiAliasing ink=yes cameras=1
+City: ambientMode=Flat ambientLight=(0.1,0.13,0.26) fog=False sun=Blue Hour Key
+City: dirLight 'Rim Light' enabled=True color=(1,0.72,0.55) intensity=0.3 shadows=None strength=1 fwd=(-0.150, -0.501, 0.852)
+City: dirLight 'Blue Hour Key' enabled=True color=(0.66,0.74,1) intensity=0.85 shadows=Soft strength=1 fwd=(-0.421, -0.661, -0.621)
+City: localLights=42 [Point r=3 i=1.1 c=(1,0.4,0.75) x10] [Point r=3.2 i=0.8 c=(1,0.72,0.42) x11] [Point r=3.5 i=1.3 c=(1,0.36,0.72) x3] [Point r=3.2 i=1 c=(1,0.74,0.48) x10] [Point r=7 i=1.5 c=(0.86,0.92,1) x5] [Point r=3.5 i=1.3 c=(0.36,0.9,1) x1] [Point r=6 i=2 c=(1,0.36,0.8) x1] [Point r=6 i=2 c=(0.36,0.86,1) x1]
+City: volume 'City Festival Post' global=True priority=0 weight=1 profile=Assets/Art/CityFestival/CityVolume.asset components=[Bloom,Vignette,ColorAdjustments]
+City: renderers=76 meshRenderers=74 batchingStatic=74 withPropertyBlock=2 slotsByShader=[BGMaster/Festival Cel x74] [BGMaster/Festival Glow x29] [BGMaster/Festival Particle x2]
+City: materials MAT_City_Colors<BGMaster/Festival Cel> MAT_City_Confetti<BGMaster/Festival Particle> MAT_City_Glow<BGMaster/Festival Glow> MAT_City_GlowSoft<BGMaster/Festival Glow> MAT_City_Motes<BGMaster/Festival Particle> MAT_City_Plaza<BGMaster/Festival Cel> MAT_City_Street<BGMaster/Festival Cel>
+City: mat MAT_City_Colors shade=(0.3,0.34,0.62) mid=(0.62,0.68,0.95) sun=(1,0.98,0.96) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=1 tex=T_CityColors_BC
+City: mat MAT_City_Plaza shade=(0.3,0.34,0.62) mid=(0.62,0.68,0.95) sun=(1,0.98,0.96) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=0 tex=T_CityPlaza_BC
+City: mat MAT_City_Street shade=(0.3,0.34,0.62) mid=(0.62,0.68,0.95) sun=(0.9,0.9,0.96) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=0 tex=T_CityStreet_BC
+City: ink on 'Main Camera' mat=MAT_City_Ink color=(0.05,0.05,0.13) width=3 crease=0.6
+captured City_base.png
+City: STACK tonemapping=Neutral (active=True) bloom intensity=0.85 threshold=1 scatter=0.6 tint=(0.86,0.82,1) vignette intensity=0.34 smooth=0.5 color=(0.03,0.04,0.12) colorAdj contrast=10 saturation=18 exposure=0 motionBlur=0
+captured City_base2.png
+captured City_noink.png
+captured City_nopost.png
+captured City_nopost_noink.png
+captured City_ssaooff.png
+captured City_key03.png
+captured City_key20.png
+captured City_ambmagenta.png
+captured City_nopoint.png
+captured City_hardshadow.png
+captured City_noshadow.png
+captured City_sun60.png
+City: Rim Light enabled=True intensity=0.3 color=RGBA(1.000, 0.720, 0.550, 1.000)
+captured City_fplus_norim.png
+captured City_fplus_rim5.png
+City: renderingMode -> Forward
+captured City_fwd_base.png
+captured City_fwd_norim.png
+captured City_fwd_rim5.png
+City: renderingMode restored -> ForwardPlus
+captured City_base3.png
+City: PARTS total=1053 maxDim<0.2m=143 secondDim<0.2m=412 | onScreen=504 maxDim<0.2m=24 secondDim<0.2m=175 screenMax<12px=30 screenMin<12px=107
+City: STATICBATCH combined 74/74 renderers
+captured City_staticbatch.png
+---- opened Assets/Scenes/Steampunk.unity
+Steam: camera=Main Camera pos=(0.00, 26.00, 23.20) euler=(48.0, 180.0, 0.0) fov=27 hdr=True post=True aa=SubpixelMorphologicalAntiAliasing ink=yes cameras=1
+Steam: ambientMode=Flat ambientLight=(0.42,0.4,0.54) fog=False sun=Late Afternoon Sun
+Steam: dirLight 'Rim Light' enabled=True color=(0.7,0.74,1) intensity=0.3 shadows=None strength=1 fwd=(0.303, -0.505, 0.808)
+Steam: dirLight 'Late Afternoon Sun' enabled=True color=(1,0.9,0.76) intensity=1.05 shadows=Soft strength=1 fwd=(-0.280, -0.574, -0.770)
+Steam: localLights=14 [Point r=2.6 i=1.2 c=(1,0.7,0.38) x6] [Point r=0.9 i=1 c=(1,0.58,0.28) x1] [Point r=1.5 i=0.5 c=(1,0.68,0.36) x7]
+Steam: volume 'Steampunk Post' global=True priority=0 weight=1 profile=Assets/Art/Steampunk/SteampunkVolume.asset components=[Bloom,Vignette,ColorAdjustments]
+Steam: renderers=126 meshRenderers=124 batchingStatic=88 withPropertyBlock=2 slotsByShader=[BGMaster/Festival Cel x123] [BGMaster/Festival Glow x32] [Spine/Sprite/Unlit x1] [Spine/Skeleton x1] [BGMaster/Festival Particle x2]
+Steam: materials Greatsword_Material<Spine/Skeleton> GreenElf_Material<Spine/Sprite/Unlit> MAT_Steam_BoilerHouse<BGMaster/Festival Cel> MAT_Steam_Clouds<BGMaster/Festival Cel> MAT_Steam_Colors<BGMaster/Festival Cel> MAT_Steam_Crane<BGMaster/Festival Cel> MAT_Steam_DeckFloor<BGMaster/Festival Cel> MAT_Steam_Envelope<BGMaster/Festival Cel> MAT_Steam_GasTankRack<BGMaster/Festival Cel> MAT_Steam_Glow<BGMaster/Festival Glow> MAT_Steam_Gondola<BGMaster/Festival Cel> MAT_Steam_MooringTower<BGMaster/Festival Cel> MAT_Steam_Motes<BGMaster/Festival Particle> MAT_Steam_Soot<BGMaster/Festival Particle>
+Steam: mat MAT_Steam_Colors shade=(0.4,0.44,0.74) mid=(0.7,0.74,0.98) sun=(1,0.97,0.88) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=1 tex=T_SteamColors_BC
+Steam: mat MAT_Steam_Clouds shade=(0.4,0.44,0.74) mid=(0.7,0.74,0.98) sun=(1,0.97,0.88) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=0 tex=T_SteamClouds_BC
+Steam: mat MAT_Steam_DeckFloor shade=(0.4,0.44,0.74) mid=(0.7,0.74,0.98) sun=(1,0.97,0.88) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=0 tex=T_SteamDeckFloor_BC
+Steam: mat MAT_Steam_BoilerHouse shade=(0.4,0.44,0.74) mid=(0.7,0.74,0.98) sun=(1,0.97,0.88) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=0 tex=T_SteamBoilerHouse_BC
+Steam: mat MAT_Steam_Crane shade=(0.4,0.44,0.74) mid=(0.7,0.74,0.98) sun=(1,0.97,0.88) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=0 tex=T_SteamCrane_BC
+Steam: mat MAT_Steam_GasTankRack shade=(0.4,0.44,0.74) mid=(0.7,0.74,0.98) sun=(1,0.97,0.88) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=0 tex=T_SteamGasTankRack_BC
+Steam: mat MAT_Steam_Envelope shade=(0.4,0.44,0.74) mid=(0.7,0.74,0.98) sun=(1,0.97,0.88) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=0 tex=T_SteamEnvelope_BC
+Steam: mat MAT_Steam_Gondola shade=(0.4,0.44,0.74) mid=(0.7,0.74,0.98) sun=(1,0.97,0.88) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=0 tex=T_SteamGondola_BC
+Steam: mat MAT_Steam_MooringTower shade=(0.4,0.44,0.74) mid=(0.7,0.74,0.98) sun=(1,0.97,0.88) rim=(0.11,0.08,0.05) sat=1.15 lantern=1.05 paletteCells=0 tex=T_SteamMooringTower_BC
+Steam: ink on 'Main Camera' mat=MAT_Steam_Ink color=(0.1,0.13,0.23) width=2.65 crease=0.57
+captured Steam_base.png
+Steam: STACK tonemapping=Neutral (active=True) bloom intensity=0.6 threshold=1 scatter=0.6 tint=(1,0.9,0.75) vignette intensity=0.24 smooth=0.5 color=(0.2,0.14,0.26) colorAdj contrast=14 saturation=-4 exposure=0 motionBlur=0
+captured Steam_base2.png
+captured Steam_noink.png
+captured Steam_nopost.png
+captured Steam_nopost_noink.png
+captured Steam_ssaooff.png
+captured Steam_key03.png
+captured Steam_key20.png
+captured Steam_ambmagenta.png
+captured Steam_nopoint.png
+captured Steam_hardshadow.png
+captured Steam_noshadow.png
+captured Steam_sun60.png
+Steam: Rim Light enabled=True intensity=0.3 color=RGBA(0.700, 0.740, 1.000, 1.000)
+captured Steam_fplus_norim.png
+captured Steam_fplus_rim5.png
+Steam: renderingMode -> Forward
+captured Steam_fwd_base.png
+captured Steam_fwd_norim.png
+captured Steam_fwd_rim5.png
+Steam: renderingMode restored -> ForwardPlus
+captured Steam_base3.png
+Steam: PARTS total=1096 maxDim<0.2m=284 secondDim<0.2m=601 | onScreen=970 maxDim<0.2m=276 secondDim<0.2m=561 screenMax<12px=245 screenMin<12px=450
+Steam: STATICBATCH combined 88/88 renderers
+captured Steam_staticbatch.png
+RESTORE rendererData mode=ForwardPlus dirty=False features=[ScreenSpaceAmbientOcclusion active=True dirty=False]
+RESTORE scenes: Assets/Scenes/ApricotHarborPlaza.unity dirty=False
+END time=17:12:32
+QUEUE EMPTY

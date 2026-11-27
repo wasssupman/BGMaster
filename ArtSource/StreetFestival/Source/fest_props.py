@@ -315,14 +315,15 @@ def lantern_post():
 
 
 def lantern_bollard():
-    """Knee-high lantern for the camera-side edge, so nothing tall overlaps the battle floor."""
+    """Knee-high lantern for the camera-side edge, so nothing tall overlaps the battle floor.
+    Total height 1.02 m: south props stay at or under 1.1 m (hard rule 4). Was 1.43 m until Revision 4 (2026-11-27)."""
     p = Prop("SM_LanternBollard")
-    p.box((0.42, 0.42, 0.22), (0, 0, 0), sw=ST_MID, base=True, bevel=0.05)
-    p.box((0.2, 0.2, 0.62), (0, 0, 0.22), sw=W_DARK, base=True, taper=0.85)
-    p.box((0.36, 0.36, 0.06), (0, 0, 0.84), sw=W_DARK, base=True)
-    p.lathe([(0.12, 0.0), (0.2, 0.08), (0.21, 0.22), (0.16, 0.34), (0.1, 0.38)], loc=(0, 0, 0.9), sw=ORANGE, segs=10, glow=True)
-    p.lathe([(0.14, 0), (0.22, 0.04), (0.03, 0.16)], loc=(0, 0, 1.27), sw=W_DARK, segs=8, smooth=False)
-    p.socket("Lantern", (0, 0, 1.1))
+    p.box((0.42, 0.42, 0.18), (0, 0, 0), sw=ST_MID, base=True, bevel=0.05)
+    p.box((0.2, 0.2, 0.36), (0, 0, 0.18), sw=W_DARK, base=True, taper=0.85)
+    p.box((0.33, 0.33, 0.05), (0, 0, 0.54), sw=W_DARK, base=True)
+    p.lathe([(0.10, 0.0), (0.16, 0.064), (0.17, 0.176), (0.13, 0.272), (0.08, 0.304)], loc=(0, 0, 0.59), sw=ORANGE, segs=10, glow=True)
+    p.lathe([(0.11, 0), (0.18, 0.032), (0.025, 0.128)], loc=(0, 0, 0.894), sw=W_DARK, segs=8, smooth=False)
+    p.socket("Lantern", (0, 0, 0.74))
     return p
 
 

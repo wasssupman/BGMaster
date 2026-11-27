@@ -145,7 +145,7 @@ def voronoi(h, w, spacing, jitter, seed, periodic=False, chunk=200):
     return F1, F2, ID, DX, DY
 
 
-def cobbles(h, w, spacing, seed, tones, grout, periodic=False):
+def cobbles(h, w, spacing, seed, tones, grout, periodic=False, rim=0.13):
     F1, F2, ID, DX, DY = voronoi(h, w, spacing, 0.38, seed, periodic)
     r = np.random.default_rng(seed + 9)
     tone_idx = r.integers(0, len(tones), size=ID.max() + 1)
@@ -155,7 +155,7 @@ def cobbles(h, w, spacing, seed, tones, grout, periodic=False):
     # Rounded, pillowy stones: light from the top-left, a soft dark rim bottom-right.
     bevel = np.clip(-(DX + DY) / (spacing * 0.8), -1, 1)
     inner = smoothstep(3.0, 18.0, edge)
-    shade = 1.0 + 0.13 * bevel * (1 - 0.5 * inner) - 0.13 * (1 - inner) ** 2
+    shade = 1.0 + 0.13 * bevel * (1 - 0.5 * inner) - rim * (1 - inner) ** 2
     col = col * shade[..., None]
     gap = 2.2 + 1.6 * (periodic_noise(h, w, 40, seed + 3) * 0.5 + 0.5)
     g = smoothstep(gap - 1.2, gap + 1.6, edge)[..., None]
@@ -186,7 +186,7 @@ def build_plaza():
     PX = 100
     W, H = 29 * PX, 12 * PX
     col = cobbles(H, W, 60, 7, [(0.69, 0.63, 0.64), (0.72, 0.65, 0.61), (0.65, 0.61, 0.66), (0.74, 0.68, 0.64), (0.67, 0.62, 0.62)],
-                  (0.36, 0.29, 0.38))
+                  (0.56, 0.50, 0.54), rim=0.06)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     # Edge course: large slabs inside the boundary so the battle edge reads at a glance.
     band = 0.55 * PX
@@ -200,77 +200,66 @@ def build_plaza():
     slab = np.array([0.79, 0.72, 0.64], np.float32)[None, None, :] * slab_tone[slab_id][..., None]
     seam_along = np.abs(((along + 0.6 * PX) % (1.2 * PX)) - 0.6 * PX) > (0.6 * PX - 3)
     seam_in = np.abs(dedge - band) < 2.5
-    slab = np.where((seam_along | seam_in)[..., None], np.array([0.24, 0.19, 0.28], np.float32), slab)
+    slab = np.where((seam_along | seam_in)[..., None], np.array([0.58, 0.52, 0.52], np.float32), slab)
     outer = dedge < 4
-    slab = np.where(outer[..., None], np.array([0.24, 0.19, 0.28], np.float32), slab)
+    slab = np.where(outer[..., None], np.array([0.44, 0.37, 0.44], np.float32), slab)
     col = np.where(in_band[..., None], slab, col)
     col = painterly(col, 13)
 
-    # Central festival mandala, painted onto the stones and worn by feet.
+    # No painted motif on the battle floor (zone map: 전투영역 바닥 금지(합의), Revision 2, 2026-11-27).
     cx, cy = W / 2, H / 2
-    dx, dy = (xx - cx) / PX, (yy - cy) / PX
-    rr = np.sqrt(dx * dx + dy * dy)
-    th = np.arctan2(dy, dx)
-    wear = smoothstep(-0.35, 0.55, periodic_noise(H, W, 26, 99)) * 0.38 + 0.25 * smoothstep(0.2, 0.9, periodic_noise(H, W, 6, 98))
-    paint = np.zeros((H, W, 3), np.float32); alpha = np.zeros((H, W), np.float32)
 
-    def put(mask, rgb, a=0.88):
-        nonlocal paint, alpha
-        m = mask.astype(np.float32) * a
-        paint = paint * (1 - m[..., None]) + np.array(rgb, np.float32) * m[..., None]
-        alpha = np.maximum(alpha, m)
-
-    put((rr > 2.72) & (rr < 3.02), (0.70, 0.17, 0.22))
-    put((rr > 2.42) & (rr < 2.52), (0.93, 0.72, 0.28))
-    for k in range(16):  # small sun rays between the rings
-        a0 = k * 2 * math.pi / 16
-        d = np.abs(np.angle(np.exp(1j * (th - a0))))
-        put((rr > 2.52) & (rr < 2.72) & (d < 0.07), (0.93, 0.72, 0.28))
-    petals = 12
-    for k in range(petals):
-        a0 = k * 2 * math.pi / petals
-        d = np.abs(np.angle(np.exp(1j * (th - a0))))
-        t = np.clip((rr - 0.85) / 1.45, 0, 1)
-        width = 0.23 * np.maximum(np.sin(math.pi * t), 0) ** 0.8
-        put((rr > 0.85) & (rr < 2.30) & (d < width), (0.95, 0.71, 0.26) if k % 2 == 0 else (0.93, 0.44, 0.22))
-        put((rr > 1.05) & (rr < 2.05) & (d < width * 0.28), (0.70, 0.17, 0.22))
-    put(rr < 0.78, (0.70, 0.17, 0.22))
-    put((rr > 0.52) & (rr < 0.60), (0.95, 0.85, 0.62))
-    put(rr < 0.30, (0.97, 0.88, 0.66))
-    grout_dark = (col.mean(-1) < 0.3)
-    a = alpha * (1 - wear) * np.where(grout_dark, 0.35, 1.0)
-    lum = col.mean(-1, keepdims=True) / 0.65
-    col = col * (1 - a[..., None]) + paint * np.clip(lum, 0.6, 1.15) * a[..., None]
-
-    # Confetti and petals, denser towards the edges and stalls.
+    # Confetti: small, low saturation (blended towards the stone tone), dense along the edges and sparse in the
+    # middle, so it reads as leftovers and not as a battle effect. Petals only near the edges beside the
+    # planters (south fence, x = +-5.4, +-11.2 m) and the flower pots (north, x = +-3.3 m).
     img = Image.fromarray((np.clip(col, 0, 1) * 255 + 0.5).astype(np.uint8)).convert("RGBA")
     over = Image.new("RGBA", img.size, (0, 0, 0, 0))
     dr = ImageDraw.Draw(over)
-    conf = [(214, 46, 62), (244, 190, 66), (36, 156, 160), (240, 140, 170), (250, 236, 200), (150, 120, 210), (240, 120, 40)]
+    stone = np.array([176, 162, 162], np.float32)
+    raw = [(214, 46, 62), (244, 190, 66), (36, 156, 160), (240, 140, 170), (250, 236, 200), (150, 120, 210), (240, 120, 40)]
+    conf = [tuple(int(v) for v in (np.array(c, np.float32) * 0.55 + stone * 0.45)) for c in raw]
     r = np.random.default_rng(31)
     placed = 0
-    while placed < 1500:
+    stage_x = cx - 11.5 * PX      # the stage stands outside the north-west edge (row 0 = north)
+    while placed < 1400:
         x, y = r.random() * W, r.random() * H
         ex = min(x, W - x) / (W / 2); ey = min(y, H - y) / (H / 2)
-        centre = math.hypot((x - cx) / PX, (y - cy) / PX)
-        p = 0.25 + 0.75 * (1 - min(ex, ey)) ** 1.6
-        if centre < 3.1:
-            p *= 0.25
+        p = 0.05 + 0.95 * (1 - min(ex, ey)) ** 5.0                        # mostly the inner ~0.5-1 m along the curb
         if r.random() > p:
             continue
         placed += 1
-        L, Wd = r.uniform(6, 13), r.uniform(3.5, 6.5)
+        L, Wd = r.uniform(7, 11), r.uniform(4, 5.5)
         ang = r.uniform(0, math.pi)
         ca, sa = math.cos(ang), math.sin(ang)
         pts = [(x + ca * L / 2 * sx - sa * Wd / 2 * sy, y + sa * L / 2 * sx + ca * Wd / 2 * sy) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         c = conf[r.integers(len(conf))]
-        dr.polygon(pts, fill=c + (int(r.uniform(190, 245)),))
-    for _ in range(320):
-        x, y = r.random() * W, r.random() * H
-        if math.hypot((x - cx) / PX, (y - cy) / PX) < 3.1 and r.random() < 0.8:
+        dr.polygon(pts, fill=c + (int(r.uniform(150, 200)),))
+    # In front of the stage (north-west), a visibly denser drift that fades out, no hard shape.
+    for _ in range(420):
+        x = stage_x + r.normal(0, 1.5 * PX)
+        y = abs(r.normal(0, 0.9 * PX))
+        if not (0 <= x < W and 0 <= y < H):
             continue
-        a, b = r.uniform(5, 8), r.uniform(3, 4.5)
-        dr.ellipse((x - a, y - b, x + a, y + b), fill=(244, 160, 186, 225))
+        L, Wd = r.uniform(7, 11), r.uniform(4, 5.5)
+        ang = r.uniform(0, math.pi)
+        ca, sa = math.cos(ang), math.sin(ang)
+        pts = [(x + ca * L / 2 * sx - sa * Wd / 2 * sy, y + sa * L / 2 * sx + ca * Wd / 2 * sy) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        dr.polygon(pts, fill=conf[r.integers(len(conf))] + (int(r.uniform(160, 210)),))
+    petal = tuple(int(v) for v in (np.array((244, 160, 186), np.float32) * 0.6 + stone * 0.4))
+    sources = [(xm, H - 1) for xm in (-11.2, -5.4, 5.4, 11.2)] + [(xm, 0) for xm in (-3.3, 3.3)]
+    for sx_m, sy_px in sources:
+        sx_px = cx + sx_m * PX
+        for _ in range(14):                                      # a small cluster right beside each planter / pot
+            x = sx_px + r.normal(0, 0.28 * PX)
+            y = sy_px + (1 if sy_px == 0 else -1) * abs(r.normal(0, 0.3 * PX))
+            if not (0 <= x < W and 0 <= y < H):
+                continue
+            a, b = r.uniform(6, 9), r.uniform(4, 5.5)               # filled teardrop-ish ovals, ~4-6 px on screen
+            ang = r.uniform(0, math.pi)
+            pts = [(x + a * math.cos(t) * math.cos(ang) - b * math.sin(t) * math.sin(ang) * (1.0 - 0.35 * math.cos(t)),
+                    y + a * math.cos(t) * math.sin(ang) + b * math.sin(t) * math.cos(ang) * (1.0 - 0.35 * math.cos(t)))
+                   for t in np.linspace(0, 2 * math.pi, 14, endpoint=False)]
+            dr.polygon(pts, fill=petal + (230,))
     over = over.filter(ImageFilter.GaussianBlur(0.6))
     img = Image.alpha_composite(img, over).convert("RGB")
     img.save(os.path.join(OUT, "FestivalPlaza.png"))

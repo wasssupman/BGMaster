@@ -51,7 +51,7 @@ public static class CityFestivalBuilder
         },
         ConfettiRate = 12f,
         MotesName = "Neon Motes", MoteA = new Color(.40f, .90f, 1f), MoteB = new Color(1f, .42f, .78f), MoteBoost = 2.4f,
-        InkColor = new Color(.05f, .05f, .13f, 1f), InkWidth = 3.0f, InkCrease = .6f,
+        InkColor = new Color(.05f, .05f, .13f, 1f), InkWidth = 2.65f, InkCrease = .6f,
         NoShadow = new HashSet<string> { "SM_StreetGround", "SM_LitterPatch" },
         BoundsLog = new[] { "SM_ExitArch", "SM_FoodTruck_A", "SM_StreetLamp", "SM_ArenaFloor" },
         ArenaName = "Battle Block Party 29 x 12", KeyLightName = "Blue Hour Key", PostName = "City Festival Post",

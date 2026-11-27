@@ -23,6 +23,9 @@ and never approves its own work.
 - [ ] **Change to an existing theme**, however small, a texture-only edit included → `theme-revision`.
 - [ ] **Single asset outside a theme** → `references/generic-asset.md` (the pack's general procedure:
       analysis, brief template, reference-image match, MCP use).
+- [ ] **Battle props question**: for a new theme, or any request for props inside the battle area, the N × M
+      props must be answered in the brief's `## Battle props` (a list, or "none" with the user's words) before
+      modelling. Unanswered → ask. Question, defaults and build rules: `references/battle-props.md`.
 - [ ] Load the specialist skills each gate needs: `references/skill-routing.md` (routing table,
       multi-skill chains, decision trees).
 - [ ] Project conventions: `references/project-overrides.md`. They win over anything in the generic pack.
@@ -48,7 +51,7 @@ and never approves its own work.
 - Start a reviewer before the brief and comments describe the current state.
 - Say "done" or "the verdict is in" before you have read the reviewer's result.
 - Build anything from a concept image into a `금지` zone of the zone map.
-- Model before G0 is approved.
+- Model before G0 is approved, or battle props before the question above is answered.
 - Describe Blender UI steps when MCP can execute them; reset factory settings in the live Blender.
 - Apply destructive operations without a backup.
 
@@ -57,6 +60,7 @@ and never approves its own work.
 - Brief before modelling, with budgets and a scale reference.
 - `COL_` collections from the start; `SM_` / `MAT_` / `LGT_` / `CAM_` names.
 - Activate the style skill for the art direction; don't mix styles without direction.
+  For BGMaster themes the art direction is `references/style/style-core.md`; a style skill may only add to it, never override it.
 - Screenshot or render after materials, lighting and each refinement pass.
 - Validate before export; export only after validation.
 - Stop hook: `.claude/hooks/production_check.py` checks the brief's records. Run it by hand with
@@ -67,6 +71,7 @@ and never approves its own work.
 | Topic | Reference |
 |---|---|
 | Project conventions | `references/project-overrides.md` |
+| Battle props: question, defaults, build rules | `references/battle-props.md` |
 | Routing, chains, decision trees | `references/skill-routing.md` |
 | Generic single-asset procedure | `references/generic-asset.md` |
 | Universal pipeline | `../references/asset-pipeline.md` |

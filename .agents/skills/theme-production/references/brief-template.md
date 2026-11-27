@@ -14,6 +14,7 @@ and with the judge named. Independent reviewers read only what is above the gate
 - **Exclusions:** ...
 - **Time of day / mood:** ...
 - **References:** <files or "none">
+- **Battle props:** <default set / user's sizes / none>, details in `## Battle props`
 - **Fixed conditions kept?** <user's answer>
 
 ## Hard rules
@@ -27,9 +28,21 @@ These are out of the realistic-imagine debate. Only the user changes them.
    middle, so the West / East strips are narrow on screen. A point at height h shows ~0.9·h m further north at
    screen centre, up to ~1.45·h at the top edge.
 4. South (camera side) props ≤ 1.1 m.
-5. The battle area stays clear for fighters.
+5. The battle area holds only the props listed in `## Battle props`; everything else stays out.
 6. Individually built theme props on all four sides.
 7. <each user exclusion, one per line>
+
+## Battle props
+
+Defaults and build rules: `.agents/skills/blender-director/references/battle-props.md`.
+If there are none: "none", with the user's words.
+
+- **Cell:** 1 m; **height limit:** 1.5 m; **initial placement:** the standard table (12 props, 32 cells)
+- **Deviations from the defaults:** <none, or the user's words>
+
+| Slot | Prop | Height (m) | Placements `(c, r)` turn | Also in background |
+|---|---|---|---|---|
+| `1x1_A` | `SM_Battle_1x1_A_<Name>` | | (3, 8) 0°; (25, 3) 0° | |
 
 ## Zone map
 
@@ -38,6 +51,7 @@ The zone map replaces the old per-zone layout table, so height rules live here.
 | 구역 | 범위 | 높이 규칙 | 상상 | 허용되는 것 | 근거 |
 |---|---|---|---|---|---|
 | 전투영역 바닥 | | 평평 | 금지(고정) | | |
+| 전투영역 프랍 | `## Battle props` | ≤ 1.5 m | 금지(고정) | 목록의 프랍만 | |
 | 전투영역 가장자리 | | | | | |
 | 북 | | | | | |
 | 남 | | ≤ 1.1 m | | | |
@@ -60,12 +74,29 @@ Where the image disagrees with the zone map, the zone map wins.
 
 - **Type:** environment theme (battle backdrop) built from individual props
 - **Target:** Unity 6 URP, PC; fixed battle camera
-- **Style:** ...
+- **Style:** project style guide `.agents/skills/blender-director/references/style/style-core.md` (S1-S8); theme values in `## Look`
 - **Pivot:** floor contact, base centre; prop front faces Blender -Y
 - **Export:** one FBX per prop (-Z forward, Y up, baked space transform, unit scale), layout JSON, Unity prefabs
 - **Budgets:** per prop S ≤ 150 / M ≤ 600 / L ≤ 1,500 tris; scene ≤ 30,000 tris and ≤ 35,000 GPU verts;
   per frame target ≤ 120,000 verts
 - **Active skills:** ...
+
+## Look
+
+The style rules S1-S8 are fixed for every theme. This table holds only what the theme chooses.
+Presets: `.agents/skills/blender-director/references/style/moods.md`. Mood is set at G0; the rest is filled
+by G3 and kept current. Differences from ApricotHarborPlaza in brightness, colour or time of day are not
+violations.
+
+| Item | Value |
+|---|---|
+| Mood preset (`moods.md`) | |
+| Key light (colour, elevation ≥ 40°) | |
+| Shade / mid tint | |
+| Ink hue (dark tinted, screen luma 25-45) | |
+| Emissive / Bloom | |
+| Fog | none until the Uber shader has fog |
+| Deviations from S1-S8 | none, or the user's words |
 
 ## Gates
 

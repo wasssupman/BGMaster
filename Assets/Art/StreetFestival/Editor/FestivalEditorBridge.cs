@@ -13,6 +13,12 @@ using UnityEngine.SceneManagement;
 //   camdefaults : apply BattleCameraDefaults to the battle scenes (Street / City Festival, Apricot Harbor plaza):
 //                 before/after captures into each theme's Renders/, Brain on, scene saved; refuses if a scene is dirty
 //   camcapture : the same sequence without changing anything (captures only)
+//   celbefore | celafter : captures only (nothing changed or saved) of the scenes that use the Festival Cel shader
+//                 (Street / City Festival, Steampunk) into each theme's Renders/keylight_<before|after>_<scene>_<stamp>.png
+//   revbefore | revafter : capture only (nothing changed or saved) of the open theme scene into its Renders/revision_<before|after>_<scene>_<stamp>.png,
+//                 logging the ink (HarborInkCamera) and sun shadow state; for theme-revision evidence
+//   inkab : ink width A/B of the open theme scene (1.5 / 2 / 2.5 / 2.65 / 3 / 3.1 px at 1080p) into Renders/inkab_w<width>_<scene>_<stamp>.png;
+//           the width is changed in memory and restored, nothing saved
 //   camdump : log the open scene's cameras (Camera, CinemachineBrain, CinemachineCamera lens, framing) and the Scene view camera
 //   harborbefore | harborafter : leave Play mode, snapshot both harbor scenes (HarborMeshTools.Snapshot);
 //   harborafter applies the shared-vertex import settings first. Ends with the harbor scene open.
@@ -37,6 +43,13 @@ static class FestivalEditorBridge
         ("Assets/Scenes/StreetFestival.unity", "ArtSource/StreetFestival/Renders"),
         ("Assets/Scenes/CityFestival.unity", "ArtSource/CityFestival/Renders"),
         ("Assets/Scenes/ApricotHarborPlaza.unity", "ArtSource/ApricotHarbor/Renders"),
+    };
+
+    static readonly (string scene, string renders)[] CelScenes =
+    {
+        ("Assets/Scenes/StreetFestival.unity", "ArtSource/StreetFestival/Renders"),
+        ("Assets/Scenes/CityFestival.unity", "ArtSource/CityFestival/Renders"),
+        ("Assets/Scenes/Steampunk.unity", "ArtSource/Steampunk/Renders"),
     };
 
     // Runs over editor updates: a scene rendered in the same tick it was opened comes out black (volumes and
@@ -88,6 +101,96 @@ static class FestivalEditorBridge
             Debug.Log("[FestivalBridge] camdefaults finished");
         });
         camNext = EditorApplication.timeSinceStartup;
+    }
+
+    static void CaptureCelScenes(string label)
+    {
+        for (int i = 0; i < SceneManager.sceneCount; i++)
+            if (SceneManager.GetSceneAt(i).isDirty)
+            {
+                Debug.LogWarning($"[FestivalBridge] cel{label} refused: '{SceneManager.GetSceneAt(i).path}' has unsaved changes - save it first");
+                return;
+            }
+        string back = SceneManager.GetActiveScene().path;
+        string stamp = System.DateTime.Now.ToString("yyyyMMdd-HHmmss");
+        camSteps = new System.Collections.Generic.Queue<System.Action>();
+        foreach (var (scenePath, renders) in CelScenes)
+        {
+            string key = Path.GetFileNameWithoutExtension(scenePath);
+            camSteps.Enqueue(() => UnityEditor.SceneManagement.EditorSceneManager.OpenScene(scenePath));
+            camSteps.Enqueue(() =>
+            {
+                string file = Path.Combine(renders, $"keylight_{label}_{key}_{stamp}.png");
+                if (Camera.main) ThemeSceneBuilder.CaptureCamera(Camera.main, file);
+                Debug.Log($"[FestivalBridge] cel{label} {file}");
+            });
+        }
+        camSteps.Enqueue(() =>
+        {
+            if (!string.IsNullOrEmpty(back)) UnityEditor.SceneManagement.EditorSceneManager.OpenScene(back);
+            Debug.Log($"[FestivalBridge] cel{label} finished");
+        });
+        camNext = EditorApplication.timeSinceStartup;
+    }
+
+    // theme-revision evidence: one capture of the open scene (if it is a known theme scene) through its main camera into
+    // that theme's Renders/revision_<before|after>_<scene>_<stamp>.png. Nothing is changed or saved. Logs the ink and sun
+    // shadow state with it (style guide S3 / S1 records).
+    static void CaptureRevision(string label)
+    {
+        string scenePath = SceneManager.GetActiveScene().path;
+        string renders = null;
+        foreach (var (s, r) in BattleScenes) if (s == scenePath) renders = r;
+        foreach (var (s, r) in CelScenes) if (s == scenePath) renders = r;
+        if (renders == null) { Debug.LogWarning($"[FestivalBridge] rev{label} refused: '{scenePath}' is not a known theme scene"); return; }
+        string key = Path.GetFileNameWithoutExtension(scenePath);
+        string file = Path.Combine(renders, $"revision_{label}_{key}_{System.DateTime.Now:yyyyMMdd-HHmmss}.png");
+        camSteps = new System.Collections.Generic.Queue<System.Action>();
+        camSteps.Enqueue(() =>
+        {
+            var cam = Camera.main;
+            if (!cam) { Debug.LogWarning($"[FestivalBridge] rev{label}: no Main Camera in {scenePath}"); return; }
+            var ink = cam.GetComponent<HarborInkCamera>();
+            var sb = new System.Text.StringBuilder($"[FestivalBridge] rev{label} {file} ink={(ink ? (ink.enabled ? "on" : "off") : "none")}");
+            foreach (var l in Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
+                if (l.type == LightType.Directional) sb.Append($" sun '{l.name}' shadows={l.shadows}");
+            ThemeSceneBuilder.CaptureCamera(cam, file);
+            Debug.Log(sb.ToString());
+        });
+        camNext = EditorApplication.timeSinceStartup + 1.5;
+    }
+
+    // Ink width A/B (style guide S3, methods.md): captures of the open theme scene with the ink material's silhouette width
+    // set to each test value in memory, into Renders/inkab_w<width>_<scene>_<stamp>.png. The original width is restored
+    // after the last capture; nothing is saved.
+    static readonly float[] InkAbWidths = { 1.5f, 2f, 2.5f, 2.65f, 3f, 3.1f };
+    static void CaptureInkAB()
+    {
+        string scenePath = SceneManager.GetActiveScene().path;
+        string renders = null;
+        foreach (var (s, r) in BattleScenes) if (s == scenePath) renders = r;
+        foreach (var (s, r) in CelScenes) if (s == scenePath) renders = r;
+        var cam = Camera.main;
+        var inkCam = cam ? cam.GetComponent<HarborInkCamera>() : null;
+        var mat = inkCam ? new SerializedObject(inkCam).FindProperty("ink").objectReferenceValue as Material : null;
+        if (renders == null || mat == null) { Debug.LogWarning($"[FestivalBridge] inkab refused: '{scenePath}' is not a theme scene with ink"); return; }
+        string key = Path.GetFileNameWithoutExtension(scenePath);
+        string stamp = System.DateTime.Now.ToString("yyyyMMdd-HHmmss");
+        float original = mat.GetFloat("_Width");
+        camSteps = new System.Collections.Generic.Queue<System.Action>();
+        foreach (float w in InkAbWidths)
+        {
+            float width = w;
+            camSteps.Enqueue(() => mat.SetFloat("_Width", width));
+            camSteps.Enqueue(() =>
+            {
+                string file = Path.Combine(renders, $"inkab_w{width:0.00}_{key}_{stamp}.png");
+                ThemeSceneBuilder.CaptureCamera(Camera.main, file);
+                Debug.Log($"[FestivalBridge] inkab {file}");
+            });
+        }
+        camSteps.Enqueue(() => { mat.SetFloat("_Width", original); Debug.Log($"[FestivalBridge] inkab finished, width restored to {original}"); });
+        camNext = EditorApplication.timeSinceStartup + 1.0;
     }
 
     static void StepCameraDefaults(double now)
@@ -242,6 +345,17 @@ static class FestivalEditorBridge
                     break;
                 case "camcapture":          // after-captures only (no change), same settle-time sequence
                     if (!EditorApplication.isPlaying) ApplyCameraDefaults(false);
+                    break;
+                case "celbefore":
+                case "celafter":
+                    if (!EditorApplication.isPlaying) CaptureCelScenes(cmd.Substring(3));
+                    break;
+                case "revbefore":
+                case "revafter":
+                    if (!EditorApplication.isPlaying) CaptureRevision(cmd.Substring(3));
+                    break;
+                case "inkab":
+                    if (!EditorApplication.isPlaying) CaptureInkAB();
                     break;
                 case "camdump":
                     LogCameras();

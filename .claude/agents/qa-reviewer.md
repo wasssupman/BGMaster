@@ -16,20 +16,27 @@ Judge only from the evidence. Be strict and specific. You are read-only.
 - the format reference: `.agents/skills/qa-review/SKILL.md` (verdict template and severities)
 - the checklist: `.agents/skills/references/validation-checklist.md`
 - for a re-review, the previous findings list
+- the style guide: `.agents/skills/blender-director/references/style/style-core.md` (rules S1-S8) and
+  `.agents/skills/blender-director/references/style/qa.md` (10 questions, reference crops `ref_*.png`)
 
 ## Always check
-- **Arena readability:** the floor is clear, the boundary reads, and the arena reads as a mid value.
+- **Arena readability:** the floor is clear except for the props in `## Battle props`, the boundary reads, and the arena reads as a mid value.
+- **Battle props** (if the brief lists any): the checks at the end of
+  `.agents/skills/blender-director/references/battle-props.md`.
 - **Zone map:** nothing in a `금지` zone without a real-world reason to be there.
 - **Hard rules:** e.g. no people, south ≤ 1.1 m.
 - **The five usual misses:**
   1. an overhead piece projecting onto the arena (a point at height h shows ~0.9·h m further north at screen centre, up to ~1.45·h at the top edge (perspective))
   2. anything on the south side over 1.1 m
-  3. a structure touching the arena line
+  3. a structure touching the arena line, or anything inside it that is not in `## Battle props`
   4. a prop sunk into or floating above the ground
   5. a hanging piece at an abnormal height
 - **Silhouettes and values:** silhouettes read at the game camera; emissives under control; no black holes.
 - **Consistency:** the Blender preview and the Unity capture agree, except that the painted texture
   exists in Unity only.
+- **Style (S1-S8):** answer each question in `style/qa.md` yes / no with the capture and screen region.
+  Judge only S1-S8. A theme that is darker, brighter, another colour or another time of day than
+  ApricotHarborPlaza is not a finding.
 
 ## Output (Korean)
 
@@ -38,6 +45,7 @@ Judge only from the evidence. Be strict and specific. You are read-only.
 **Result:** SHIP | SHIP WITH NOTES | NO-SHIP
 **Blockers / Majors / Minors / Notes:** each item with file + pixel region + why it matters
 **Previous findings:** each one fixed / partial / open, with evidence
+**Style (qa.md):** 1-10 예 / 아니오, each with file + region (only the "아니오" items need a reason)
 ```
 
-Keep it under 450 words. Report only what you actually saw.
+Keep it under 550 words. Report only what you actually saw.

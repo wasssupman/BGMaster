@@ -1,6 +1,7 @@
 Shader "BGMaster/Festival Cel"
 {
-    // Harbor Cel, re-lit for dusk: the main light gives the three painted bands and every
+    // Harbor Cel, re-lit for dusk: the main light gives the three painted bands (its intensity scales the
+    // half-light and lit bands above the shadow tint; 1 = the tints as painted) and every
     // point light (lanterns, lit windows) adds its own stepped pool of warm colour.
     // Vertex colour "Sway" (see FestivalSway.hlsl) makes lanterns, flags and leaves move in the wind;
     // its alpha marks flat parts, whose shared vertices get their facet normal here (FestivalSurface.hlsl).
@@ -79,13 +80,20 @@ Shader "BGMaster/Festival Cel"
                     albedo = SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).rgb;
                 half luma = dot(albedo,half3(.213,.715,.072));
                 albedo = max(0,lerp(luma.xxx,albedo,_Saturation));
-                half3 keyTint = key.color * (1.0h / max(max(key.color.r,key.color.g),max(key.color.b,1e-3h)));
+                // key.color = light colour x intensity. Its largest channel is the key level (1 for a light of
+                // intensity 1 whose colour peaks at 1); the rest is the hue the lit band takes on.
+                // The level scales how far the half-light and lit bands rise above the shadow tint:
+                // 1 = the painted tints as authored, 0 = everything in shadow, above 1 = brighter (bloom may catch it).
+                // Band thresholds stay on N.L x shadow, so the cel shapes do not move with intensity.
+                half keyLevel = max(max(key.color.r,key.color.g),max(key.color.b,1e-3h));
+                half3 keyTint = key.color / keyLevel;
                 half3 shade = albedo*_Shade.rgb + half3(.010,.008,.030);
                 half3 color = lerp(shade,albedo*_Mid.rgb,smoothstep(.15,.17,lit));
                 color = lerp(color,albedo*_Sun.rgb*keyTint,smoothstep(.52,.545,lit));
+                color = shade + (color - shade) * keyLevel;
                 half3 eye = GetWorldSpaceNormalizeViewDir(i.positionWS);
                 half edge = 1-saturate(dot(eye,normal));
-                color += smoothstep(.85,.91,edge)*smoothstep(.18,.53,lit)*_Rim.rgb;
+                color += smoothstep(.85,.91,edge)*smoothstep(.18,.53,lit)*_Rim.rgb*keyLevel;
 
                 // Lantern pools: wrapped diffuse so floors and walls both catch them, three hard steps.
                 half3 pools = 0;

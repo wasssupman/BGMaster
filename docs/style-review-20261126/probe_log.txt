@@ -1,0 +1,47 @@
+BEGIN round 2 back=Assets/Scenes/ApricotHarborPlaza.unity sceneCount=1 time=17:18:05
+pipeline=PC_RPAsset quality=PC colorSpace=Linear srpBatcher=True buildTarget=StandaloneOSX gfx=Metal
+urpAsset volumeProfile=SampleSceneProfile hdr=True shadowDistance=50 cascades=4 softShadows=True softQuality=3
+rendererData=PC_Renderer mode=ForwardPlus depthPriming=Disabled dirty=False features=[ScreenSpaceAmbientOcclusion(ScreenSpaceAmbientOcclusion) active=True]
+volumeManager globalDefault=DefaultVolumeProfile qualityDefault=SampleSceneProfile
+playerSettings staticBatching=1 dynamicBatching=0
+srpCompat api code=Shader,Int32 why=Shader,Int32,Int32
+srpCompat BGMaster/Harbor Cel: subshaders=1 | sub0 code=0 reason='OK ()' passes=[CelForward,DepthNormals,ShadowCaster,DepthOnly]
+srpCompat BGMaster/Festival Cel: subshaders=1 | sub0 code=0 reason='OK ()' passes=[CelForward,ShadowCaster,DepthOnly,DepthNormals]
+srpCompat BGMaster/Festival Glow: subshaders=1 | sub0 code=0 reason='OK ()' passes=[GlowForward,DepthOnly,DepthNormals]
+srpCompat BGMaster/Festival Particle: subshaders=1 | sub0 code=0 reason='OK ()' passes=[FestivalParticle]
+srpCompat BGMaster/Harbor Ink: subshaders=1 | sub0 code=0 reason='OK ()' passes=[<Unnamed Pass 0>]
+srpCompat Universal Render Pipeline/Simple Lit: subshaders=3 | sub0 code=0 reason='OK ()' passes=[ForwardLit,ShadowCaster,GBuffer,DepthOnly,DepthNormals,Meta,Universal2D,MotionVectors,XRMotionVectors] | sub1 code=0 reason='OK ()' passes=[<Unnamed Pass 0>] | sub2 code=0 reason='OK ()' passes=[<Unnamed Pass 0>]
+srpCompat Universal Render Pipeline/Lit: subshaders=3 | sub0 code=0 reason='OK ()' passes=[ForwardLit,ShadowCaster,GBuffer,DepthOnly,DepthNormals,Meta,Universal2D,MotionVectors,XRMotionVectors] | sub1 code=0 reason='OK ()' passes=[<Unnamed Pass 0>] | sub2 code=0 reason='OK ()' passes=[<Unnamed Pass 0>]
+---- r2 opened Assets/Scenes/ApricotHarborPlaza.unity
+Harbor: r2 ink component enabled(as saved)=True
+captured Harbor_r2_ink.png
+captured Harbor_r2_noink.png
+captured Harbor_r2_np_ink.png
+captured Harbor_r2_np_noink.png
+captured Harbor_r2_np_mask.png
+---- r2 opened Assets/Scenes/StreetFestival.unity
+Street: r2 ink component enabled(as saved)=False
+captured Street_r2_ink.png
+captured Street_r2_noink.png
+captured Street_r2_np_ink.png
+captured Street_r2_np_noink.png
+captured Street_r2_np_mask.png
+---- r2 opened Assets/Scenes/CityFestival.unity
+City: r2 ink component enabled(as saved)=True
+captured City_r2_ink.png
+captured City_r2_noink.png
+captured City_r2_np_ink.png
+captured City_r2_np_noink.png
+captured City_r2_np_mask.png
+---- r2 opened Assets/Scenes/Steampunk.unity
+Steam: r2 ink component enabled(as saved)=True
+captured Steam_r2_ink.png
+captured Steam_r2_noink.png
+captured Steam_r2_np_ink.png
+captured Steam_r2_np_noink.png
+captured Steam_r2_np_mask.png
+RESTORE rendererData mode=ForwardPlus dirty=False features=[ScreenSpaceAmbientOcclusion active=True dirty=False]
+RESTORE scenes: Assets/Scenes/ApricotHarborPlaza.unity dirty=False
+END time=17:18:31
+QUEUE EMPTY
+cleanup: deleting probe

@@ -38,7 +38,7 @@ and the skill that owns it is loaded before the phase starts.
 - **Materials:**
   - Props: 2 (CityColors cel, CityGlow neon/bulbs).
   - Ground: 2 (plaza, street).
-  - Shared shaders: Festival Cel / Glow / Particle; post: HarborInk.
+  - Shared shaders: Festival Cel / Glow / Particle; post: HarborInk (silhouette 2.65 px at 1080p, same as every theme; was 3.0 until Revision 5).
 
 ## Active skills (pipeline order) and what each one owns
 1. blender-director: brief, routing, gates, final sign-off
@@ -288,3 +288,26 @@ and the skill that owns it is loaded before the phase starts.
   - **After:** `Renders/camera_after_CityFestival_20261125-105331.png`
   - **Docs updated:** brief target line and overhead rule (projection now ~0.9 h at screen centre, ~1.45 h at the top edge), `city_layout.py` docstring, brief template hard rule 3, project-overrides, realistic-imagine / theme-production / qa-reviewer / imaginer / realistic camera notes.
   - **Verification skipped (user instruction):** "캡처만 남기고 검수는 생략"
+- **Revision 4 (user): "세기 반영되게 바꿔" - the key light's intensity now affects the Festival Cel surfaces.**
+  - **Changes:** shared shader `Assets/Art/StreetFestival/FestivalCel.shader` (user decision on a shared asset). The main light's intensity used to be divided out (only its hue was kept), so the builder's `KeyIntensity` did nothing. Now key level = largest channel of colour x intensity; the half-light and lit bands and the rim glint rise above the shadow tint in proportion (1 = the painted tints as before, 0 = all shadow tint). Band thresholds unchanged. No scene, material or builder value changed. Capture-only bridge commands `celbefore` / `celafter` added to `FestivalEditorBridge.cs`.
+  - **Effect on this theme:** key intensity 0.85 (colour (.66,.74,1)) now applies: lit and half-lit surfaces are a little darker. Mean RGB 61.4/62.9/105.0 → 58.9/59.8/102.1 (8-bit); shadow areas unchanged.
+  - **Before:** `Renders/keylight_before_CityFestival_20261126-172228.png`
+  - **After:** `Renders/keylight_after_CityFestival_20261126-172309.png`
+  - **Re-verified:** no geometry, layout or material change, so G2-G5 numbers are untouched; shader compiled without errors in the open editor.
+  - **Docs updated:** `.agents/skills/blender-director/references/style/unity-look.md` (key light rows), `docs/style-improvement-plan.md` (problem row), shader comments.
+  - **Region means (8-bit RGB, before → after):** arena lit floor (400,350)-(1500,800) 61.1/72.7/128.2 → 57.5/68.0/124.0; north props 91.5/76.3/106.5 → 89.8/74.4/104.8; south strip (mostly shade) 33.7/29.9/57.2 → 32.6/28.6/56.4. Difference ×8: `Renders/keylight_diff_x8_CityFestival_20261126-172309.png`.
+  - **QA (independent):** SHIP WITH NOTES - no blocker or major; changes only as expected, no banding, blow-out, black areas or bloom change; arena still readable. Findings: unity-look.md line 35 still said KeyIntensity has no effect - fixed; whole-frame means only - fixed (region means + diff image above); City now about 4% darker than when approved, intent to confirm with the user - open (user). Carry-overs (same before and after): dark shadow smear inside the arena's left edge (x 60-160, y 650-720); north light pools reaching past the arena's top edge (x 1250-1400, y 250-330).
+  - **Realistic-imagine (screen):** 위반 1건 (기존, 이번 변경과 무관) - round 1 agreed: imaginer and realistic both found only the pre-existing dark smear inside the arena's left edge (no visible caster; reads like a hole or oil stain), already in the before capture; no new or worsened item. Realistic: blue-hour read improved (neon and pools stand out more). Reported to the user, not fixed in this revision.
+- **Revision 5 (user): 잉크 굵기 2.65로 통일 — 사용자 결정 "2.65로 통일 (Recommended)" (2026-11-27, 화풍 가이드 S3, A/B: `docs/ink-width-ab-20261127/`).**
+  - **Changes:** `Assets/Art/CityFestival/Editor/CityFestivalBuilder.cs`의 `InkWidth`를 3.0에서 2.65로 바꾸고 다시 빌드했습니다(bridge `cityrebuild`). 다른 변경은 없습니다.
+  - **Before:** `Renders/revision_before_CityFestival_20261127-105956.png`
+  - **After:** `Renders/revision_after_CityFestival_20261127-110044.png`. 빌더 캡처는 `Renders/unity_view_20261127-110038.png`입니다.
+  - **A/B captures (capture only):** `Renders/inkab_w1.50_CityFestival_20261127-105231.png`부터 `Renders/inkab_w3.10_CityFestival_20261127-105231.png`까지 6장입니다. 1.5 px와 3.1 px 사이에 바뀐 픽셀은 0.4 %입니다.
+  - **Re-verify:** objects 74, GPU verts 10,900, tris 9,833(변화 없음). `MAT_City_Ink` `_Width`는 2.65입니다.
+  - **Docs updated:** brief Materials line, `style/unity-look.md` 잉크 행과 테마 표.
+  - **QA (independent):** SHIP WITH NOTES - Blocker, Major, Minor 모두 없습니다. Before/After는 굵기 외에 차이가 없습니다.
+    - 기존 항목: 무대·스피커가 잉크 색에 가까운 짙은 면이라 외곽선이 안 보임(S4), 노란 차선 점선(S7, 브리프에 있음), 서쪽 바닥의 흐린 그림자 줄, 빛 웅덩이가 전투영역 북쪽 끝으로 번짐, 바리케이드 선 뭉침.
+  - **Realistic-imagine (screen):** 위반 0건(신규).
+    - 기존 항목(둘 다): 서쪽 바닥 x 55-165, y 650-725의 검은 자국이 구멍이나 기름처럼 읽힘. realistic이 고칠 가치가 가장 크다고 봄.
+    - realistic 의견: 차선 점선 양 끝이 갑자기 끊김, 출구 아치 뒤가 가게 벽, 고깔이 흩어져 있음, 낮은 화분이 화분으로 안 읽힘.
+    - imaginer: 이 브리프에 `## Zone map`과 `## Hard rules`가 없어 가장자리 판정이 약하다고 지적. 브리프에 있는 머리 위 장식이 화면에 보이지 않음.

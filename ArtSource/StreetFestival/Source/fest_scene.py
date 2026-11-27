@@ -1,6 +1,8 @@
 """Build the Street Festival scene in Blender (headless).
 
-  blender -b --factory-startup --python fest_scene.py -- [preview] [sheet] [export] [save]
+  blender -b --factory-startup --python fest_scene.py -- [preview] [sheet] [export] [layout] [save]
+  layout = write FestivalLayout.json only (no FBX), for placement-only changes
+  only=<SM_Name> (with export) = re-export just that prop FBX, so the other FBX stay as they are
 
 Blender layout space: arena centred at the origin, 29 m along X, 12 m along Y, back of the room at +Y.
 Unity mapping used for export (FBX -Z forward / Y up, Apply Transform):
@@ -33,7 +35,7 @@ def put(prop, x, y, yaw=0.0, z=0.0, name=None):
 put("SM_StreetGround", 0, 0)
 put("SM_ArenaFloor", 0, 0)
 # back edge: stage, stalls, the gate (exit), drum, banner poles, strings
-put("SM_Stage", -11.5, 8.2)
+put("SM_Stage", -11.5, 8.6)   # 8.2 -> 8.6 (Revision 3): the steps kept clear of the north curb band
 put("SM_FoodStall_A", -6.2, 7.55)
 put("SM_FestivalGate", 0, 7.4, name="Exit Gate")
 put("SM_FoodStall_B", 6.2, 7.55)
@@ -345,9 +347,14 @@ def render_sheet(masters):
         o.hide_render = True
 
 
+ONLY = {a[5:] for a in ARGS if a.startswith("only=")}   # export only these props, e.g. only=SM_LanternBollard
+
+
 def export(masters, records):
     os.makedirs(PROPS_OUT, exist_ok=True)
     for name, ob in masters.items():
+        if ONLY and name not in ONLY:
+            continue
         bpy.ops.object.select_all(action="DESELECT")
         for o in [ob] + list(ob.children):
             o.hide_set(False); o.hide_viewport = False
@@ -359,10 +366,14 @@ def export(masters, records):
             axis_forward="-Z", axis_up="Y", bake_space_transform=True, use_mesh_modifiers=True,
             mesh_smooth_type="OFF", use_tspace=False, colors_type="LINEAR", add_leaf_bones=False, bake_anim=False,
             path_mode="STRIP", embed_textures=False, use_custom_props=False)
+    write_layout(records)
+    print("exported", len(ONLY & set(masters)) if ONLY else len(masters), "props,", len(records), "placements")
+
+
+def write_layout(records):
     with open(LAYOUT_OUT, "w") as f:
         json.dump(dict(arena=dict(width=29.0, depth=12.0), camera=dict(position=[0, 26.0, 23.2], pitch=48.0, fov=27.0, projection="perspective"),
                        props=records), f, indent=1)
-    print("exported", len(masters), "props,", len(records), "placements")
 
 
 def main():
@@ -387,6 +398,9 @@ def main():
             lib_view.exclude = False
             bpy.data.collections["COL_PropLibrary"].hide_viewport = False
         export(masters, records)
+    if "layout" in ARGS and "export" not in ARGS:
+        write_layout(records)
+        print("layout written,", len(records), "placements")
     if "sheet" in ARGS:
         render_sheet(masters)
 
