@@ -31,7 +31,7 @@ Then propose theme-fitting props for the chosen sizes. The user approves the lis
 
 | Item | Default |
 |---|---|
-| Cell | 1 m × 1 m; grid aligned to the battle area (29 × 12 m = 29 × 12 cells) |
+| Cell | 1 m × 1 m; grid aligned to the battle area `W × D` of the brief (`W × D` cells; for example 29 × 12 m = 29 × 12 cells) |
 | N × M | N = width, left-right on screen (Blender X); M = depth, up-down on screen (Blender Y) |
 | Set | 6 kinds: 1×1 two, 2×1 two, 2×2 one, 3×2 one |
 | Height | ≤ 1.5 m (it hides about 1.35 m of the floor behind it at screen centre); ≤ 1.1 m if the prop is also used in the south zone |
@@ -64,8 +64,10 @@ swap themes by slot. A new kind of the same size takes the next letter; a slot i
 - Centre in Blender, battle area `W × D`: `x = -W/2 + c + w/2`, `y = -D/2 + r + d/2`. Unity: `(-x, 0, -y)`.
 - Inside the border ring: `1 ≤ c`, `c + w ≤ W - 1`, `1 ≤ r`, `r + d ≤ D - 1`.
 
-Standard placement for 29 × 12 m, turn 0, rows 5 and 6 are the clear route. Every theme uses it unless the
-user changes it; another battle-area size needs a new table approved by the user.
+The battle-area size is set per theme, so the placement is too. Lay the set out for the theme's `W × D`
+(two of each slot, a clear route through the middle rows, nothing in the border ring) and get the table
+approved by the user. The table below is the approved placement for a 29 × 12 m area (turn 0, rows 5 and 6
+are the clear route); use it as it is only when the theme has that size.
 
 | Slot | `_01` | `_02` |
 |---|---|---|

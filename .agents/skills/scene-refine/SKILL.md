@@ -16,7 +16,8 @@ Turn the user's words into an approved scene before anything is modelled. This i
 - [ ] 1. **Keep the request verbatim.** Copy `.agents/skills/theme-production/references/brief-template.md`
       to `ArtSource/<Theme>/PRODUCTION.md` and paste the user's words under `## Request (user, verbatim)`.
 - [ ] 2. **Ask the user**, in two batches (questions 1-4, then 5-7), each question with a recommended default:
-      1. battle-area size. The default is 29 × 12 m.
+      1. battle-area size, width × depth in metres. **There is no fixed size**: every theme sets its own.
+         Offer the sizes of the existing themes as examples and take the user's answer.
       2. battle props: the N × M theme props inside the battle area. Ask it as written in
          `.agents/skills/blender-director/references/battle-props.md`; the default is the 6-kind set there.
       3. ideas for required props. Whatever the user answers, step 3 below also builds the place inventory;
@@ -56,8 +57,9 @@ Turn the user's words into an approved scene before anything is modelled. This i
   decision to go on without an image.
 - **Battle props are approved with the prompt.** List each prop (name, N × M, height, count) in
   `## Battle props` and show the list in approval 1.
-- **Battle-area size is the user's.** If they pick a size other than 29 × 12 m, write it in
-  `## Hard rules` and use it in every later gate.
+- **Battle-area size is the user's, per theme.** Write it as `W × D` in `## Scene answers` and
+  `## Hard rules`. Every later number comes from it (floor texture size, zone ranges, battle-prop grid, bounds);
+  never assume a size from another theme.
 
 ## Concept image prompt (Codex)
 

@@ -9,7 +9,7 @@ and with the judge named. Independent reviewers read only what is above the gate
 
 ## Scene answers
 
-- **Battle area:** <W> × <D> m (default 29 × 12)
+- **Battle area:** <W> × <D> m (set per theme; no fixed size)
 - **Required props (user ideas):** ...
 - **Place inventory:** at least 30 kinds of things really found in such a place, each with its zone
   (north / south / west / east / overhead); built at G2-G3, or dropped with a reason
