@@ -106,7 +106,9 @@ them the approved concept is the target, checked with the gap list above.
   - `place()` wipes `COL_Lights`, which includes the key and rim lights, so always run `world()` after it.
   - Re-exec the scene script in every MCP call; the namespace does not persist.
   - Never reset factory settings.
-- Copy the City Festival source layout:
+- Set the battle-area size first: `fest_kit.set_arena(W, D)` in the scene script, `ArenaSize = new(W, D)` in the
+  builder config, `CAM_Battle` at `fest_kit.battle_camera_location()`. Take every arena number from the brief.
+- Copy the City Festival source layout (it is written for 29 × 12 m; replace its arena numbers):
   - `ArtSource/CityFestival/Source/city_*.py` on top of `fest_kit`
   - a `<Theme>Builder.cs` config for `Assets/Art/Themes/Editor/ThemeSceneBuilder.cs`
 - Project conventions are in `../blender-director/references/project-overrides.md`.

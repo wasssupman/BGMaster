@@ -11,7 +11,7 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 // Shared scene builder for the battle-backdrop themes (street festival, city festival, ...).
-// Every theme is the same contract: a 29 x 12 battle area in the centre, theme props built individually in Blender
+// Every theme is the same contract: a battle area in the centre (Theme.ArenaSize, set per theme), theme props built individually in Blender
 // and placed on all four sides. Blender exports Props/*.fbx (one prop each, LGT_* light sockets as children) and a
 // layout JSON (placements already in Unity space); this builder turns them into prefabs and a scene.
 // What differs per theme lives in a Theme: paths, material/texture names, light specs, key/rim light, grading.
@@ -58,7 +58,10 @@ public static class ThemeSceneBuilder
         public Vector2 PaletteGrid = new(8f, 4f);    // palette cells across, down
         public HashSet<string> NoShadow = new();
         public string[] BoundsLog = Array.Empty<string>();
-        public string ArenaName = "Battle Area 29 x 12", KeyLightName = "Key Light", PostName = "Post";
+        // battle area in metres, width (screen left-right, Unity X) x depth (Unity Z), centred on the origin.
+        // Set per theme; the bounds, the camera distance and the framing follow it. 29 x 12 is what the first themes use.
+        public Vector2 ArenaSize = new(29f, 12f);
+        public string ArenaName, KeyLightName = "Key Light", PostName = "Post";   // ArenaName null = "Battle Area <W> x <D>"
         // optional: materials with their own texture (props with real UVs instead of palette cells, e.g. the
         // steampunk landmarks). Each gets Festival Cel with _PaletteCells = 0 (or Festival Glow), the theme's cel
         // tints, and is remapped by name on FBX import. Null / empty = none (the older themes build exactly as before).
@@ -363,8 +366,9 @@ public static class ThemeSceneBuilder
             go.transform.SetPositionAndRotation(pos, Quaternion.Euler(0, e.yaw, 0));
         }
 
-        // battle bounds: 29 x 12 floor plus invisible walls
-        var arena = new GameObject(t.ArenaName);
+        // battle bounds: the floor of the theme's battle area plus invisible walls
+        float aw = t.ArenaSize.x, ad = t.ArenaSize.y, camScale = BattleCameraDefaults.ScaleFor(t.ArenaSize);
+        var arena = new GameObject(Has(t.ArenaName) ? t.ArenaName : $"Battle Area {aw:0.##} x {ad:0.##}");
         arena.transform.SetParent(root.transform, false);
         void Wall(string n, Vector3 c, Vector3 s)
         {
@@ -373,11 +377,11 @@ public static class ThemeSceneBuilder
             w.transform.localPosition = c;
             w.AddComponent<BoxCollider>().size = s;
         }
-        Wall("Floor", new Vector3(0, -.05f, 0), new Vector3(29f, .1f, 12f));
-        Wall("North", new Vector3(0, 1.5f, -6.5f), new Vector3(31f, 3f, 1f));
-        Wall("South", new Vector3(0, 1.5f, 6.5f), new Vector3(31f, 3f, 1f));
-        Wall("East", new Vector3(-15f, 1.5f, 0), new Vector3(1f, 3f, 12f));
-        Wall("West", new Vector3(15f, 1.5f, 0), new Vector3(1f, 3f, 12f));
+        Wall("Floor", new Vector3(0, -.05f, 0), new Vector3(aw, .1f, ad));
+        Wall("North", new Vector3(0, 1.5f, -(ad / 2f + .5f)), new Vector3(aw + 2f, 3f, 1f));
+        Wall("South", new Vector3(0, 1.5f, ad / 2f + .5f), new Vector3(aw + 2f, 3f, 1f));
+        Wall("East", new Vector3(-(aw / 2f + .5f), 1.5f, 0), new Vector3(1f, 3f, ad));
+        Wall("West", new Vector3(aw / 2f + .5f, 1.5f, 0), new Vector3(1f, 3f, ad));
 
         // key light (matches the Blender preview sun; fest_kit culls hidden faces for this direction)
         var sunGo = new GameObject(t.KeyLightName);
@@ -404,8 +408,8 @@ public static class ThemeSceneBuilder
         var camGo = new GameObject("Main Camera");
         camGo.tag = "MainCamera";
         var cam = camGo.AddComponent<Camera>();
-        BattleCameraDefaults.ApplyTo(cam);
-        cam.orthographicSize = 10.6f;
+        BattleCameraDefaults.ApplyTo(cam, t.ArenaSize);
+        cam.orthographicSize = 10.6f * camScale;
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = t.Background;
         cam.allowHDR = true;
@@ -421,12 +425,12 @@ public static class ThemeSceneBuilder
 
         var vcamGo = new GameObject("Battle overview");
         var vcam = vcamGo.AddComponent<CinemachineCamera>();
-        BattleCameraDefaults.ApplyTo(vcam);
+        BattleCameraDefaults.ApplyTo(vcam, t.ArenaSize);
         var framing = vcamGo.AddComponent<PlazaCameraFraming>();
         var fso = new SerializedObject(framing);
         fso.FindProperty("output").objectReferenceValue = cam;
-        fso.FindProperty("minimumHalfHeight").floatValue = 10.6f;
-        fso.FindProperty("minimumHalfWidth").floatValue = 17.8f;
+        fso.FindProperty("minimumHalfHeight").floatValue = 10.6f * camScale;
+        fso.FindProperty("minimumHalfWidth").floatValue = 17.8f * camScale;
         fso.ApplyModifiedPropertiesWithoutUndo();
 
         // post: bloom for the emissives, a tinted vignette, a little extra punch
@@ -560,7 +564,7 @@ public static class ThemeSceneBuilder
     {
         var go = new GameObject("debug top-down");
         var cam = go.AddComponent<Camera>();
-        cam.orthographic = true; cam.orthographicSize = 7.5f;
+        cam.orthographic = true; cam.orthographicSize = 7.5f * Mathf.Max(t.ArenaSize.x / 29f, t.ArenaSize.y / 12f);
         cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.black;
         go.transform.SetPositionAndRotation(new Vector3(0, 40, 0), Quaternion.Euler(90, 180, 0));
         go.AddComponent<UniversalAdditionalCameraData>();
@@ -572,7 +576,8 @@ public static class ThemeSceneBuilder
     {
         var cam = Camera.main;
         if (!cam) { Debug.LogWarning($"[{t.Key}] no camera to capture"); return; }
-        cam.orthographicSize = Mathf.Max(10.6f, 17.8f / (1920 / 1080f));
+        float camScale = BattleCameraDefaults.ScaleFor(t.ArenaSize);
+        cam.orthographicSize = Mathf.Max(10.6f, 17.8f / (1920 / 1080f)) * camScale;
         // The first frame after building the scene reads unfinished depth/normal history; warm up once.
         Render(t, cam, null, 1920, 1080);
         Render(t, cam, path, 1920, 1080);

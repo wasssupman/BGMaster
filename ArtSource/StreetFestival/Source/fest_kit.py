@@ -41,7 +41,25 @@ MIN_BEVEL = 0.04                 # metres; thinner chamfers are under 2 px from 
 CAM_PITCH = (30.0, 90.0)
 CAM_HALF_FOV = (25.0, 15.0)      # horizontal, vertical, degrees
 BACK_RAY = 0.15                  # see Prop._view_dirs
-ARENA_SOUTH_Y = -6.0            # battle area y -6..6; a prop placed south of it keeps its back (keep_back)
+# Battle area, metres, centred on the origin: width along X, depth along Y. Set per theme with set_arena() before
+# building (user, 2026-11-27: the size is not fixed). 29 x 12 is what the first themes use.
+ARENA_W, ARENA_D = 29.0, 12.0
+ARENA_SOUTH_Y = -6.0            # south edge of the battle area; a prop placed south of it keeps its back (keep_back)
+REF_ARENA = (29.0, 12.0)        # the area the reference battle camera frames
+REF_CAM = (0.0, -23.2, 26.0)    # Blender location of CAM_Battle for REF_ARENA; rot X 42 deg, vertical FOV 27 deg
+
+
+def set_arena(width, depth):
+    """Set the theme's battle-area size. Call it once at the top of the scene script."""
+    global ARENA_W, ARENA_D, ARENA_SOUTH_Y
+    ARENA_W, ARENA_D, ARENA_SOUTH_Y = float(width), float(depth), -float(depth) / 2.0
+
+
+def battle_camera_location():
+    """Blender location of CAM_Battle for the current battle area: the reference camera moved along its view line
+    by the larger of the width and depth ratios (same rule as Unity BattleCameraDefaults.PositionFor)."""
+    k = max(ARENA_W / REF_ARENA[0], ARENA_D / REF_ARENA[1])
+    return tuple(c * k for c in REF_CAM)
 TO_SUN = Vector((-0.42, -0.62, 0.66)).normalized()         # StreetFestivalBuilder "Dusk Light", Blender axes
 YAW_SLACK = 15.0                 # degrees a placed prop may still be turned without showing a hole
 KEEP_HIDDEN = os.environ.get("FEST_KEEP_HIDDEN") == "1"  # measurement switch: export without the hidden-face cull
