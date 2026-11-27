@@ -26,6 +26,8 @@ using UnityEngine.SceneManagement;
 //           shader choice and material values to its material assets; the scene file is not touched
 //   harborcelparity : the same check for the open harbor scene (Harbor Cel -> Theme Cel with HarborThemeCelValues)
 //   open-Steampunk | open-ApricotHarborPlaza | open-ApricotHarbor : open that scene (refused with unsaved changes)
+//   floorab : harbor plaza floor A/B - each PNG in Library/FestivalBridge/floor/ on the plaza floor in memory, one capture
+//           each into ArtSource/ApricotHarbor/Renders/floorab_<name>_<scene>_<stamp>.png; nothing saved
 //   scenedirty : log whether the open scenes have unsaved changes
 //   camdump : log the open scene's cameras (Camera, CinemachineBrain, CinemachineCamera lens, framing) and the Scene view camera
 //   harborbefore | harborafter : leave Play mode, snapshot both harbor scenes (HarborMeshTools.Snapshot);
@@ -287,6 +289,52 @@ static class FestivalEditorBridge
         if (water) m.EnableKeyword("_WATER_GLINT"); else m.DisableKeyword("_WATER_GLINT");
     }
 
+    // Floor texture A/B of the harbor plaza: every PNG in Library/FestivalBridge/floor/ is loaded into memory, put on
+    // Plaza/BlossomLimestone.mat for one capture (Renders/floorab_<name>_<scene>_<stamp>.png), then the original texture
+    // is put back. Nothing is saved.
+    static void CaptureFloorAB()
+    {
+        const string plaza = "Assets/Scenes/ApricotHarborPlaza.unity";
+        var mat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/ApricotHarbor/Plaza/BlossomLimestone.mat");
+        string dir = Path.Combine(Dir, "floor");
+        if (SceneManager.GetActiveScene().path != plaza || !mat || !Directory.Exists(dir) || !Camera.main)
+        { Debug.LogWarning("[FestivalBridge] floorab refused: open the harbor plaza scene and put PNGs in Library/FestivalBridge/floor"); return; }
+        var original = mat.GetTexture("_BaseMap");
+        string renders = "ArtSource/ApricotHarbor/Renders";
+        string stamp = System.DateTime.Now.ToString("yyyyMMdd-HHmmss");
+        camSteps = new System.Collections.Generic.Queue<System.Action>();
+        camSteps.Enqueue(() =>
+        {
+            string file = Path.Combine(renders, $"floorab_current_ApricotHarborPlaza_{stamp}.png");
+            ThemeSceneBuilder.CaptureCamera(Camera.main, file);
+            Debug.Log($"[FestivalBridge] floorab {file}");
+        });
+        foreach (var png in Directory.GetFiles(dir, "*.png"))
+        {
+            string path = png, name = Path.GetFileNameWithoutExtension(png);
+            camSteps.Enqueue(() =>
+            {
+                var tex = new Texture2D(2, 2, TextureFormat.RGBA32, true, false);
+                tex.LoadImage(File.ReadAllBytes(path));
+                if (original) { tex.wrapMode = original.wrapMode; tex.filterMode = original.filterMode; tex.anisoLevel = original.anisoLevel; }
+                tex.Apply(true);
+                mat.SetTexture("_BaseMap", tex); mat.SetTexture("_MainTex", tex);
+            });
+            camSteps.Enqueue(() =>
+            {
+                string file = Path.Combine(renders, $"floorab_{name}_ApricotHarborPlaza_{stamp}.png");
+                ThemeSceneBuilder.CaptureCamera(Camera.main, file);
+                Debug.Log($"[FestivalBridge] floorab {file}");
+            });
+        }
+        camSteps.Enqueue(() =>
+        {
+            mat.SetTexture("_BaseMap", original); mat.SetTexture("_MainTex", original);
+            Debug.Log("[FestivalBridge] floorab finished, original floor texture restored");
+        });
+        camNext = EditorApplication.timeSinceStartup + 1.0;
+    }
+
     static void StepCameraDefaults(double now)
     {
         if (camSteps == null || camSteps.Count == 0 || now < camNext) return;
@@ -475,6 +523,9 @@ static class FestivalEditorBridge
                     break;
                 case "streetcelapply":
                     if (!EditorApplication.isPlaying) ThemeSceneBuilder.RefreshMaterials(StreetFestivalBuilder.Theme);
+                    break;
+                case "floorab":
+                    if (!EditorApplication.isPlaying) CaptureFloorAB();
                     break;
                 case "scenedirty":
                     for (int si = 0; si < SceneManager.sceneCount; si++)
