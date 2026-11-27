@@ -58,6 +58,7 @@ public static class SteampunkBuilder
         BloomThreshold = 1.0f, BloomIntensity = .6f, BloomScatter = .6f, BloomTint = new Color(1f, .90f, .75f),
         VignetteIntensity = .24f, VignetteSmoothness = .5f, VignetteColor = new Color(.20f, .14f, .26f),
         Contrast = 14f, PostSaturation = -4f,
+        CelShader = "BGMaster/Theme Cel",   // Revision 3 (2026-11-27): first theme on the shared cel shader, same picture
         // ambience: the shared builder always makes "confetti" and "motes"; here they are a few drifting soot / ash
         // flakes and warm rising steam motes (no new shaders)
         ConfettiColors = new Color[] { new(.92f, .89f, .84f), new(.78f, .76f, .80f), new(.62f, .60f, .66f) },

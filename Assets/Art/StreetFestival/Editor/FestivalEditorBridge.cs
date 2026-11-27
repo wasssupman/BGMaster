@@ -19,6 +19,11 @@ using UnityEngine.SceneManagement;
 //                 logging the ink (HarborInkCamera) and sun shadow state; for theme-revision evidence
 //   inkab : ink width A/B of the open theme scene (1.5 / 2 / 2.5 / 2.65 / 3 / 3.1 px at 1080p) into Renders/inkab_w<width>_<scene>_<stamp>.png;
 //           the width is changed in memory and restored, nothing saved
+//   celparity : Theme Cel parity check of the open theme scene: two captures as it is (their difference is the
+//           frame-to-frame noise), then one with every Festival Cel material switched to Theme Cel in memory, into
+//           Renders/celparity_<a1|a2|b>_<scene>_<stamp>.png; the shaders are restored, nothing saved
+//   steamcelapply : ThemeSceneBuilder.RefreshMaterials(SteampunkBuilder.Theme) - writes the theme's shader choice and
+//           material values to its material assets; the scene file is not touched
 //   camdump : log the open scene's cameras (Camera, CinemachineBrain, CinemachineCamera lens, framing) and the Scene view camera
 //   harborbefore | harborafter : leave Play mode, snapshot both harbor scenes (HarborMeshTools.Snapshot);
 //   harborafter applies the shared-vertex import settings first. Ends with the harbor scene open.
@@ -193,6 +198,63 @@ static class FestivalEditorBridge
         camNext = EditorApplication.timeSinceStartup + 1.0;
     }
 
+    // Theme Cel parity (docs/style-improvement-plan.md section 4, step A): the shared shader must draw a Festival Cel
+    // theme exactly as before. Captures a1 and a2 are the scene as it is (sway and flicker make two frames differ; that
+    // difference is the noise floor); b has the Festival Cel materials on Theme Cel, in memory only.
+    static void CaptureCelParity()
+    {
+        string scenePath = SceneManager.GetActiveScene().path;
+        string renders = null;
+        foreach (var (s, r) in BattleScenes) if (s == scenePath) renders = r;
+        foreach (var (s, r) in CelScenes) if (s == scenePath) renders = r;
+        var from = Shader.Find("BGMaster/Festival Cel");
+        var to = Shader.Find("BGMaster/Theme Cel");
+        if (renders == null || !from || !to || !Camera.main)
+        { Debug.LogWarning($"[FestivalBridge] celparity refused: scene '{scenePath}', Festival Cel {(bool)from}, Theme Cel {(bool)to}"); return; }
+        var mats = new System.Collections.Generic.HashSet<Material>();
+        foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            foreach (var m in r.sharedMaterials)
+                if (m && m.shader == from) mats.Add(m);
+        string key = Path.GetFileNameWithoutExtension(scenePath);
+        string stamp = System.DateTime.Now.ToString("yyyyMMdd-HHmmss");
+        void Shot(string tag)
+        {
+            string file = Path.Combine(renders, $"celparity_{tag}_{key}_{stamp}.png");
+            ThemeSceneBuilder.CaptureCamera(Camera.main, file);
+            Debug.Log($"[FestivalBridge] celparity {file}");
+        }
+        camSteps = new System.Collections.Generic.Queue<System.Action>();
+        camSteps.Enqueue(() => Shot("a1"));
+        camSteps.Enqueue(() => Shot("a2"));
+        camSteps.Enqueue(() =>
+        {
+            foreach (var m in mats)
+            {
+                m.shader = to;
+                // properties Festival Cel does not have: the shader defaults (a material keeps stale values in memory)
+                for (int i = 0; i < to.GetPropertyCount(); i++)
+                {
+                    string n = to.GetPropertyName(i);
+                    if (from.FindPropertyIndex(n) >= 0) continue;
+                    switch (to.GetPropertyType(i))
+                    {
+                        case UnityEngine.Rendering.ShaderPropertyType.Color: m.SetColor(n, to.GetPropertyDefaultVectorValue(i)); break;
+                        case UnityEngine.Rendering.ShaderPropertyType.Vector: m.SetVector(n, to.GetPropertyDefaultVectorValue(i)); break;
+                        case UnityEngine.Rendering.ShaderPropertyType.Float:
+                        case UnityEngine.Rendering.ShaderPropertyType.Range: m.SetFloat(n, to.GetPropertyDefaultFloatValue(i)); break;
+                    }
+                }
+            }
+        });
+        camSteps.Enqueue(() => Shot("b"));
+        camSteps.Enqueue(() =>
+        {
+            foreach (var m in mats) m.shader = from;
+            Debug.Log($"[FestivalBridge] celparity finished: {mats.Count} materials switched and restored");
+        });
+        camNext = EditorApplication.timeSinceStartup + 1.0;
+    }
+
     static void StepCameraDefaults(double now)
     {
         if (camSteps == null || camSteps.Count == 0 || now < camNext) return;
@@ -356,6 +418,12 @@ static class FestivalEditorBridge
                     break;
                 case "inkab":
                     if (!EditorApplication.isPlaying) CaptureInkAB();
+                    break;
+                case "celparity":
+                    if (!EditorApplication.isPlaying) CaptureCelParity();
+                    break;
+                case "steamcelapply":
+                    if (!EditorApplication.isPlaying) ThemeSceneBuilder.RefreshMaterials(SteampunkBuilder.Theme);
                     break;
                 case "camdump":
                     LogCameras();

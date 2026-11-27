@@ -42,6 +42,9 @@ public static class ThemeSceneBuilder
         public Color[] ConfettiColors; public float ConfettiRate = 16f;
         public string MotesName; public Color MoteA, MoteB; public float MoteBoost = 3.2f;
         public Color InkColor; public float InkWidth, InkCrease;
+        // cel shader of the theme's painted materials. "BGMaster/Theme Cel" is the shared shader every theme is moving
+        // to (docs/style-improvement-plan.md section 4); a theme switches by setting this, one theme-revision each.
+        public string CelShader = "BGMaster/Festival Cel";
         public HashSet<string> NoShadow = new();
         public string[] BoundsLog = Array.Empty<string>();
         public string ArenaName = "Battle Area 29 x 12", KeyLightName = "Key Light", PostName = "Post";
@@ -140,9 +143,9 @@ public static class ThemeSceneBuilder
     // ------------------------------------------------------------------ materials
     static Dictionary<string, Material> CreateMaterials(Theme t)
     {
-        var cel = Shader.Find("BGMaster/Festival Cel");
+        var cel = Shader.Find(t.CelShader);
         var glow = Shader.Find("BGMaster/Festival Glow");
-        if (!cel || !glow) throw new Exception("Festival shaders failed to compile");
+        if (!cel || !glow) throw new Exception($"{t.CelShader} or Festival Glow failed to compile");
         Texture2D Load(string n) => AssetDatabase.LoadAssetAtPath<Texture2D>($"{t.Textures}/{n}.png");
         var colors = Load(t.ColorsTex);
         var result = new Dictionary<string, Material>
@@ -163,6 +166,16 @@ public static class ThemeSceneBuilder
             m.SetFloat("_LanternGain", t.LanternGain);
             m.SetFloat("_Saturation", t.Saturation);
             m.SetFloat("_PaletteCells", n == t.ColorsMat ? 1f : 0f); // props: uv = swatch cell (FestivalSurface.hlsl)
+            // Theme Cel only: its extra properties start from the shader defaults (the Festival kit values), so a
+            // material that was on another shader carries nothing stale over
+            foreach (var extra in new[] { "_ShadeFloor", "_PaletteTile", "_FacetMode", "_GlassRect" })
+            {
+                int pi = cel.FindPropertyIndex(extra);
+                if (pi < 0) continue;
+                if (cel.GetPropertyType(pi) == UnityEngine.Rendering.ShaderPropertyType.Color) m.SetColor(extra, cel.GetPropertyDefaultVectorValue(pi));
+                else if (cel.GetPropertyType(pi) == UnityEngine.Rendering.ShaderPropertyType.Vector) m.SetVector(extra, cel.GetPropertyDefaultVectorValue(pi));
+                else m.SetFloat(extra, cel.GetPropertyDefaultFloatValue(pi));
+            }
             m.SetTextureScale("_BaseMap", Vector2.one);
             m.SetTextureOffset("_BaseMap", Vector2.zero);
         }
@@ -206,6 +219,14 @@ public static class ThemeSceneBuilder
         result[t.InkMat] = ink;
         AssetDatabase.SaveAssets();
         return result;
+    }
+
+    // Re-applies the theme's material settings (shader, tints, outline values) to its material assets without
+    // touching the scene: for a shader switch, where a full Build would rebuild and overwrite the scene file.
+    public static void RefreshMaterials(Theme t)
+    {
+        CreateMaterials(t);
+        Debug.Log($"[{t.Key}] materials refreshed (cel shader: {t.CelShader})");
     }
 
     static Material Mat(Theme t, string name, Shader shader, Texture tex)

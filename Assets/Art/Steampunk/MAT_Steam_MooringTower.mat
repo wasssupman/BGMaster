@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: MAT_Steam_MooringTower
-  m_Shader: {fileID: 4800000, guid: 4afc036e157ac45a59a030b5fc797621, type: 3}
+  m_Shader: {fileID: 4800000, guid: 54179b6997a514db595f1e759f098d80, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -29,15 +29,21 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _FacetMode: 0
     - _FlutterAmount: 0.06
+    - _Glass: 0
     - _LanternGain: 1.05
     - _PaletteCells: 0
     - _Saturation: 1.15
     - _SwayAmount: 0.1
+    - _Water: 0
     m_Colors:
+    - _GlassRect: {r: 0.25, g: 0.375, b: 0.75, a: 1}
     - _Mid: {r: 0.7, g: 0.74, b: 0.98, a: 1}
+    - _PaletteTile: {r: 2.2, g: 0.0546875, b: 0.0546875, a: 0}
     - _Rim: {r: 0.10999996, g: 0.079999976, b: 0.049999982, a: 1}
     - _Shade: {r: 0.4, g: 0.44, b: 0.74, a: 1}
+    - _ShadeFloor: {r: 0.09985, g: 0.0861, b: 0.18975, a: 1}
     - _Sun: {r: 1, g: 0.97, b: 0.88, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
