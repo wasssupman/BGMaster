@@ -1,0 +1,20 @@
+Use your image generation tool to create ONE image. Do not write code, do not draw or edit pixels with scripts, and do not change any file except saving the image.
+
+REFERENCE IMAGES: open each with your image viewing tool BEFORE generating and give them to the image tool as style references. Match their style and finish (cel shading, outlines, colour restraint, sparse chunky props, calm open ground). Do NOT copy their subjects or layouts.
+- /Users/sy/dev/BGMaster-run3/.agents/skills/blender-director/references/style/style_guide_sheet.png
+- /Users/sy/dev/BGMaster-run3/.agents/skills/blender-director/references/style/style_guide_modern.png
+
+WHAT TO MAKE: one concept image of a battle backdrop for a game: an old underground subway transfer station at 1 a.m., after the last train, no people.
+- Landscape 16:9, the largest size available. A single scene, not a sheet.
+- CAMERA: the fixed battle camera. Perspective, high, looking down about 48 degrees, facing straight across the platform toward the far wall. Cutaway: no ceiling over the platform in this view.
+- THE MIDDLE THIRD OF THE FRAME is the battle ground: the wide island platform floor itself, open, flat and empty. One pale grey-green painted floor colour (worn terrazzo) with a few large soft tone patches and a faint worn path; no tile lines, no grid, no border, no marked rectangle. Nothing on it that would block a fight.
+- 화면 위 (FAR EDGE, top of frame): the far platform edge with a yellow tactile strip and a thin white line, then a dark track trench with rails, then a subway train standing at the platform with its sliding doors open (light spilling out of the doors), white body with an orange stripe. Behind and above the train, the tall far wall of white tiles painted as a flat colour field with a broad orange line band, a big station-name board with abstract shapes only (no readable text), a line map panel and a clock. The train and wall are the largest, darkest framing mass at the top edge.
+- 화면 왼쪽 (LEFT EDGE): a heavy cluster: a stair and escalator block rising out of the platform toward the concourse, metal handrails, a glass lift shaft, a thick square column with an orange band.
+- 화면 오른쪽 (RIGHT EDGE): a smaller cluster: a thick column, a vending machine glowing warm orange (the one warm accent), a bench, a trash bin, a yellow wet-floor sign and two cones. Further right and in the distance, the dark arched tunnel portal with a small red/green signal light.
+- 화면 아래 (BOTTOM EDGE): the near platform edge with its yellow tactile strip, and the near track trench in deep blue-black shadow as a dark band across the bottom of the frame.
+- LIGHT: cool white fluorescent light, one calm light pool on the middle of the platform; the edges fall into darker blue-grey. A hanging fluorescent fixture or two at the left and right edges, one of them dim (flickering). Orange only on the line band, the train stripe and the vending machine. Crisp hard-edged cast shadows from the columns and the train.
+
+STYLE:
+Real-time 3D game backdrop, toon/cel-shaded render, cartoon. No characters, no UI, no effects, no readable text, no real logos or brands. Wanderburg-like chunky simple 3D forms crossed with Lost Castle 2's mood and outlines. Two-tone cel shading (one lit tone, one shadow tone, no gradients) and crisp hard-edged cast shadows. A dark, slightly uneven hand-drawn outline on object silhouettes and major breaks only, near-black tinted toward the scene's shadow colour and thicker on big forms; no lines on floor seams or small surface detail. One dominant hue family (cool grey-green) at low-to-medium saturation. Props are few, large and clustered, with bare floor between clusters. Shapes slightly crooked, chipped and worn, not rounded and cute. Surfaces flat colour with at most faint painted grain, some water stains. Mood: weathered, quiet, slightly eerie, not cozy.
+
+SAVE: save the image to /Users/sy/dev/BGMaster-run3/ArtSource/CartoonSubway/Renders/concept_20261128-152211.png. If that path cannot be written, leave the image where the image tool saved it. Print the full path of the generated image at the end.

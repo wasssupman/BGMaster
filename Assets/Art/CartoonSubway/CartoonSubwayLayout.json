@@ -1,0 +1,1372 @@
+{
+ "arena": {
+  "width": 24.0,
+  "depth": 14.0
+ },
+ "props": [
+  {
+   "name": "WorldGround_01",
+   "prefab": "SM_WorldGround",
+   "zone": "Ground",
+   "position": [
+    0,
+    0.0,
+    0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PlatformFloor_01",
+   "prefab": "SM_PlatformFloor",
+   "zone": "Ground",
+   "position": [
+    0,
+    0.0,
+    0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PlatformEdge_01",
+   "prefab": "SM_PlatformEdge",
+   "zone": "Ground",
+   "position": [
+    0,
+    0.0,
+    -9.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PlatformEdge_02",
+   "prefab": "SM_PlatformEdge",
+   "zone": "Ground",
+   "position": [
+    0,
+    0.0,
+    8.6
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "PlatformEnd_01",
+   "prefab": "SM_PlatformEnd",
+   "zone": "Ground",
+   "position": [
+    -40.0,
+    0.0,
+    0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PlatformEnd_02",
+   "prefab": "SM_PlatformEnd",
+   "zone": "Ground",
+   "position": [
+    40.0,
+    0.0,
+    0
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "TrackBed_01",
+   "prefab": "SM_TrackBed",
+   "zone": "Ground",
+   "position": [
+    0,
+    -1.1,
+    -11.0456
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "TrackBed_02",
+   "prefab": "SM_TrackBed",
+   "zone": "Ground",
+   "position": [
+    0,
+    -1.1,
+    10.2456
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "SideWall_01",
+   "prefab": "SM_SideWall",
+   "zone": "Back Edge",
+   "position": [
+    0,
+    0.0,
+    -12.8
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SideWallLow_01",
+   "prefab": "SM_SideWallLow",
+   "zone": "Front Edge",
+   "position": [
+    0,
+    0.0,
+    12.0
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "EndWall_01",
+   "prefab": "SM_EndWall",
+   "zone": "Tunnels",
+   "position": [
+    -40.0,
+    0.0,
+    0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "EndWall_02",
+   "prefab": "SM_EndWall",
+   "zone": "Tunnels",
+   "position": [
+    40.0,
+    0.0,
+    0
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "Tunnel_01",
+   "prefab": "SM_Tunnel",
+   "zone": "Tunnels",
+   "position": [
+    -40.0,
+    0,
+    -11.0456
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Tunnel_02",
+   "prefab": "SM_Tunnel",
+   "zone": "Tunnels",
+   "position": [
+    -40.0,
+    0,
+    10.2456
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Tunnel_03",
+   "prefab": "SM_Tunnel",
+   "zone": "Tunnels",
+   "position": [
+    40.0,
+    0,
+    -11.0456
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "Tunnel_04",
+   "prefab": "SM_Tunnel",
+   "zone": "Tunnels",
+   "position": [
+    40.0,
+    0,
+    10.2456
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "Catenary_01",
+   "prefab": "SM_Catenary",
+   "zone": "Overhead",
+   "position": [
+    0,
+    0.0,
+    -11.0456
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Signal_01",
+   "prefab": "SM_Signal",
+   "zone": "Tunnels",
+   "position": [
+    -38.8,
+    -1.1,
+    -12.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Signal_02",
+   "prefab": "SM_Signal",
+   "zone": "Tunnels",
+   "position": [
+    38.8,
+    -1.1,
+    11.7
+   ],
+   "yaw": -180
+  },
+  {
+   "name": "Column_01",
+   "prefab": "SM_Column",
+   "zone": "Columns",
+   "position": [
+    -17.0,
+    0.0,
+    -5.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Column_02",
+   "prefab": "SM_Column",
+   "zone": "Columns",
+   "position": [
+    -17.0,
+    0.0,
+    5.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Column_03",
+   "prefab": "SM_Column",
+   "zone": "Columns",
+   "position": [
+    -29.0,
+    0.0,
+    -5.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Column_04",
+   "prefab": "SM_Column",
+   "zone": "Columns",
+   "position": [
+    -29.0,
+    0.0,
+    5.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Column_05",
+   "prefab": "SM_Column",
+   "zone": "Columns",
+   "position": [
+    17.0,
+    0.0,
+    -5.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Column_06",
+   "prefab": "SM_Column",
+   "zone": "Columns",
+   "position": [
+    17.0,
+    0.0,
+    5.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Column_07",
+   "prefab": "SM_Column",
+   "zone": "Columns",
+   "position": [
+    29.0,
+    0.0,
+    -5.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Column_08",
+   "prefab": "SM_Column",
+   "zone": "Columns",
+   "position": [
+    29.0,
+    0.0,
+    5.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "StairBlock_01",
+   "prefab": "SM_StairBlock",
+   "zone": "Screen-Left Side",
+   "position": [
+    14.0,
+    0.0,
+    0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "SignColumn_01",
+   "prefab": "SM_SignColumn",
+   "zone": "Screen-Left Side",
+   "position": [
+    13.7,
+    0.0,
+    -3.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LiftShaft_01",
+   "prefab": "SM_LiftShaft",
+   "zone": "Screen-Left Side",
+   "position": [
+    14.4,
+    0.0,
+    4.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "ExtinguisherBox_01",
+   "prefab": "SM_ExtinguisherBox",
+   "zone": "Screen-Left Side",
+   "position": [
+    17.0,
+    0,
+    -4.38
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PhoneBox_01",
+   "prefab": "SM_PhoneBox",
+   "zone": "Screen-Left Side",
+   "position": [
+    17.0,
+    0,
+    5.62
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "VendingMachine_01",
+   "prefab": "SM_VendingMachine",
+   "zone": "Screen-Right Side",
+   "position": [
+    -14.6,
+    0.0,
+    -4.4
+   ],
+   "yaw": 18
+  },
+  {
+   "name": "VendingSnack_01",
+   "prefab": "SM_VendingSnack",
+   "zone": "Screen-Right Side",
+   "position": [
+    -15.75,
+    0.0,
+    -4.0
+   ],
+   "yaw": 14
+  },
+  {
+   "name": "TicketMachine_01",
+   "prefab": "SM_TicketMachine",
+   "zone": "Screen-Right Side",
+   "position": [
+    -16.3,
+    0.0,
+    -2.6
+   ],
+   "yaw": 90
+  },
+  {
+   "name": "Bench_01",
+   "prefab": "SM_Bench",
+   "zone": "Screen-Right Side",
+   "position": [
+    -15.9,
+    0.0,
+    -0.6
+   ],
+   "yaw": 90
+  },
+  {
+   "name": "TrashBin_01",
+   "prefab": "SM_TrashBin",
+   "zone": "Screen-Right Side",
+   "position": [
+    -15.2,
+    0.0,
+    1.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "NewsBox_01",
+   "prefab": "SM_NewsBox",
+   "zone": "Screen-Right Side",
+   "position": [
+    -16.1,
+    0.0,
+    2.2
+   ],
+   "yaw": 90
+  },
+  {
+   "name": "BoxStack_01",
+   "prefab": "SM_BoxStack",
+   "zone": "Screen-Right Side",
+   "position": [
+    -15.9,
+    0.0,
+    3.6
+   ],
+   "yaw": 80
+  },
+  {
+   "name": "WetSign_01",
+   "prefab": "SM_WetSign",
+   "zone": "Screen-Right Side",
+   "position": [
+    -13.6,
+    0.0,
+    3.4
+   ],
+   "yaw": 25
+  },
+  {
+   "name": "Cone_01",
+   "prefab": "SM_Cone",
+   "zone": "Screen-Right Side",
+   "position": [
+    -14.4,
+    0.0,
+    4.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Cone_02",
+   "prefab": "SM_Cone",
+   "zone": "Screen-Right Side",
+   "position": [
+    -13.5,
+    0.0,
+    5.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "ConeFallen_01",
+   "prefab": "SM_ConeFallen",
+   "zone": "Screen-Right Side",
+   "position": [
+    -14.8,
+    0.0,
+    6.2
+   ],
+   "yaw": -35
+  },
+  {
+   "name": "Rubble_01",
+   "prefab": "SM_Rubble",
+   "zone": "Screen-Left Side",
+   "position": [
+    16.1,
+    0.0,
+    6.0
+   ],
+   "yaw": -20
+  },
+  {
+   "name": "Rubble_02",
+   "prefab": "SM_Rubble",
+   "zone": "Screen-Right Side",
+   "position": [
+    -16.2,
+    0.0,
+    -6.1
+   ],
+   "yaw": 60
+  },
+  {
+   "name": "LineMap_01",
+   "prefab": "SM_LineMap",
+   "zone": "Screen-Right Side",
+   "position": [
+    -21.5,
+    0.0,
+    -3.0
+   ],
+   "yaw": 90
+  },
+  {
+   "name": "ExitSign_01",
+   "prefab": "SM_ExitSign",
+   "zone": "Overhead",
+   "position": [
+    -17.0,
+    0.0,
+    -8.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FgPillar_01",
+   "prefab": "SM_FgPillar",
+   "zone": "Front Edge",
+   "position": [
+    15.0,
+    0.0,
+    12.2
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FgPillar_02",
+   "prefab": "SM_FgPillar",
+   "zone": "Front Edge",
+   "position": [
+    -15.0,
+    0.0,
+    12.2
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FgRailing_01",
+   "prefab": "SM_FgRailing",
+   "zone": "Front Edge",
+   "position": [
+    0,
+    0,
+    12.2
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoStrip_01",
+   "prefab": "SM_FluoStrip",
+   "zone": "Overhead",
+   "position": [
+    0,
+    0.0,
+    -10.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "CableTray_01",
+   "prefab": "SM_CableTray",
+   "zone": "Back Edge",
+   "position": [
+    0,
+    0.0,
+    -12.780000000000001
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Poster_01",
+   "prefab": "SM_Poster",
+   "zone": "Back Edge",
+   "position": [
+    31.0,
+    0.5,
+    -12.770000000000001
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Poster_02",
+   "prefab": "SM_Poster",
+   "zone": "Back Edge",
+   "position": [
+    22.0,
+    0.5,
+    -12.770000000000001
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Poster_03",
+   "prefab": "SM_Poster",
+   "zone": "Back Edge",
+   "position": [
+    4.0,
+    0.5,
+    -12.770000000000001
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Poster_04",
+   "prefab": "SM_Poster",
+   "zone": "Back Edge",
+   "position": [
+    -4.0,
+    0.5,
+    -12.770000000000001
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Poster_05",
+   "prefab": "SM_Poster",
+   "zone": "Back Edge",
+   "position": [
+    -22.0,
+    0.5,
+    -12.770000000000001
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Poster_06",
+   "prefab": "SM_Poster",
+   "zone": "Back Edge",
+   "position": [
+    -31.0,
+    0.5,
+    -12.770000000000001
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Poster_07",
+   "prefab": "SM_Poster",
+   "zone": "Tunnels",
+   "position": [
+    -39.97,
+    1.0,
+    4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "name": "Poster_08",
+   "prefab": "SM_Poster",
+   "zone": "Tunnels",
+   "position": [
+    -39.97,
+    1.0,
+    -4.0
+   ],
+   "yaw": 90
+  },
+  {
+   "name": "Poster_09",
+   "prefab": "SM_Poster",
+   "zone": "Tunnels",
+   "position": [
+    39.97,
+    1.0,
+    4.0
+   ],
+   "yaw": -90
+  },
+  {
+   "name": "Poster_10",
+   "prefab": "SM_Poster",
+   "zone": "Tunnels",
+   "position": [
+    39.97,
+    1.0,
+    -4.0
+   ],
+   "yaw": -90
+  },
+  {
+   "name": "SignalGreen_01",
+   "prefab": "SM_SignalGreen",
+   "zone": "Tunnels",
+   "position": [
+    -54.0,
+    -1.1,
+    -12.595600000000001
+   ],
+   "yaw": 90
+  },
+  {
+   "name": "SignalGreen_02",
+   "prefab": "SM_SignalGreen",
+   "zone": "Tunnels",
+   "position": [
+    54.0,
+    -1.1,
+    -12.5456
+   ],
+   "yaw": -90
+  },
+  {
+   "name": "SignalGreen_03",
+   "prefab": "SM_SignalGreen",
+   "zone": "Tunnels",
+   "position": [
+    -66.0,
+    -1.1,
+    -12.595600000000001
+   ],
+   "yaw": 90
+  },
+  {
+   "name": "SignalGreen_04",
+   "prefab": "SM_SignalGreen",
+   "zone": "Tunnels",
+   "position": [
+    66.0,
+    -1.1,
+    -12.5456
+   ],
+   "yaw": -90
+  },
+  {
+   "name": "NameBoard_01",
+   "prefab": "SM_NameBoard",
+   "zone": "Overhead",
+   "position": [
+    6.0,
+    0.0,
+    -8.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Clock_01",
+   "prefab": "SM_Clock",
+   "zone": "Overhead",
+   "position": [
+    -1.5,
+    0.0,
+    -8.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "LedBoard_01",
+   "prefab": "SM_LedBoard",
+   "zone": "Overhead",
+   "position": [
+    -7.5,
+    0.0,
+    -8.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_01",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    21,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_02",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    21,
+    0.0,
+    7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_03",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    15,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_04",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    15,
+    0.0,
+    7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixtureBroken_01",
+   "prefab": "SM_FluoFixtureBroken",
+   "zone": "Overhead",
+   "position": [
+    -15,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_05",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    -15,
+    0.0,
+    7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_06",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    -21,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_07",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    -21,
+    0.0,
+    7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_08",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    33,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_09",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    33,
+    0.0,
+    7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_10",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    27,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_11",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    27,
+    0.0,
+    7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_12",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    -27,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_13",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    -27,
+    0.0,
+    7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_14",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    -33,
+    0.0,
+    -7.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "FluoFixture_15",
+   "prefab": "SM_FluoFixture",
+   "zone": "Overhead",
+   "position": [
+    -33,
+    0.0,
+    7.6
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Newspaper_01",
+   "prefab": "SM_Newspaper",
+   "zone": "Litter",
+   "position": [
+    -4.0,
+    0.0,
+    -7.8
+   ],
+   "yaw": -20
+  },
+  {
+   "name": "Newspaper_02",
+   "prefab": "SM_Newspaper",
+   "zone": "Litter",
+   "position": [
+    -1.5,
+    0.0,
+    -7.5
+   ],
+   "yaw": -70
+  },
+  {
+   "name": "Train_Car1",
+   "prefab": "SM_TrainCabL",
+   "zone": "Train",
+   "position": [
+    27.0,
+    0.0,
+    -11.0456
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car1_Door1L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    33.79905,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car1_Door1R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    33.25095,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car1_Door2L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    29.44905,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car1_Door2R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    28.90095,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car1_Door3L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    25.099050000000005,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car1_Door3R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    24.550950000000004,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car1_Door4L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    20.749050000000004,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car1_Door4R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    20.200950000000006,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car2",
+   "prefab": "SM_TrainCar",
+   "zone": "Train",
+   "position": [
+    9.0,
+    0.0,
+    -11.0456
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car2_Door1L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    15.79905,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car2_Door1R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    15.25095,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car2_Door2L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    11.44905,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car2_Door2R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    10.90095,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car2_Door3L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    7.09905,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car2_Door3R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    6.55095,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car2_Door4L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    2.7490500000000004,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car2_Door4R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    2.2009500000000006,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car3",
+   "prefab": "SM_TrainCar",
+   "zone": "Train",
+   "position": [
+    -9.0,
+    0.0,
+    -11.0456
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car3_Door1L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    -2.2009500000000006,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car3_Door1R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    -2.7490500000000004,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car3_Door2L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    -6.55095,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car3_Door2R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    -7.09905,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car3_Door3L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    -10.90095,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car3_Door3R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    -11.44905,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car3_Door4L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    -15.25095,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car3_Door4R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    -15.79905,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car4",
+   "prefab": "SM_TrainCabR",
+   "zone": "Train",
+   "position": [
+    -27.0,
+    0.0,
+    -11.0456
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car4_Door1L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    -20.20095,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car4_Door1R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    -20.74905,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car4_Door2L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    -24.55095,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car4_Door2R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    -25.09905,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car4_Door3L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    -28.90095,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car4_Door3R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    -29.44905,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car4_Door4L",
+   "prefab": "SM_TrainDoorL",
+   "zone": "Train",
+   "position": [
+    -33.25095,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Train_Car4_Door4R",
+   "prefab": "SM_TrainDoorR",
+   "zone": "Train",
+   "position": [
+    -33.79905,
+    0,
+    -9.5106
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "Vault_01",
+   "prefab": "SM_Vault",
+   "zone": "Cinematic Vault",
+   "position": [
+    0,
+    0.0,
+    0
+   ],
+   "yaw": -0.0
+  }
+ ]
+}
