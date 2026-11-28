@@ -26,7 +26,7 @@ Shader "BGMaster/Theme Cel"
         _KeyResponse("Key light response (0 = ignore its colour and intensity)", Range(0,1)) = 1
         _Bands("Band thresholds: half-light from, to; lit from, to", Vector) = (0.15,0.17,0.52,0.545)
         [ToggleUI] _ShadowStep("Cut cast shadows before the bands (no half-shadow halo)", Float) = 0
-        [ToggleUI] _PoolMerge("Sum point lights, then step once (no overlap blotches)", Float) = 0
+        [ToggleUI] _PoolMerge("Sum point lights, then apply the falloff once", Float) = 0
         _Wind("Wind direction (x, z)", Vector) = (0.94,0.34,0,0)
         _SwayAmount("Lantern sway (m)", Range(0,0.4)) = 0.10
         _FlutterAmount("Flag flutter (m)", Range(0,0.3)) = 0.06
@@ -157,9 +157,9 @@ Shader "BGMaster/Theme Cel"
                 }
                 #endif
 
-                // Point-light pools: wrapped diffuse so floors and walls both catch them, three hard steps.
-                // Default: each light is stepped, then added (overlaps make blotches). _PoolMerge: the lights' strengths
-                // are summed and stepped once; the pool takes the strength-weighted colour of the lights. One light alone
+                // Point-light pools: wrapped diffuse so floors and walls both catch them, smooth falloff (ThemeStyle.hlsl).
+                // Default: each light gets its falloff, then they are added. _PoolMerge: the lights' strengths
+                // are summed and the falloff is applied once; the pool takes the strength-weighted colour of the lights. One light alone
                 // gives the same pool either way.
                 half3 pools = 0;
                 #if defined(_ADDITIONAL_LIGHTS)
@@ -174,12 +174,12 @@ Shader "BGMaster/Theme Cel"
                     Light l = GetAdditionalLight(lightIndex, i.positionWS);
                     half ndl = saturate(dot(normal,l.direction)*THEME_POOL_WRAP.x+THEME_POOL_WRAP.y);
                     half e = ndl * l.distanceAttenuation;
-                    pools += l.color * ThemePoolBand(e);
+                    pools += l.color * ThemePoolFalloff(e);
                     energy += l.color * e;
                     level += e;
                 LIGHT_LOOP_END
                 [branch] if (_PoolMerge > 0.5h)
-                    pools = energy / max(level,1e-4h) * ThemePoolBand(level);
+                    pools = energy / max(level,1e-4h) * ThemePoolFalloff(level);
                 #endif
                 color += albedo * pools * _LanternGain;
                 return half4(color,1);
