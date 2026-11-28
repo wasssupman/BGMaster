@@ -1,6 +1,6 @@
 ---
 name: theme-production
-description: Use to build a new BGMaster battle-backdrop theme after scene-refine. Builds a 100 x 100 m world with the battle area inside it, painted 2k textures per asset, light, and a Timeline / Cinemachine cinematic; shows the draft to the user and polishes it on the user's instructions. For changes to an existing theme use theme-revision.
+description: Use to build a new BGMaster battle-backdrop theme after scene-refine. Builds a 100 x 100 m world with the battle area inside it, painted 2k textures per asset, light, and a countdown entrance (5 s Timeline in the fixed battle view, held end state, looping props); shows the draft to the user and polishes it on the user's instructions. For changes to an existing theme use theme-revision.
 metadata:
   domain: blender
   role: orchestrator
@@ -15,19 +15,20 @@ The user judges by looking. Build the draft, show it, then polish on the user's 
 
 1. **Blockout** in the live Blender (MCP): the 100 × 100 m world, the battle area as a hidden helper object
    (`HLP_BattleArea`, the user's size, centred on the origin), the battle camera `CAM_Battle`
-   (`fest_kit.battle_camera_location()` after `fest_kit.set_arena(W, D)`), and the cinematic cameras. Look through
-   the battle camera and the cinematic cameras; adjust until the world reads. No user stop here unless something in
+   (`fest_kit.battle_camera_location()` after `fest_kit.set_arena(W, D)`). Look through the battle camera; adjust
+   until the world reads. No user stop here unless something in
    the approved plan cannot work.
 2. **Assets.** Load `environment-artist`, `prop-artist` (and `vehicle-artist`, `vegetation-artist` where they fit),
    `uv-workflow`, `texture-workflow`.
    - Model every kind in the place inventory that the cameras see, with strong, chunky silhouettes.
-   - Meshes the cinematic moves (doors, vehicles, gates) are separate objects with their pivots where they move.
+   - Meshes the entrance moves (doors, vehicles, gates) and the looping props are separate objects with their
+     pivots where they move (hanging things at their hanging point).
    - UV-unwrap each asset and paint its own texture, up to 2048 px (one texture or a small atlas per asset or
      asset family). Have Codex paint them (prompt file, the style guide images attached); scripts only fit, tile
      and pack Codex's paintings. Avoid palette-cell texturing.
    - The ground is the world's own ground: big painted textures following the world plan, continuous through the
      battle area.
-3. **Dressing, light, cinematic.** Load `set-dressing`, `lighting`, `lookdev`, `camera-cinematography`.
+3. **Dressing, light, motion.** Load `set-dressing`, `lighting`, `lookdev`, `animation`.
    - Dress in clusters around a use; let props overlap the frame edges; keep the battle area clear of blockers.
    - Light with a focal point: the theme's own lights (lamps, windows, signs, fires) as light sockets
      (`LGT_<Kind>_...`).
@@ -40,8 +41,9 @@ The user judges by looking. Build the draft, show it, then polish on the user's 
      the gaps you see.
 4. **Unity.** Export (FBX per asset + layout JSON), build with the shared builder
    (`Assets/Art/Themes/Editor/ThemeSceneBuilder.cs` + a `<Theme>Builder.cs` config with `ArenaSize`), make the
-   Timeline + Cinemachine cinematic, and capture: the battle view and one frame per cinematic shot, time-stamped,
-   plus a short video of the cinematic if possible.
+   countdown entrance (a 5 s Timeline that plays on start in the battle view and holds its end state; no camera
+   cuts) and the looping props, and capture: the battle view and frames of the entrance, time-stamped, plus a short
+   video.
 5. **Show the draft to the user**: the captures and what is still rough. The user decides what to polish.
 6. **Polish** what the user asks, recapture, show again. Repeat until the user says it is done.
 
