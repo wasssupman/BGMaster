@@ -1,5 +1,7 @@
 # 화풍 개선안 (2026-11-26)
 
+> **2026-11-28 대체됨:** 수치 규칙(S1~S8)과 검증 절차는 쓰지 않습니다. 화풍 기준은 `.agents/skills/blender-director/references/style/style-guide.md`와 그 시안 그림입니다. 아래는 기록입니다.
+
 - **입력:** 격리 Fable 5.2 리뷰, 원본 대조 확인
 - **대상 가이드:** `.agents/skills/blender-director/references/style/`
 - **이 문서가 담는 것:** 사용자 결정이 필요한 변경과 실행 순서. 아직 아무것도 적용하지 않았습니다.

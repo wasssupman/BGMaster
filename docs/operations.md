@@ -67,15 +67,8 @@ python3 ArtSource/CityFestival/Source/city_textures.py
 
 ## 기록 검사 (종료 훅)
 
-```sh
-python3 .claude/hooks/production_check.py     # 모든 ArtSource/*/PRODUCTION.md
-```
-
-- 테마마다 `<Theme>: PASS` 또는 문제 목록을 출력합니다. 문제가 있으면 종료 코드가 1입니다.
-- 같은 스크립트가 Claude Code의 종료 훅으로도 돕니다(`.claude/settings.json`).
-  - 이번 대화에서 바뀐 테마만 검사합니다.
-  - 기록이 빠졌으면 응답 종료를 최대 3번 막습니다.
-  - 백그라운드 검수 에이전트가 도는 동안에는 막지 않습니다.
+- 2026-11-28 사용자 결정으로 쓰지 않습니다. `.claude/settings.json`에서 뺐고, 스크립트(`.claude/hooks/production_check.py`)는 기록으로만 남아 있습니다.
+- 판정은 사용자가 초안 화면을 보고 합니다.
 
 ## git
 

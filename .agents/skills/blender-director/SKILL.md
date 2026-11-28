@@ -8,22 +8,22 @@ metadata:
   domain: blender
   role: orchestrator
   triggers: Blender, 3D asset, game-ready, pipeline, workflow, plan, coordinate, technical artist
-  related-skills: scene-refine, theme-production, theme-revision, realistic-imagine, blender-modeler, hard-surface, prop-artist, vehicle-artist, environment-artist, character-artist, asset-optimization, export-pipeline, qa-review
+  related-skills: scene-refine, theme-production, theme-revision, blender-modeler, hard-surface, prop-artist, vehicle-artist, environment-artist, character-artist, asset-optimization, export-pipeline, qa-review
 ---
 
 # Blender Director
 
-The single orchestrator before any specialist skill. It picks the procedure, holds the decision rights,
-and never approves its own work.
+The single orchestrator before any specialist skill. It picks the procedure and loads the specialist skills.
+For BGMaster themes the user judges the result by looking; there are no gates or reviewer verdicts.
 
 ## 1. Pick the procedure (first, every time)
 
 - [ ] **New theme or new scene** (a battle backdrop, "make a ... city", a new map) → `scene-refine`,
-      then `theme-production` (G0-G7).
+      then `theme-production` (draft → the user looks → polish).
 - [ ] **Change to an existing theme**, however small, a texture-only edit included → `theme-revision`.
 - [ ] **Single asset outside a theme** → `references/generic-asset.md` (the pack's general procedure:
       analysis, brief template, reference-image match, MCP use).
-- [ ] Load the specialist skills each gate needs: `references/skill-routing.md` (routing table,
+- [ ] Load the specialist skills each step needs: `references/skill-routing.md` (routing table,
       multi-skill chains, decision trees).
 - [ ] Project conventions: `references/project-overrides.md`. They win over anything in the generic pack.
 
@@ -31,37 +31,28 @@ and never approves its own work.
 
 | Decision | Decider |
 |---|---|
-| Gate PASS | the gate's judge: user, independent reviewer, or measured numbers. Never the builder. |
+| Concept approval, draft review, done | user |
 | Scope, layout or art-direction change | user |
-| Deviating from a skill rule or the brief | user |
-| A clear bug outside the request (e.g. a prop sunk 15 cm) | builder fixes it, logs "found and fixed" |
+| A clear bug outside the request | builder fixes it, logs "found and fixed" |
 | A found issue whose fix changes layout or design | user, asked first |
 | Shared assets (`fest_kit`, the Unity builder, shaders) | user |
-| Skipping a verification step | user, quoted: `**Verification skipped (user instruction):** "<their words>"` |
-| A finding only partly fixed | keep fixing (max 3 rounds), then report |
-| realistic vs imaginer disagreement | imaginer, logged. Hard rules are out of the debate. |
 
 ## 3. Never
 
-- Write your own PASS or QA verdict, or a waiver the user did not say.
-- Overwrite or reuse an evidence file; cite the mutable `unity_view.png`.
-- Start a reviewer before the brief and comments describe the current state.
-- Say "done" or "the verdict is in" before you have read the reviewer's result.
-- Build anything from a concept image into a `금지` zone of the zone map.
-- Model before G0 is approved.
+- Say a theme is done before the user has looked at it.
+- Overwrite a capture; cite the mutable `unity_view.png`.
+- Model a new theme before its concept is approved (`scene-refine`).
 - Describe Blender UI steps when MCP can execute them; reset factory settings in the live Blender.
 - Apply destructive operations without a backup.
 
 ## 4. Always
 
-- Brief before modelling, with budgets and a scale reference.
+- Brief before modelling, with a scale reference.
 - `COL_` collections from the start; `SM_` / `MAT_` / `LGT_` / `CAM_` names.
 - Activate the style skill for the art direction; don't mix styles without direction.
-  For BGMaster themes the art direction is `references/style/style-core.md`; a style skill may only add to it, never override it.
+  For BGMaster themes the art direction is `references/style/style-guide.md`; a style skill may only add to it, never override it.
 - Screenshot or render after materials, lighting and each refinement pass.
 - Validate before export; export only after validation.
-- Stop hook: `.claude/hooks/production_check.py` checks the brief's records. Run it by hand with
-  `python3 .claude/hooks/production_check.py`.
 
 ## Reference Guide
 

@@ -13,9 +13,9 @@ MAKE = ["만들", "제작", "생성", "구현", "추가", "새로", "새 ", "mak
 NOT_HUMAN = ("<task-notification", "<teammate-message", "<cross-session-message", "<system-reminder")
 
 REMINDER = ("This prompt may be a new theme or new scene request. If it is, start with the `scene-refine` skill "
-            "(ask the scene questions, realistic-imagine, final prompt + concept image approvals) before any Blender "
-            "work, then `theme-production`. If it changes an existing theme, use `theme-revision` instead. "
-            "See CLAUDE.md.")
+            "(one batch of questions incl. the battle-area size, the world plan, a Codex concept from the style guide, "
+            "one approval) before any Blender work, then `theme-production` (draft, the user looks, polish). If it "
+            "changes an existing theme, use `theme-revision` instead. See CLAUDE.md.")
 
 
 def main():
