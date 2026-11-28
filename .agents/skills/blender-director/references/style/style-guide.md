@@ -1,6 +1,6 @@
 # 화풍 가이드 (모든 테마)
 
-화풍은 글보다 그림으로 정합니다. 아래 두 시안이 기준이고, 이 문서는 그 그림을 읽는 법입니다. 수치 규칙은 두지 않습니다.
+화풍은 글보다 그림으로 정합니다. 아래 시안들이 기준이고, 이 문서는 그 그림을 읽는 법입니다. 수치 규칙은 두지 않습니다.
 
 ## 기준 그림
 
@@ -8,8 +8,9 @@
 |---|---|
 | `style_guide_sheet.png` | 같은 화풍으로 그린 네 테마(항구, 야시장, 숲 유적, 사막 전초기지). 고정 하이앵글 카메라, 화면 가운데가 싸움 공간 |
 | `style_guide_harbor.png` | 우리 항구 맵을 이 화풍으로 다시 그린 것 |
+| `style_guide_modern.png` | 같은 화풍의 현대 도시 네 장면(도심 광장, 밤 골목, 지하철 대합실, 옥상). 판타지가 아닌 현대 테마는 이 그림을 기준으로 삼습니다 |
 
-- 두 그림은 Codex가 레퍼런스 게임 스크린샷을 보고 만든 시안입니다. 만든 프롬프트는 `source/codex_style_guide_prompt.md`, `source/codex_style_harbor_prompt.md`에 있습니다.
+- 그림들은 Codex가 레퍼런스 게임 스크린샷을 보고 만든 시안입니다. 만든 프롬프트는 `source/codex_style_guide_prompt.md`, `source/codex_style_harbor_prompt.md`, `source/codex_style_modern_prompt.md`에 있습니다.
 - 레퍼런스 게임(2026-11-28 비교): Cult of the Lamb, Hades II, Wanderburg. 목록과 출처는 `references.md`에 있습니다.
 
 ## 그림에서 읽을 것
@@ -26,9 +27,9 @@
 
 ## 쓰는 법
 
-- **컨셉 이미지:** Codex에 두 그림을 첨부하고 "화풍과 마감은 맞추고 주제는 따라 하지 않는다"고 적습니다 (`scene-refine`).
-- **텍스처:** 에셋 텍스처를 Codex에 요청할 때도 두 그림을 첨부합니다 (`theme-production`).
-- **작업 중 비교:** 전투 카메라 캡처를 컨셉 이미지, 두 기준 그림과 나란히 놓고 차이를 줄입니다.
+- **컨셉 이미지:** Codex에 `style_guide_sheet.png`와, 테마에 가까운 쪽 그림(현대 테마면 `style_guide_modern.png`, 아니면 `style_guide_harbor.png`)을 첨부하고 "화풍과 마감은 맞추고 주제는 따라 하지 않는다"고 적습니다 (`scene-refine`).
+- **텍스처:** 에셋 텍스처를 Codex에 요청할 때도 같은 그림을 첨부합니다 (`theme-production`).
+- **작업 중 비교:** 전투 카메라 캡처를 컨셉 이미지, 기준 그림과 나란히 놓고 차이를 줄입니다.
 - **판정:** 사용자가 화면을 보고 합니다.
 
 ## 기록으로 남긴 것

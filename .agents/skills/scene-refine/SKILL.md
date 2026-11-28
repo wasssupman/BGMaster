@@ -41,7 +41,8 @@ Do not model before step 5.
 - Delegate to Codex (`codex:rescue`, or `codex-companion.mjs task --write --wait`) with a prompt file:
   one image, no code, save the PNG to `ArtSource/<Theme>/Renders/concept_<yyyyMMdd-HHmmss>.png`.
 - **Attach the style guide images** and tell Codex to match their style and finish, not their subjects:
-  `.agents/skills/blender-director/references/style/style_guide_sheet.png` and `style_guide_harbor.png`.
+  `.agents/skills/blender-director/references/style/style_guide_sheet.png`, plus `style_guide_modern.png` for a
+  modern / present-day theme or `style_guide_harbor.png` otherwise.
   Add the user's reference images.
 - Describe the world from the world plan: the ground under the battle area as part of the world, what stands
   around it, the landmark, the light. The camera is the fixed battle camera (perspective, about 48° down, the
