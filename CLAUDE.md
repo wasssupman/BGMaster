@@ -7,7 +7,7 @@ Unity 6 URP 게임의 전투 배경 테마를 만듭니다. Blender 5.2는 MCP�
 
 | 요청 | 절차 |
 |---|---|
-| 새 테마, 새 장면 | `scene-refine`(질문, 세계 구상, 컨셉 승인) → `theme-production`(초안 → 사용자 확인 → 폴리싱) |
+| 새 테마, 새 장면 | `scene-refine`(질문, 세계 구상과 구조, 회색 구조 블록아웃, 그 위에 그린 컨셉, 승인) → `theme-production`(초안 → 사용자 확인 → 폴리싱) |
 | 기존 테마 변경 | `theme-revision` |
 | 테마 밖 단일 에셋 | `blender-director`의 `references/generic-asset.md` |
 

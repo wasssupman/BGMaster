@@ -1,6 +1,6 @@
 ---
 name: scene-refine
-description: Use FIRST for any new theme or new scene request (e.g. "사이버펑크 도시 느낌으로 만들어봐") - before any Blender work. Asks the user one batch of scene questions (battle-area size, what the world is, must-haves and exclusions, mood, countdown entrance), writes the world plan for a 100 x 100 m world with the battle area inside it, makes the Codex concept image from the style guide, and gets it approved once. Then theme-production builds it. Not for revisions of an existing theme (use theme-revision).
+description: Use FIRST for any new theme or new scene request (e.g. "사이버펑크 도시 느낌으로 만들어봐") - before any asset modelling. Asks the user one batch of scene questions (battle-area size, what the world is, must-haves and exclusions, mood, countdown entrance), writes the world plan with the structure of a 100 x 100 m world, blocks that structure out in grey boxes and renders it through the battle camera, has Codex paint the concept over that render in the style guide's style, and gets it approved once. Then theme-production builds it. Not for revisions of an existing theme (use theme-revision).
 metadata:
   domain: blender
   role: orchestrator
@@ -32,11 +32,22 @@ Turn the user's words into an approved world before anything is modelled.
       - a place inventory: at least 30 kinds of things really found in such a place, imagined freely for the theme
       - the countdown entrance plan: the hero object's motion over 5 s and the state it holds, the looping props,
         and the meshes and pivots they need (no camera cuts)
-- [ ] 4. **Concept image with Codex** (see below). If Codex cannot be used, ask the user: wait, or go on without.
-- [ ] 5. **User approval, once:** show the world plan and the concept image together. Change what the user asks.
-      Record their words and the image under `## Concept`.
+      - **the structure** (user, 2026-11-28: "말이 안 되는 구조"는 안 됨), as a plan and a section in words and
+        coordinates: what stands on what and what connects to what, the way a real place of this kind is built.
+        For example: rails on sleepers in a trackbed, both ends running into tunnels through the end walls; stairs
+        leading up through the ceiling to a concourse above, or off the platform end; columns in a row carrying the
+        roof; a quay wall dropping to the water; a gate in a wall that the road actually passes through.
+- [ ] 4. **Structure blockout.** In the live Blender (MCP), build that structure in grey boxes only (no detail, no
+      materials): ground levels, walls, tracks or roads, stairs, columns, the hero object, `HLP_BattleArea`,
+      `CAM_Battle` (`fest_kit.set_arena(W, D)`, `fest_kit.battle_camera_location()`). Render it through the battle
+      camera to `ArtSource/<Theme>/Renders/structure_<yyyyMMdd-HHmmss>.png`. Look at it: does every part rest on
+      something and lead somewhere, would it work if built? Fix the plan and the boxes until it does.
+- [ ] 5. **Concept image with Codex, painted over the blockout** (see below). If Codex cannot be used, ask the
+      user: wait, or go on without.
+- [ ] 6. **User approval, once:** show the world plan, the structure render and the concept image together.
+      Change what the user asks. Record their words and the images under `## Concept`.
 
-Do not model before step 5.
+Only the grey structure blockout is built before step 6; no assets, textures or dressing.
 
 ## Concept image prompt (Codex)
 
@@ -46,9 +57,11 @@ Do not model before step 5.
   `.agents/skills/blender-director/references/style/style_guide_sheet.png`, plus `style_guide_modern.png` for a
   modern / present-day theme or `style_guide_harbor.png` otherwise.
   Add the user's reference images.
+- **Attach the structure render as the composition**: Codex keeps its camera, layout and every structural part
+  (levels, walls, tracks, stairs, columns, openings) where they are and paints the place over it; it may add
+  surface detail and small props, never move, remove or invent structure.
 - Describe the world from the world plan: the ground under the battle area as part of the world, what stands
-  around it, the landmark, the light. The camera is the fixed battle camera (perspective, about 48° down, the
-  battle area in the middle third of the frame).
+  around it, the landmark, the light.
 - Keep the battle area free of anything that would block a fight; do not draw it as a separate arena.
 
 ## Output (in `ArtSource/<Theme>/PRODUCTION.md`)

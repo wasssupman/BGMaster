@@ -13,7 +13,8 @@ The user judges by looking. Build the draft, show it, then polish on the user's 
 
 ## Steps
 
-1. **Blockout** in the live Blender (MCP): the 100 × 100 m world, the battle area as a hidden helper object
+1. **Blockout** in the live Blender (MCP), starting from the approved structure blockout of `scene-refine`
+   (keep its structure): the 100 × 100 m world, the battle area as a hidden helper object
    (`HLP_BattleArea`, the user's size, centred on the origin), the battle camera `CAM_Battle`
    (`fest_kit.battle_camera_location()` after `fest_kit.set_arena(W, D)`). Look through the battle camera; adjust
    until the world reads. No user stop here unless something in
