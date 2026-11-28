@@ -12,7 +12,6 @@ Unity 6 URP 게임의 전투 배경 테마를 만듭니다. Blender 5.2는 MCP�
 | 테마 밖 단일 에셋 | `blender-director`의 `references/generic-asset.md` |
 
 - 프로젝트 관례는 `.agents/skills/blender-director/references/project-overrides.md`에 있고, 범용 팩보다 우선합니다.
-- 전투영역에 놓을 N×M 칸 테마 프랍은 모델링 전에 반드시 묻습니다. 질문, 기본값, 이름·칸 좌표·식별 규격은 `.agents/skills/blender-director/references/battle-props.md`에 있고 모든 테마가 같은 규격을 씁니다.
 - 새 테마는 G0(최종 프롬프트와 컨셉 이미지 승인) 전에 모델링하지 않습니다.
 - 화풍(셀 셰이딩 카툰 + 진한 잉크 아웃라인)은 `.agents/skills/blender-director/references/style/style-core.md`의 규칙 S1~S8을 따릅니다. 모든 테마 작업에서 먼저 읽고, 역할별 문서는 그 안의 목록에서 고릅니다. 밝기·색·시간대는 테마가 정합니다. 규칙 변경은 사용자가 정합니다.
 

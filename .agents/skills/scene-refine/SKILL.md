@@ -1,6 +1,6 @@
 ---
 name: scene-refine
-description: Use FIRST for any new theme or new scene request (e.g. "사이버펑크 도시 느낌으로 만들어봐") - before any Blender work. Asks the user the scene questions (battle-area size, required props, exclusions, time/mood, references, fixed conditions, N x M battle props), writes a scene prompt, runs realistic-imagine to agree a zone map and final scene prompt, gets the prompt approved, makes the Codex concept image and gets it approved. Its result is gate G0 of theme-production. Not for revisions of an existing theme (use theme-revision).
+description: Use FIRST for any new theme or new scene request (e.g. "사이버펑크 도시 느낌으로 만들어봐") - before any Blender work. Asks the user the scene questions (battle-area size, required props, exclusions, time/mood, references, fixed conditions), writes a scene prompt, runs realistic-imagine to agree a zone map and final scene prompt, gets the prompt approved, makes the Codex concept image and gets it approved. Its result is gate G0 of theme-production. Not for revisions of an existing theme (use theme-revision).
 metadata:
   domain: blender
   role: orchestrator
@@ -15,23 +15,20 @@ Turn the user's words into an approved scene before anything is modelled. This i
 
 - [ ] 1. **Keep the request verbatim.** Copy `.agents/skills/theme-production/references/brief-template.md`
       to `ArtSource/<Theme>/PRODUCTION.md` and paste the user's words under `## Request (user, verbatim)`.
-- [ ] 2. **Ask the user**, in two batches (questions 1-4, then 5-7), each question with a recommended default:
+- [ ] 2. **Ask the user**, in two batches (questions 1-3, then 4-6), each question with a recommended default:
       1. battle-area size, width × depth in metres. **There is no fixed size**: every theme sets its own.
          Offer the sizes of the existing themes as examples and take the user's answer.
-      2. battle props: the N × M theme props inside the battle area. Ask it as written in
-         `.agents/skills/blender-director/references/battle-props.md`; the default is the 6-kind set there.
-      3. ideas for required props. Whatever the user answers, step 3 below also builds the place inventory;
+      2. ideas for required props. Whatever the user answers, step 3 below also builds the place inventory;
          the user's ideas are added to it, they do not replace it.
-      4. exclusions: what must NOT appear
-      5. time of day and mood. Offer the presets in
+      3. exclusions: what must NOT appear
+      4. time of day and mood. Offer the presets in
          `.agents/skills/blender-director/references/style/moods.md`; the default is the closest one.
          Mood changes brightness and colour only; the style rules S1-S8 stay fixed.
-      6. reference images, if any
-      7. keep the fixed conditions? These are: no people; 1 unit = 1 m; fixed 2.5D battle camera; south (camera side) ≤ 1.1 m; battle area holds only the battle props of question 2 (kept clear if none); individual props on all four sides.
-      Record the answers under `## Scene answers`, answer 5 also under `## Look`, and answer 2 under `## Battle props`. Put the fixed conditions and exclusions under
+      5. reference images, if any
+      6. keep the fixed conditions? These are: no people; 1 unit = 1 m; fixed 2.5D battle camera; south (camera side) ≤ 1.1 m; battle area kept clear; individual props on all four sides.
+      Record the answers under `## Scene answers`, and answer 4 also under `## Look`. Put the fixed conditions and exclusions under
       `## Hard rules`, numbered.
 - [ ] 3. **Write the scene-concretization prompt** from the request and the answers.
-      Propose a theme-fitting prop for every battle-prop slot and list them in `## Battle props`.
       **Place inventory:** list at least 30 kinds of things that are really found in such a place (fixtures,
       furniture, signs, machines, clutter, plants, light sources), each with the zone it goes in. Write it under
       `## Scene answers` as `Place inventory`. It is the dressing list for G2 and G3: a kind is dropped only
@@ -55,10 +52,8 @@ Turn the user's words into an approved scene before anything is modelled. This i
 - **Hard rules are never debated.** Only the user changes them.
 - **Do not model before G0.** No Blender modelling until both approvals, or until the user's recorded
   decision to go on without an image.
-- **Battle props are approved with the prompt.** List each prop (name, N × M, height, count) in
-  `## Battle props` and show the list in approval 1.
 - **Battle-area size is the user's, per theme.** Write it as `W × D` in `## Scene answers` and
-  `## Hard rules`. Every later number comes from it (floor texture size, zone ranges, battle-prop grid, bounds);
+  `## Hard rules`. Every later number comes from it (floor texture size, zone ranges, bounds);
   never assume a size from another theme.
 
 ## Concept image prompt (Codex)
@@ -78,7 +73,6 @@ Turn the user's words into an approved scene before anything is modelled. This i
   - **Arena floor:** list what its `허용되는 것` cell allows. Add "no painted motifs, no
     crosswalks, no road markings unless listed". The floor is calm, not blank: ask for a painted surface
     whose stones, tiles or planks read one by one, weaker than the characters.
-  - **Battle props:** the approved list only, low and on the floor, with open routes between them.
   - **Surroundings (`허용` zones):** name the inventory items that go in each zone, by name. Describe what
     is there. **Write prohibitions only for the arena floor, the arena edge and the hard rules**; do not
     write lists of things to leave out of the surroundings ("no bins, no posters, no carts").
@@ -96,10 +90,9 @@ The sections, in order:
 1. `## Request (user, verbatim)`
 2. `## Scene answers`
 3. `## Hard rules`
-4. `## Battle props`
-5. `## Zone map`
-6. `## Final scene prompt`
-7. `## Concept image`
+4. `## Zone map`
+5. `## Final scene prompt`
+6. `## Concept image`
 
 They sit above `## Gate log`, so independent reviewers read them and never read the builder's
 conclusions.

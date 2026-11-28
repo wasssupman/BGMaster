@@ -43,12 +43,12 @@ never get built.
   rules. Neither agent may debate or change them.
 - "Imaginer wins" applies only outside the hard rules.
 - Fixed conditions used so far: no people; 1 unit = 1 m; fixed 2.5D battle camera; south (camera side)
-  ≤ 1.1 m; battle area holds only the props in `## Battle props` (clear if none); individual props on all four sides. Always confirm them in scene-refine.
+  ≤ 1.1 m; battle area kept clear; individual props on all four sides. Always confirm them in scene-refine.
 
 ## Input pack
 
 - the user's request verbatim and their scene answers
-- `## Hard rules` and `## Battle props`
+- `## Hard rules`
 - the scene-concretization prompt (text mode) or the approved `## Zone map` and `## Final scene prompt`
   (screen mode)
 - the concept image, if any
@@ -77,7 +77,7 @@ A violation list. For each item:
 Both agents also check the five misses that eyes skipped before:
 1. an overhead piece projecting onto the arena on screen (a point at height h shows ~0.9·h m further north at screen centre, up to ~1.45·h at the top edge (perspective))
 2. something on the south side taller than 1.1 m
-3. a structure touching the arena line, or anything inside it that is not in `## Battle props`
+3. a structure touching the arena line, or anything standing inside it
 4. a prop sunk into or floating above the ground
 5. a hanging piece at an abnormal height
 

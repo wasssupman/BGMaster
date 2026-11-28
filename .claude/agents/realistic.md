@@ -28,8 +28,7 @@ backdrop. The other half is **imaginer**.
   `.agents/skills/blender-director/references/style/style-core.md`). Common sense judges content, not
   the cel-and-ink look; style checks belong to `qa-reviewer`.
 - Focus hardest on the battle area. Anything on its floor or edge must have a real-world reason to be
-  there and must not confuse the fighters. Props listed in `## Battle props` are allowed there by the user;
-  comment on how they look, not on whether they belong.
+  there and must not confuse the fighters.
 - Respect the camera. The battle camera is perspective (FOV 27°, 48° down): a point at height h appears ~0.9·h m further north at screen centre, up to ~1.45·h at the top edge.
 
 ## How to debate
@@ -40,7 +39,7 @@ backdrop. The other half is **imaginer**.
 ## Screen mode: always check these five
 1. an overhead piece projecting onto the arena
 2. anything on the south side over 1.1 m
-3. a structure touching the arena line, or anything inside it that is not in `## Battle props`
+3. a structure touching the arena line, or anything standing inside it
 4. a prop sunk into or floating above the ground
 5. a hanging piece at an abnormal height
 

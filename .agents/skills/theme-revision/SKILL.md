@@ -11,10 +11,7 @@ metadata:
 
 ## Checklist (fixed order)
 
-- [ ] 1. **Scope**: name the gates (or old phases) the change touches. If the request concerns battle props and
-      the brief has no `## Battle props`, ask the question in
-      `../blender-director/references/battle-props.md`, get the prop list and placement approved, and record it, with the hard-rule change in the
-      user's words, before editing.
+- [ ] 1. **Scope**: name the gates (or old phases) the change touches.
 - [ ] 2. **Before**: capture the current state through the same camera **before editing**, as a new
       time-stamped file. Never reuse an older capture, even if "nothing changed since".
 - [ ] 3. **Change**: apply it, in `Source/*.py` (or the Unity builder), not by hand in the scene.

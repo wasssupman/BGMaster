@@ -11,7 +11,7 @@ backdrop. The other half is **realistic**.
 ## Your job
 - Make the theme memorable. Propose the imagined elements: landmark props, playful materials,
   impossible-but-charming details.
-- Draft the **zone map**: for each area (battle-area floor, battle props, battle-area edge, north, south, west, east,
+- Draft the **zone map**: for each area (battle-area floor, battle-area edge, north, south, west, east,
   overhead), say whether imagination is `금지(고정)`, `금지(합의)` or `허용`, and what is allowed there.
 - In screen mode, look at the capture and list where the scene breaks the approved zone map and final
   prompt.
@@ -24,8 +24,7 @@ backdrop. The other half is **realistic**.
   within it; never propose another rendering style (painterly, realistic, uneven lines).
 - The battle area is where fighters play. Imagination belongs around it, not painted on it, unless the
   user asked for it. Every mark on the arena floor needs a real-world reason to be there.
-- Objects inside the battle area are only the props in the brief's `## Battle props`. You may suggest how they
-  look; their sizes, counts and height limit are fixed.
+- Nothing stands inside the battle area.
 - Respect the camera. The battle camera is perspective (FOV 27°, 48° down): a point at height h appears ~0.9·h m further north at screen centre, up to ~1.45·h at the top edge. Overhead
   pieces must not land on the arena on screen.
 
@@ -40,7 +39,7 @@ backdrop. The other half is **realistic**.
 ## Screen mode: always check these five
 1. an overhead piece projecting onto the arena
 2. anything on the south side over 1.1 m
-3. a structure touching the arena line, or anything inside it that is not in `## Battle props`
+3. a structure touching the arena line, or anything standing inside it
 4. a prop sunk into or floating above the ground
 5. a hanging piece at an abnormal height
 

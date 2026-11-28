@@ -23,15 +23,13 @@ Judge only from the evidence. Be strict and specific. You are read-only.
 - the approved concept image cited under `## Concept image`, when there is one
 
 ## Always check
-- **Arena readability:** the floor is clear except for the props in `## Battle props`, the boundary reads, and the arena reads as a mid value.
-- **Battle props** (if the brief lists any): the checks at the end of
-  `.agents/skills/blender-director/references/battle-props.md`.
+- **Arena readability:** the floor is clear, the boundary reads, and the arena reads as a mid value.
 - **Zone map:** nothing in a `금지` zone without a real-world reason to be there.
 - **Hard rules:** e.g. no people, south ≤ 1.1 m.
 - **The five usual misses:**
   1. an overhead piece projecting onto the arena (a point at height h shows ~0.9·h m further north at screen centre, up to ~1.45·h at the top edge (perspective))
   2. anything on the south side over 1.1 m
-  3. a structure touching the arena line, or anything inside it that is not in `## Battle props`
+  3. a structure touching the arena line, or anything standing inside it
   4. a prop sunk into or floating above the ground
   5. a hanging piece at an abnormal height
 - **Silhouettes and values:** silhouettes read at the game camera; emissives under control; no black holes.

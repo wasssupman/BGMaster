@@ -12,11 +12,11 @@ metadata:
 ## Gates (in order; a gate passes only with its evidence and its judge)
 
 - [ ] **G0 Scene refinement**: run `scene-refine` to the end. It needs two user approvals (prompt + zone map, then concept image) or the user's recorded decision to go on without an image. Fill the brief from `references/brief-template.md`. **Judge: user.**
-- [ ] **G1 Blockout**: greybox the arena, ground, four zones and the battle props on their cells (`## Battle props`); match `CAM_Battle`; render a time-stamped capture. Run `realistic-imagine` in screen mode on it, then show the capture to the user. **Judge: user.**
+- [ ] **G1 Blockout**: greybox the arena, ground and four zones; match `CAM_Battle`; render a time-stamped capture. Run `realistic-imagine` in screen mode on it, then show the capture to the user. **Judge: user.**
 - [ ] **G2 Props**: model, clean, UV and assign materials (one FBX-ready mesh per prop, `SM_` names). Load `prop-artist` (and `vehicle-artist` / `environment-artist` where they fit) before modelling. Every kind in the place inventory is built or has its reason for being dropped. The build script's budget gate reports 0 FAIL. Render a prop sheet capture. **Judge: the measured numbers.**
 - [ ] **G3 Dressing and light**: load `set-dressing`, `lighting` and `lookdev` first, and write in the log that you did. Place on all four sides in story clusters; light, with the theme's light sources as point lights; at most 3 lookdev passes, one variable at a time, a capture each. Run the concept comparison and the richness check below. Then the interim independent review (`qa-reviewer`). **Judge: reviewer.**
 - [ ] **G4 Export**: scene totals (tris, GPU verts); export the FBX and layout JSON; the FBX re-import check is all OK. **Judge: the measured numbers.**
-- [ ] **G5 Unity**: rebuild through the editor bridge; time-stamped capture (`unity_view_<stamp>.png`); objects / verts / tris and the per-frame `frames` numbers. With battle props: their three marks (component, `Battle` group, manifest) agree. **Judge: the measured numbers.**
+- [ ] **G5 Unity**: rebuild through the editor bridge; time-stamped capture (`unity_view_<stamp>.png`); objects / verts / tris and the per-frame `frames` numbers. **Judge: the measured numbers.**
 - [ ] **G6 QA**: final independent QA (`qa-reviewer`), plus `realistic-imagine` in screen mode on the G5 capture. The log needs `**Visual QA (independent):** <SHIP|SHIP WITH NOTES|NO-SHIP>`. **Judge: reviewer.**
 - [ ] **G7 Hand-off**: every gate PASS; report the open notes. **Judge: user.**
 
@@ -86,7 +86,7 @@ These are how the existing themes got their look. Skipping one is how the Subway
 
 - No measuring script. These are judged by eye:
   - south height ≤ 1.1 m
-  - nothing in or touching the arena, except the battle props (checks in `../blender-director/references/battle-props.md`)
+  - nothing in or touching the arena
   - overhead pieces not projecting onto the arena (a point at height h shows ~0.9·h m further north at screen centre, up to ~1.45·h at the top edge (perspective))
   - props sunk into or floating above the ground
   - hanging pieces at odd heights
