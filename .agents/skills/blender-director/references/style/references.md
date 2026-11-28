@@ -2,7 +2,7 @@
 
 - **포함 기준:** 열어서 확인한 출처만 넣었습니다.
 - **출처 표시:** "1차"는 개발자·아티스트 본인의 자료, "2차"는 강연이나 인터뷰를 요약한 기사입니다.
-- **화풍 기준은 `style-guide.md`의 시안 그림입니다(2026-11-28).** 레퍼런스 게임은 사용자가 정한 Wanderburg(Steam 3624140)와 Lost Castle 2(Steam 2445690)이고, 시안에는 두 게임의 Steam 스토어 스크린샷을 붙였습니다.
+- **화풍 기준은 `style-guide.md`의 시안 그림입니다(2026-11-28).** 레퍼런스 게임은 사용자가 정한 Lost Castle 2(Steam 2445690)입니다. Wanderburg는 2026-11-28 사용자 결정으로 뺐습니다.
 - 아래 표는 기법을 찾아볼 때 쓰는 배경 자료이고, 규칙이 아닙니다. 표 안의 S1~S8 언급은 폐기된 이전 규칙입니다.
 - **상세와 미확인 목록:** `reports/셀 셰이딩 카툰 렌더링 레퍼런스.md`
 
@@ -20,7 +20,6 @@
 | Valkyrie Elysium 외 (Epic Games Japan) | 배경 선을 캐릭터와 다르게 생성, 그림자 영역 색 추가 | 2차 [Docswell](https://docswell.com/s/EpicGamesJapan/5DEVPV-2023-12-01-082936) |
 | League of Legends 협곡, 원소 협곡 (Riot) | 배경은 "canvas", 가독성 계층, "이 테마의 꽃", 안개가 게임플레이를 가린 실패 | 1차 [Riot archive](https://archive.runeterra.net/na/riot-official/5E5saupc), [Riot](https://www.leagueoflegends.com/en-us/news/dev/unleashing-the-elements/) |
 | Dead Cells | 그라디언트 맵으로 바이옴 전환, 위험 요소에 채도·대비 집중 | 1차 [Game Developer](https://gamedeveloper.com/production/art-design-deep-dive-giving-back-colors-to-cryptic-worlds-in-i-dead-cells-i-) |
-| Wanderburg (Randwerk, 2026 앞서 해보기) | 고정 하이앵글 카메라 사례. 매끈하고 둥근 카툰 덩어리, 넓은 색면, 둘레보다 조용한 바닥, 후처리 없이 팔레트와 발광만으로 바꾸는 분위기(초원·사막·밤). **가져오지 않음:** 잉크 없음, 검정에 가까운 드리운 그림자. 선과 그림자 색은 Harbor 기준(S2, S3) | 스토어 스크린샷 관찰, 개발 자료 없음 [Steam](https://store.steampowered.com/app/3624140) |
 | Wind Waker HD (Iwata Asks) | 여러 타이틀에 거의 같은 셰이더 | 1차 [Iwata Asks](https://www.nintendo.com/en-gb/Iwata-Asks/Iwata-Asks-The-Legend-of-Zelda-The-Wind-Waker-HD/The-Legend-of-Zelda-The-Wind-Waker-HD/4-Archaeology/4-Archaeology-807275.html) |
 
 ## 애니메이션
