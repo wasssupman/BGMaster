@@ -31,6 +31,11 @@ The user judges by looking. Build the draft, show it, then polish on the user's 
    - Dress in clusters around a use; let props overlap the frame edges; keep the battle area clear of blockers.
    - Light with a focal point: the theme's own lights (lamps, windows, signs, fires) as light sockets
      (`LGT_<Kind>_...`).
+   - Floor, props and the far layer read as one picture (the ground is the biggest thing on screen): around and
+     under each prop cluster the ground shows what the props leave (wear, dirt, grime, grass, debris, water, contact
+     shadow), and paths and patches lead into the clusters, so repaint the ground once the props are placed. Far
+     walls, tunnels, trees and silhouettes continue the same colours, darker and hazier. No seams or borders
+     between the three.
    - Compare your battle-camera capture with the concept image and the style guide images side by side and close
      the gaps you see.
 4. **Unity.** Export (FBX per asset + layout JSON), build with the shared builder
