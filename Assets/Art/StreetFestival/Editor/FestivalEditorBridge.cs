@@ -9,7 +9,6 @@ using UnityEngine.SceneManagement;
 //   open | play | stop | status | stats | rebuild | capture   (capture = 8 Game-view frames into ArtSource/StreetFestival/Renders/play_NN.png)
 //   rebuild leaves Play mode first, then runs StreetFestivalBuilder.Build (reimports the props, rebuilds the scene).
 //   cityrebuild | cityopen : City Festival theme (CityFestivalBuilder)
-//   forestrebuild | open-ForestSpring : Forest Spring theme (ForestSpringBuilder.Build; refused while a scene has unsaved changes)
 //   frames : per-frame Game view stats of the three art scenes (FrameStatsProbe)
 //   camdefaults : apply BattleCameraDefaults to the battle scenes (Street / City Festival, Apricot Harbor plaza):
 //                 before/after captures into each theme's Renders/, Brain on, scene saved; refuses if a scene is dirty
@@ -42,7 +41,7 @@ static class FestivalEditorBridge
     const string ScenePath = "Assets/Scenes/StreetFestival.unity";
     static double nextPoll, nextShot;
     static int shotsLeft, shotIndex;
-    static bool pendingRebuild, pendingCity, pendingForest;
+    static bool pendingRebuild, pendingCity;
     static string pendingHarbor;
 
     static FestivalEditorBridge() => EditorApplication.update += Poll;
@@ -421,18 +420,6 @@ static class FestivalEditorBridge
             CityFestivalBuilder.Build();
             Debug.Log("[FestivalBridge] cityrebuild done");
         }
-        if (pendingForest && !EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isCompiling)
-        {
-            pendingForest = false;
-            bool dirty = false;
-            for (int si = 0; si < SceneManager.sceneCount; si++) dirty |= SceneManager.GetSceneAt(si).isDirty;
-            if (dirty) Debug.LogWarning("[FestivalBridge] forestrebuild refused: a scene has unsaved changes - save it first");
-            else
-            {
-                try { ForestSpringBuilder.Build(); Debug.Log("[FestivalBridge] forestrebuild done"); }
-                catch (System.Exception e) { Debug.LogException(e); Debug.LogError("[FestivalBridge] forestrebuild FAILED"); }
-            }
-        }
         if (pendingHarbor != null && !EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isCompiling)
         {
             string tag = pendingHarbor; pendingHarbor = null;
@@ -487,10 +474,6 @@ static class FestivalEditorBridge
                     pendingCity = true;
                     if (EditorApplication.isPlaying) EditorApplication.isPlaying = false;
                     break;
-                case "forestrebuild":           // ForestSpringBuilder.Build (leaves Play mode first)
-                    pendingForest = true;
-                    if (EditorApplication.isPlaying) EditorApplication.isPlaying = false;
-                    break;
                 case "cityopen":
                     if (!EditorApplication.isPlaying) CityFestivalBuilder.OpenInEditor();
                     break;
@@ -524,7 +507,6 @@ static class FestivalEditorBridge
                     if (!EditorApplication.isPlaying) CaptureCelParity("BGMaster/Harbor Cel", HarborThemeCelValues);
                     break;
                 case "open-Steampunk":
-                case "open-ForestSpring":
                 case "open-ApricotHarborPlaza":
                 case "open-ApricotHarbor":
                 {
