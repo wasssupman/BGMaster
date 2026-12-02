@@ -13,6 +13,7 @@
 
 - **장면:** 맑은 아침의 운하 항구 광장. 사람 없음(Revision 2에서 생선 장수 형체 3개를 지움).
 - **씬:** 전투 씬은 `Assets/Scenes/ApricotHarborPlaza.unity`입니다. `Assets/Scenes/ApricotHarbor.unity`는 광장이 없는 항구 전경 씬입니다.
+- **21 × 12 변형 (2026-12-02):** `Assets/Scenes/ApricotHarborPlaza21x12.unity`. 테두리 없는 한 광장, 전투영역 21 × 12, 양옆 가구를 안쪽으로 3 m. `Assets/Art/ApricotHarbor/Editor/HarborSquare21.cs`의 `Build`가 원본 씬을 복사해 만듭니다(원본은 그대로). 아래 `## Log` 참고.
 - **전투영역:** 직사각형 돌 포장 광장. 바닥은 차가운 회청색 돌이고 문양이 없습니다(Revision 1에서 크림색 석회암과 가운데 벚꽃 문양을 바꿈, Revision 2에서 좌우 가운데의 작은 마름모 점 3개씩을 지움). 청록 테두리선이 광장을 두릅니다.
   - 텍스처는 `Assets/Art/ApricotHarbor/Plaza/BlossomPaving.png`이고, `Source/plaza_floor.py`가 원본 `Source/BlossomPaving_original.png`에서 만듭니다.
   - 재질은 `Plaza/BlossomLimestone.mat`(URP SimpleLit)입니다.
@@ -117,4 +118,22 @@ realistic-imagine 텍스트 모드 1라운드 합의(2026-11-27). 이미 지어�
   - **Docs updated:** this brief (request, current state, zone map floor row and notes).
   - **QA (independent):** SHIP WITH NOTES - no blocker, major or minor for this revision. Diamond dots gone in the capture and the texture (continuous joints, ordinary stones, no tone step); jetty figure gone with nothing left behind; no person-like figure anywhere in the capture; no other change seen (by eye; 1-2 px differences not excluded). Carried from Revision 1, still open: narrow stones and tone steps at the medallion seams, corner brackets reading olive, weaker teal border line. Style question 10 not judged (no `_nopost` capture).
   - **Realistic-imagine (screen):** 위반 0건 - 1 round. imaginer: both requested removals done, no new violation, five checks clear (the tram-window dots are glass glints, the same before and after). realistic: paving where the dots were is ordinary stonework, the empty jetty reads naturally, five checks clear. Both note the Revision 1 leftovers as recorded.
+
+## Log
+
+- 2026-12-02 Revision (21 × 12 variant): "항구맵을 21x12 전투영역으로 항구 테마 그대로 전투영역만 21x12로 적용한 맵을 만들어 전투영역내에 올라가있는 프랍은 없진 공간을 분리하는것이 아니고 광장느낌에 자연스럽게 이어지는 공간으로 해봐"
+  - Changes: new scene `Assets/Scenes/ApricotHarborPlaza21x12.unity`, written by `HarborSquare21.Build` (Editor) from the original scene, which is not touched.
+    - The bordered court (teal frame, sand-coloured band) is replaced by one paved square from the north kerb (z -7.45) to the quay coping (z +7.35) and out to the side lanes (x ±16.2): mesh `Plaza/HarborSquare.asset` at 0.025 m, material `Plaza/HarborSquarePaving.mat`.
+    - Paving `Plaza/HarborSquarePaving.png` (2048 × 1792, 112 px/m, repeats sideways with no seam) is cut and re-stacked from the Codex-painted court paving by `Source/square_paving.py`; no new drawing.
+    - Battle area 21 × 12 m: floor collider and arena limits; root renamed `Battle Plaza 21 x 12`. Nothing stands on it (checked by the build). The battle camera is unchanged: `BattleCameraDefaults.ScaleFor(21, 12)` is 1.
+    - Side furniture of the promenade (flower boxes, seats, lamps, trees, bunting) moved 3 m in, just outside the battle area (user choice B over A, which kept them at the frame edge).
+    - Found and fixed: on paving, loose stone chips and an edging strip of the street mesh along the north promenade (0.020 m) read as litter; the paving sits at 0.025 m over them and stops before the coping.
+  - Before: `Renders/revision_before_ApricotHarborPlaza21_20261202-230607.png`  After: `Renders/revision_after_ApricotHarborPlaza21_20261202-231737.png` (A: `..._20261202-231414.png`; top views `Renders/top_ApricotHarborPlaza21_*.png`)
+  - User: "B"
+- 2026-12-03 Dreamsquad theme: "sy/orca/projects/dreamsquad 가 유니티 클라이언트 타겟 프로젝트임 ... 지금 제작한 21x11 항구맵을 그대로 구현하여 해당 프로젝트의 테마로 반영될수 있도록 해보자" (the map is 21 x 12; theme key ApricotHarborPlaza, assigned by the dreamsquad coordinating session)
+  - Export: `HarborSquare21.ExportDreamsquad` (Editor) builds the theme prefab from the 21 x 12 scene in the Dreamsquad frame (origin = board cell (0,0), screen up = +z, paving top at groundY -0.19), art only, with the unoptimized FBX (Dreamsquad's shaders have no shared-vertex mode) and a root `MapTheme` (21 x 12) written as YAML. Staging: `Assets/_DreamsquadExport/`.
+  - Found and fixed: Harbor Cel paints window-glass stripes on the palette uv swatch u 0.25-0.375, v >= 0.75; the square's uv crossed it and two pale stripes showed on the paving. The paving texture is offset by one whole repeat.
+  - In Dreamsquad (`Theme/ApricotHarborPlaza/`, `Themes/ApricotHarborPlaza/`): moved to the shared shader `BGMaster/Theme Cel 2D` / `Theme Unlit 2D` (user decision relayed by the SkyIsland session) with own materials (`Source/dreamsquad_shared_shader.cs.txt`), outline on the palette material (ink 0.10, 0.13, 0.23, width 2.15), none on paving and water. Still shared with the old harbor theme: HarborColors.png, SummerHorizon.png.
+  - Checks in the Dreamsquad editor: no missing scripts, meshes or materials; registration tests 5/6 (the failing one is the old harbor's known failure); 9 renders (placement/battle/result x 4:3/16:9/21:9) with no empty pixels. Capture of the export in BGMaster: `Renders/dreamsquad_export_ApricotHarborPlaza_20261203-001614.png`.
+  - User: "004에 적용해 / 외곽선 오케이 / 둘다커밋". map_004 linking waits for the dreamsquad coordinating session (shared editor).
 

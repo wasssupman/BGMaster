@@ -1,0 +1,94 @@
+// Run inside the Dreamsquad editor (Unity MCP execute_code), 2026-12-03, after HarborSquare21.ExportDreamsquad's files
+// are copied in: moves ApricotHarborPlaza from the old HarborCel materials to the shared "BGMaster/Theme Cel 2D" /
+// "Theme Unlit 2D" (user decision relayed by the SkyIsland session). Afterwards the horizon FBX was copied as
+// Theme/ApricotHarborPlaza/ApricotHarborPlazaHorizon.fbx (materialImportMode 0) and swapped into the prefab; the town and
+// quay FBX metas in Dreamsquad also use materialImportMode 0 with no remap. Saves per asset, never SaveAssets().
+
+string dir = "Assets/_Project/Runtime/Features/Map/Theme/ApricotHarborPlaza/";
+string old = "Assets/_Project/Runtime/Features/Map/Theme/ApricotHarbor/";
+string prefabPath = "Assets/_Project/Runtime/Features/Map/Themes/ApricotHarborPlaza/ApricotHarborPlaza.prefab";
+var cel = UnityEngine.Shader.Find("BGMaster/Theme Cel 2D");
+var unlit = UnityEngine.Shader.Find("BGMaster/Theme Unlit 2D");
+if (cel == null || unlit == null) return "shared shaders not found (import first)";
+var oldColors = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(old + "HarborColors.mat");
+var oldWater = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(old + "HarborWater.mat");
+var oldHorizon = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(old + "SummerHorizon.mat");
+var pavingTex = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>(dir + "ApricotHarborPlazaPaving.png");
+
+System.Func<string, UnityEngine.Shader, UnityEngine.Material> make = delegate(string name, UnityEngine.Shader shader)
+{
+    string path = dir + name + ".mat";
+    var m = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(path);
+    if (m == null) { m = new UnityEngine.Material(shader); UnityEditor.AssetDatabase.CreateAsset(m, path); }
+    else m.shader = shader;
+    return m;
+};
+// BGMaster FestivalEditorBridge.HarborThemeCelValues: Theme Cel drawing what Harbor Cel draws. The meshes are the
+// unoptimized per-face exports, so no palette cells and smooth (= per-face) normals.
+System.Action<UnityEngine.Material, bool> harbor = delegate(UnityEngine.Material m, bool water)
+{
+    m.SetTexture("_BaseMap", oldColors.GetTexture("_BaseMap"));
+    m.SetColor("_Shade", oldColors.GetColor("_Shade"));
+    m.SetColor("_Mid", oldColors.GetColor("_Mid"));
+    m.SetColor("_Sun", oldColors.GetColor("_Sun"));
+    m.SetColor("_ShadeFloor", new UnityEngine.Color(.012f, .014f, .034f, 1f).gamma);
+    m.SetColor("_Rim", new UnityEngine.Color(.105f, .083f, .048f, 1f).gamma);
+    m.SetColor("_GlassColor", new UnityEngine.Color(.25f, .56f, .69f, 1f).gamma);
+    m.SetColor("_WaterColor", new UnityEngine.Color(.57f, .90f, .85f, 1f).gamma);
+    m.SetFloat("_Saturation", 1.15f);
+    m.SetFloat("_KeyResponse", 0f);
+    m.SetVector("_Bands", new UnityEngine.Vector4(.16f, .18f, .54f, .565f));
+    m.SetFloat("_PaletteCells", 0f);
+    m.SetFloat("_FacetMode", 2f);
+    m.SetVector("_PaletteTile", new UnityEngine.Vector4(3.87f, .06f, .05f, 1f));
+    m.SetVector("_PaletteGrid", new UnityEngine.Vector4(8f, 4f, 0f, 0f));
+    m.SetFloat("_SwayAmount", 0f); m.SetFloat("_FlutterAmount", 0f);
+    m.SetFloat("_Glass", 1f); m.EnableKeyword("_GLASS_STRIPES");
+    m.SetVector("_GlassRect", new UnityEngine.Vector4(.25f, .375f, .75f, 2f));
+    m.SetFloat("_Water", water ? 1f : 0f);
+    if (water) m.EnableKeyword("_WATER_GLINT"); else m.DisableKeyword("_WATER_GLINT");
+    // outline: BGMaster harbor ink colour; width 2.65 (screen-space Harbor Ink) x 0.81 for the shared shader's
+    // inverted shell, the same ratio the SkyIsland session used (3.2 -> 2.6). Flat floors and water get none.
+    m.SetColor("_InkColor", new UnityEngine.Color(.10f, .13f, .23f, 1f));
+    m.SetFloat("_InkWidth", water ? 0f : 2.15f);
+    m.SetShaderPassEnabled("SRPDefaultUnlit", !water);
+    UnityEditor.EditorUtility.SetDirty(m);
+};
+
+var colors = make("ApricotHarborPlazaColors", cel); harbor(colors, false);
+var waterMat = make("ApricotHarborPlazaWater", cel); harbor(waterMat, true);
+var paving = make("ApricotHarborPlazaPaving", cel); harbor(paving, false);
+paving.SetTexture("_BaseMap", pavingTex);
+paving.SetTextureOffset("_BaseMap", UnityEngine.Vector2.zero);       // glass stripes are off on the paving
+paving.SetFloat("_Glass", 0f); paving.DisableKeyword("_GLASS_STRIPES");
+paving.SetFloat("_InkWidth", 0f); paving.SetShaderPassEnabled("SRPDefaultUnlit", false);   // a flat floor: no outline
+UnityEditor.EditorUtility.SetDirty(paving);
+var horizon = make("ApricotHarborPlazaHorizon", unlit);
+horizon.SetTexture("_BaseMap", oldHorizon.GetTexture("_BaseMap"));
+horizon.SetColor("_BaseColor", oldHorizon.HasProperty("_BaseColor") ? oldHorizon.GetColor("_BaseColor") : UnityEngine.Color.white);
+UnityEditor.EditorUtility.SetDirty(horizon);
+UnityEditor.AssetDatabase.SaveAssetIfDirty(colors);
+UnityEditor.AssetDatabase.SaveAssetIfDirty(waterMat);
+UnityEditor.AssetDatabase.SaveAssetIfDirty(paving);
+UnityEditor.AssetDatabase.SaveAssetIfDirty(horizon);       // never SaveAssets(): it writes unrelated dirty assets too
+
+var root = UnityEditor.PrefabUtility.LoadPrefabContents(prefabPath);
+int c = 0, w = 0, h = 0, other = 0;
+foreach (var mr in root.GetComponentsInChildren<UnityEngine.MeshRenderer>(true))
+{
+    var mats = mr.sharedMaterials;
+    for (int i = 0; i < mats.Length; i++)
+    {
+        if (mats[i] == oldColors) { mats[i] = colors; c++; }
+        else if (mats[i] == oldWater) { mats[i] = waterMat; w++; }
+        else if (mats[i] == oldHorizon) { mats[i] = horizon; h++; }
+        else if (mats[i] != paving) other++;
+    }
+    mr.sharedMaterials = mats;
+}
+UnityEditor.PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+UnityEditor.PrefabUtility.UnloadPrefabContents(root);
+return "colors " + c + ", water " + w + ", horizon " + h + ", other (not paving) " + other + " | " +
+    UnityEditor.AssetDatabase.AssetPathToGUID(dir + "ApricotHarborPlazaColors.mat") + " " +
+    UnityEditor.AssetDatabase.AssetPathToGUID(dir + "ApricotHarborPlazaWater.mat") + " " +
+    UnityEditor.AssetDatabase.AssetPathToGUID(dir + "ApricotHarborPlazaHorizon.mat");
