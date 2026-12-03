@@ -543,11 +543,23 @@ public static class ApricotHarborPlazaGame
     }
     const double LoopAtCountdown = 6.0;                           // where the loop stands when the countdown starts (captures)
 
+    // The shots this theme was built and approved with: map_004 as it was on 2026-12-03 before the user's camera change
+    // (dreamsquad Presentations/map_004.asset then; same as map_005). Pinned here: map cameras are adjusted only in the
+    // game (user, via the dreamsquad coordinator), and a camera change must not change a rebuild. Nothing in Game/
+    // depends on them anyway; they frame the captures. ThemeStageKit.MapShots["map_004"] follows the game's current
+    // camera and is only for checking how the theme looks there.
+    static readonly ThemeStageKit.Shot[] Map004Shots =
+    {
+        new ThemeStageKit.Shot("placement", 90f, 25f, 0f, .94f, .62f, .54f),
+        new ThemeStageKit.Shot("battle", 55f, 22f, 24f, .96f, .64f, .54f, new Vector3(0f, -.34004748f, -.48199198f), new Vector3(-.00000012460447f, 0f, 0f)),
+        new ThemeStageKit.Shot("result", 90f, 24f, 0f, .96f, .64f, .54f),
+    };
+
     // the entrance is judged in perspective views 40-60 deg (user), built like the map's battle shot with another pitch;
     // "battle" is map_004's own 55 deg shot
     static IEnumerable<ThemeStageKit.Shot> Views()
     {
-        var b = ThemeStageKit.Map21x12Shots.First(s => s.Name == "battle");
+        var b = Map004Shots.First(s => s.Name == "battle");
         foreach (float pitch in new[] { 40f, 50f })
             yield return new ThemeStageKit.Shot($"pitch{pitch:0}", pitch, b.Fov, b.FramingFov, b.Margin, b.VerticalMargin, b.ScreenY, b.PositionOffset, b.RotationOffset);
         yield return b;
@@ -569,7 +581,7 @@ public static class ApricotHarborPlazaGame
             var magenta = new Color(1, 0, 1, 1);
             Shader.SetGlobalFloat(ThemeStage.SettledTimeId, -1e4f);
             PoseLoops(stage, 10.0);
-            foreach (var shot in ThemeStageKit.Map21x12Shots)
+            foreach (var shot in Map004Shots)
                 foreach (var (aspect, w) in new[] { ("4x3", 1440), ("16x9", 1920), ("21x9", 2520) })
                 {
                     ThemeStageKit.Apply(cam, ThemeStageKit.FrameBoard(21, 12, w / 1080f, shot));
