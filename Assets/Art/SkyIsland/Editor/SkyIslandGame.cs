@@ -38,8 +38,15 @@ public static class SkyIslandGame
     // the game's existing prefab GUID (dreamsquad Themes/SkyIsland/SkyIsland.prefab): kept, so its Addressables entry holds
     const string GamePrefabGuid = "044479b5e79484da087ccbce8b704495";
     const float GroundY = -.19f;
-    // the map that shows this theme (map_005): its camera shots fit the sky and pick the entrance's visible stones
-    static ThemeStageKit.Shot[] Shots => ThemeStageKit.MapShots["map_005"];
+    // The shots this theme's staging and sky were authored against: map_005's camera when the theme was approved
+    // (2026-12-03, base 85827adf). The game owns the live map camera (user decision 2026-12-03: cameras are adjusted
+    // in the game only), so rebuilding this theme for any other reason does not follow later camera changes.
+    static readonly ThemeStageKit.Shot[] Shots =
+    {
+        new("placement", 90f, 25f, 0f, .94f, .62f, .54f),
+        new("battle", 55f, 22f, 24f, .96f, .64f, .54f, new Vector3(0f, -.34004748f, -.48199198f), new Vector3(-.00000012460447f, 0f, 0f)),
+        new("result", 90f, 24f, 0f, .96f, .64f, .54f),
+    };
     static readonly Vector3 BoardCenter = new(10f, 0f, 5.5f);
     static readonly string[] Originals = { "SM_SI_SculptureA_Ring", "SM_SI_SculptureB_Cradle" };   // not trimmed (cel bands)
     static readonly HashSet<string> Plants = new() { "SM_SI_GrassTuft", "SM_SI_GrassTuft_Tall", "SM_SI_Fern", "SM_SI_Flowers", "SM_SI_FallenLeaves" };
@@ -202,14 +209,6 @@ public static class SkyIslandGame
         glow.SetColor("_BaseColor", new Color(.45f, 1f, .92f) * 1.25f);
         glow.SetVector("_Pulse", new Vector4(.08f, 2.8f, .15f, 0));
         glow.SetFloat("_LoopAfterEntrance", 1f);   // the glow cores wake once the entrance has settled
-        var skyTex = $"{Art}/Textures/T_SI_SkyBackdrop.png";
-        var ti = (TextureImporter)AssetImporter.GetAtPath(skyTex);
-        if (ti.wrapModeU != TextureWrapMode.Mirror || ti.wrapModeV != TextureWrapMode.Clamp)
-        {
-            ti.wrapModeU = TextureWrapMode.Mirror;
-            ti.wrapModeV = TextureWrapMode.Clamp;
-            ti.SaveAndReimport();
-        }
         var sky = Mat("M_SI_SkyBackdrop", unlit);
         sky.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>($"{Art}/Textures/T_SI_SkyBackdrop.png"));
         sky.SetColor("_BaseColor", new Color(.94f, .94f, .94f));
@@ -403,29 +402,10 @@ public static class SkyIslandGame
         }
         float pu = (umax - umin) * .08f, pv = (vmax - vmin) * .08f;
         umin -= pu; umax += pu; vmin -= pv; vmax += pv;
-        // The visible sky is a thin band above the island: the painting keeps its aspect, spans the 16:9 battle frame's
-        // width and has its top (clouds, far islets) just above that frame's top edge; wider screens see it mirrored
-        // sideways (wrap U mirror), and below it the plain lower sky continues (wrap V clamp).
-        var f16 = ThemeStageKit.FrameBoard(21, 12, 16f / 9f, battle);
-        float u16min = 1e9f, u16max = -1e9f, v16max = -1e9f, v16min = 1e9f;
-        {
-            float ty = Mathf.Tan(f16.Fov * .5f * Mathf.Deg2Rad), tx = ty * 16f / 9f;
-            for (int sx = -1; sx <= 1; sx += 2)
-            for (int sy = -1; sy <= 1; sy += 2)
-            {
-                Vector3 d = f16.Rotation * new Vector3(sx * tx, sy * ty, 1f).normalized;
-                float t = Vector3.Dot(center - f16.Position, fwd) / Vector3.Dot(d, fwd);
-                Vector3 hit = f16.Position + d * t - center;
-                float u = Vector3.Dot(hit, right), v = Vector3.Dot(hit, up);
-                u16min = Mathf.Min(u16min, u); u16max = Mathf.Max(u16max, u); v16min = Mathf.Min(v16min, v); v16max = Mathf.Max(v16max, v);
-            }
-        }
-        float paintW = (u16max - u16min) * 1.04f, paintH = paintW / (2048f / 1152f);
-        float paintLeft = (u16min + u16max) * .5f - paintW * .5f, paintTop = v16max + (v16max - v16min) * .03f;
-        Vector2 Uv(float u, float v) => new((u - paintLeft) / paintW, 1f - (paintTop - v) / paintH);
+        float vBottom = 1f - (vmax - vmin) / ((umax - umin) / (2048f / 1152f));
         var bd = new Mesh { name = "SM_SI_SkyBackdrop_Map" };
         bd.SetVertices(new List<Vector3> { center + right * umin + up * vmin, center + right * umax + up * vmin, center + right * umin + up * vmax, center + right * umax + up * vmax });
-        bd.SetUVs(0, new List<Vector2> { Uv(umin, vmin), Uv(umax, vmin), Uv(umin, vmax), Uv(umax, vmax) });
+        bd.SetUVs(0, new List<Vector2> { new(0, vBottom), new(1, vBottom), new(0, 1), new(1, 1) });
         bd.SetTriangles(new[] { 0, 2, 1, 1, 2, 3 }, 0);
         bd.RecalculateNormals(); bd.RecalculateBounds();
         var floor = new Mesh { name = "SM_SI_CloudFloor_Map" };
@@ -484,68 +464,36 @@ public static class SkyIslandGame
             ThemeStageKit.Curve(clip, "localEulerAnglesRaw.z", new Keyframe(0f, e.z - 28f), new Keyframe(t0, e.z - 28f), new Keyframe(ta - .15f, e.z, 0f, 0f), new Keyframe(Length, e.z));
         }
         // the stones both countdown shots see at 16:9, in a wave around the board from the near left corner
-        // selection: the stones both countdown shots see at 16:9; the board check below covers 4:3 .. 21:9
-        var viewFrames = new[] { 16f / 9f }.SelectMany(a => new[] { "placement", "battle" }
-            .Select(n => (a, f: ThemeStageKit.FrameBoard(21, 12, a, Shots.First(s => s.Name == n))))).ToArray();
-        var frames = new[] { 16f / 9f, 4f / 3f, 21f / 9f }.SelectMany(a => new[] { "placement", "battle" }
+        var frames = new[] { 16f / 9f }.SelectMany(a => new[] { "placement", "battle" }
             .Select(n => (a, f: ThemeStageKit.FrameBoard(21, 12, a, Shots.First(s => s.Name == n))))).ToArray();
         var stones = all.Where(t => t.parent != null && t.parent.name != "" && PrefabUtility.IsAnyPrefabInstanceRoot(t.gameObject)
                                     && StoneKinds.Any(k => PrefabUtility.GetCorrespondingObjectFromSource(t.gameObject)?.name.StartsWith(k) == true))
-                        .Where(t => viewFrames.All(x => ThemeStageKit.InView(x.f, x.a, root.transform.InverseTransformPoint(t.position), .03f)))
+                        .Where(t => frames.All(x => ThemeStageKit.InView(x.f, x.a, root.transform.InverseTransformPoint(t.position), .03f)))
                         .OrderBy(t =>
                         {
                             var q = root.transform.InverseTransformPoint(t.position) - BoardCenter;
                             return Mathf.Repeat(Mathf.Atan2(-q.x, -q.z) * Mathf.Rad2Deg - 45f, 360f);   // clockwise from the near left
                         }).ToList();
-        // the board as the countdown shots see it (its cells' outline at the board plane); a stone's path in the air
-        // must stay outside it on screen (the players place on the board during the countdown)
-        var corners = new[] { new Vector3(-.5f, 0f, -.5f), new Vector3(20.5f, 0f, -.5f), new Vector3(20.5f, 0f, 11.5f), new Vector3(-.5f, 0f, 11.5f) };
-        bool OverBoard(Vector3 p) => frames.Any(x =>
-        {
-            var q = ThemeStageKit.Project(x.f, x.a, p);
-            if (!q.HasValue) return false;
-            var poly = corners.Select(c => ThemeStageKit.Project(x.f, x.a, c) ?? Vector2.zero).ToArray();
-            bool inside = true;
-            for (int i = 0; i < 4 && inside; i++)
-            {
-                var e0 = poly[i]; var e1 = poly[(i + 1) % 4];
-                inside = (e1.x - e0.x) * (q.Value.y - e0.y) - (e1.y - e0.y) * (q.Value.x - e0.x) >= -1e-4f;
-            }
-            return inside;
-        });
-        int fromAbove = 0, fromBelow = 0;
         for (int k = 0; k < stones.Count; k++)
         {
             var stone = stones[k];
             var p = stone.localPosition;
-            var world = root.transform.InverseTransformPoint(stone.position);
-            // from above if the fall stays off the board on screen, else rise from below the rim, else a shorter fall
-            float sign = 1f, height = DropHeight;
-            bool Clear(float sg, float h) => Enumerable.Range(1, 8).All(i => !OverBoard(world + Vector3.up * (sg * h * i / 8f)));
-            if (!Clear(1f, DropHeight))
-            {
-                if (Clear(-1f, DropHeight)) sign = -1f;
-                else { height = DropHeight; while (height > 1.5f && !Clear(1f, height)) height -= .5f; }
-            }
-            if (sign > 0) fromAbove++; else fromBelow++;
-            var up = stone.parent.InverseTransformDirection(Vector3.up) * height * sign;
-            var lift = stone.parent.InverseTransformDirection(Vector3.up);
+            var up = stone.parent.InverseTransformDirection(Vector3.up) * DropHeight;
             float t0 = StonesFrom + StonesOver * k / Mathf.Max(1, stones.Count - 1), t1 = t0 + DropTime;
             var clip = ThemeStageKit.Track(director, stone, $"Stone {stone.name} lands", $"SkyIsland Entrance / Stone {stone.name}");
             foreach (var (axis, i) in new[] { ("x", 0), ("y", 1), ("z", 2) })
             {
-                float rest = p[i], start = p[i] + up[i], over = p[i] + lift[i] * .18f;
+                float rest = p[i], high = p[i] + up[i], bounce = p[i] + up[i] / DropHeight * .18f;
                 ThemeStageKit.Curve(clip, "m_LocalPosition." + axis,
-                    new Keyframe(0f, start), new Keyframe(t0, start, 0f, 0f),                 // waits off the board
-                    new Keyframe(t1, rest, (rest - start) / DropTime * 2f, 0f),               // falls (or rises), accelerating
-                    new Keyframe(t1 + .14f, over, 0f, 0f), new Keyframe(t1 + .3f, rest, 0f, 0f), new Keyframe(Length, rest));
+                    new Keyframe(0f, high), new Keyframe(t0, high, 0f, 0f),                 // waits above the frame
+                    new Keyframe(t1, rest, (rest - high) / DropTime * 2f, 0f),               // falls, accelerating
+                    new Keyframe(t1 + .14f, bounce, 0f, 0f), new Keyframe(t1 + .3f, rest, 0f, 0f), new Keyframe(Length, rest));
             }
             // the track writes the whole transform: keep the saved turn (a position-only clip would reset it)
             var e = stone.localEulerAngles;
             foreach (var (axis, i) in new[] { ("x", 0), ("y", 1), ("z", 2) })
                 ThemeStageKit.Curve(clip, "localEulerAnglesRaw." + axis, new Keyframe(0f, e[i]), new Keyframe(Length, e[i]));
         }
-        Debug.Log($"[SkyIslandGame] stones: {fromAbove} fall from above, {fromBelow} rise from below the rim");
         Debug.Log($"[SkyIslandGame] entrance: {stones.Count} stones land, {Slabs} bridge slabs");
         EditorUtility.SetDirty(director.playableAsset);
         AssetDatabase.SaveAssetIfDirty(director.playableAsset);
