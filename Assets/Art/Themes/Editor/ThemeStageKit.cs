@@ -31,13 +31,22 @@ public static class ThemeStageKit
         }
     }
 
-    // map_004 / map_005 (21 x 12) camera settings, dreamsquad Assets/_Project/Editor/Map/Definitions/map_00{4,5}.asset
-    public static readonly Shot[] Map21x12Shots =
+    // The maps' own camera shots (dreamsquad Assets/_Project/Runtime/Features/Map/Presentations/map_00{4,5}.asset,
+    // cameraSettings; read 2026-12-03 from the working tree after the user moved both battle shots, base 385e0a27).
+    // The game owns these: when a planner changes a map camera, update them here and rebuild that map's theme.
+    static readonly Shot Placement = new("placement", 90f, 25f, 0f, .94f, .62f, .54f);
+    static readonly Shot Result = new("result", 90f, 24f, 0f, .96f, .64f, .54f);
+    public static readonly Dictionary<string, Shot[]> MapShots = new()
     {
-        new Shot("placement", 90f, 25f, 0f, .94f, .62f, .54f),
-        new Shot("battle", 55f, 22f, 24f, .96f, .64f, .54f, new Vector3(0f, -.34004748f, -.48199198f), new Vector3(-.00000012460447f, 0f, 0f)),
-        new Shot("result", 90f, 24f, 0f, .96f, .64f, .54f),
+        ["map_004"] = new[] { Placement,
+            new Shot("battle", 55f, 23f, 24f, .96f, .64f, .54f, new Vector3(0f, .087875366f, .21839523f), new Vector3(-.00000012460447f, 0f, 0f)), Result },
+        ["map_005"] = new[] { Placement,
+            new Shot("battle", 55f, 22f, 24f, .96f, .64f, .54f, new Vector3(0f, -2.1121235f, -7.1816063f), new Vector3(350f, 0f, 0f)), Result },
     };
+
+    /// <summary>Before the maps' battle shots differed: now map_004's shots (the harbour plaza's map).</summary>
+    [Obsolete("Use MapShots[\"map_00x\"]: the maps' camera shots differ")]
+    public static Shot[] Map21x12Shots => MapShots["map_004"];
 
     public readonly struct Frame { public readonly Vector3 Position; public readonly Quaternion Rotation; public readonly float Fov, Near, Far;
         public Frame(Vector3 p, Quaternion r, float fov, float near, float far) { Position = p; Rotation = r; Fov = fov; Near = near; Far = far; } }
@@ -45,8 +54,8 @@ public static class ThemeStageKit
     // MIRRORED GAME CODE - keep in step with its source, or the authoring previews drift silently from the game:
     //   dreamsquad Assets/_Project/Runtime/Features/Map/Visuals/Scripts/RuntimeMapVisualCameraFraming.cs
     //   (CalculateGridFrame + the offsets in Calculate) at master 15ec34af (2026-11-30); BoardCenter from
-    //   MapVisualRules.FootprintCenter. Shot values from Assets/_Project/Editor/Map/Definitions/map_005.asset at master
-    //   28338f69 (2026-12-03). The game's own fill test and renders are the reference when they disagree.
+    //   MapVisualRules.FootprintCenter. Shot values: MapShots below. The game's own fill test and renders are the
+    //   reference when they disagree.
     /// <summary>
     /// The game's framing of a board (mirror of dreamsquad RuntimeMapVisualCameraFraming.Calculate, 2026-12-03):
     /// the camera fits the grid (cell (0,0) at the origin) into the shot's screen margins, then applies the offsets.

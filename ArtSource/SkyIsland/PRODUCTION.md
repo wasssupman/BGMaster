@@ -373,3 +373,23 @@ docx 7단계를 순서대로 따릅니다. CLAUDE.md와 부딪히는 곳은 docx
     - 방식 A 문구가 낡았다. 테마끼리 텍스처를 공유하는 방식은 통째 교체와 충돌한다.
     - 맵 카메라는 게임이 원본이다. 검사 일부(정렬 범위, 빈 슬롯, 보드 크기)를 ThemeContentRules로 옮길 것을 제안했다.
     - 버전 올리는 순서는 `docs/theme-staging.md`에 적었다.
+- 2026-12-03 결정적 export와 원본 커밋. 사용자: "1 ㄱㄱ / 2 ㄱㄱ"(BGMaster 커밋, 결정적 export)
+  - Blender FBX는 시각을 고정해도 오브젝트 ID(파이썬 `hash()`)가 매번 다르다(같은 메시인데 96바이트 차이). 그래서 내용 서명으로 복사한다.
+    - `sky_mobile.py`가 `signatures.json`을 쓴다. 빌드는 `Game/.mesh_signatures.json`과 비교해 바뀐 FBX만 복사한다.
+  - 프리팹은 `ThemeStageKit.SavePrefabStable`(기존 프리팹을 열어 fileID 유지)로 저장한다.
+    - Timeline은 이름으로 다시 쓴다(`Entrance`, `Ambience`, `Track`, `TrackFrom`, `FinishTimelines`).
+    - export 도구는 하위 폴더 .meta를 원본에서 보내고, 패치 버전 차이는 허용한다.
+  - 확인: 내용을 바꾸지 않고 두 번 빌드하니 `Game/` 141개 파일 해시가 같았다.
+    - dreamsquad에서도 두 번 export하니 `Theme/SkyIsland/` 155개가 바이트 그대로였다.
+  - 실수: `Entrance` 인자를 줄여 항구 광장 빌더 컴파일을 깨뜨림. `[Obsolete]` 겹치기로 되살림.
+  - BGMaster 커밋 `52925f9`(516개 파일, 렌더와 백업 제외).
+  - 재export(bgmaster 52925f9, + uncommitted 없음): 지움 0, 추가 0. 바뀐 것은 THEME_MANIFEST와 하위 폴더 .meta 3개(원본 GUID)뿐이다.
+- 2026-12-03 맵 카메라 변경 반영. 사용자가 dreamsquad map_004·005 전투 샷을 바꿈. map_005는 7 m 뒤, 2 m 아래로 물러나고 10° 더 눕힘.
+  - `ThemeStageKit.MapShots["map_004"|"map_005"]`로 맵별로 나눔. 예전 `Map21x12Shots`는 map_004 값을 돌려주는 [Obsolete].
+  - 새 전투 샷에서 하늘 띠가 그림의 빈 가운데만 보였다.
+    - 그림을 16:9 전투 화면 너비에 맞추고 윗부분(구름, 먼 섬)을 화면 위 끝에 둠.
+    - 넓은 화면은 좌우로 거울 반복(T_SI_SkyBackdrop wrap U Mirror, V Clamp).
+  - 앞쪽 돌이 공중에서 화면상 보드 위에 겹쳤다.
+    - 돌마다 4:3·16:9·21:9 두 샷에서 경로가 보드 밖인지 계산한다. 위에서 떨어지기가 안 되면 섬 아래에서 떠오르게 함.
+    - 결과: 위에서 6개, 아래에서 5개.
+  - 다리 돌판 비행은 새 전투 샷에서 화면 위쪽 왼쪽에 잘 보인다. 캡처 `Renders/game_*_20261203-120827.png`, 빈 픽셀 0.

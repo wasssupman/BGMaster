@@ -123,7 +123,7 @@ def main():
     g = hashlib.md5(f"BGMaster/{a.theme}/THEME_MANIFEST".encode()).hexdigest()
     (art / "THEME_MANIFEST.json.meta").write_text(f"fileFormatVersion: 2\nguid: {g}\nTextScriptImporter:\n  externalObjects: {{}}\n"
                                                   "  userData: \n  assetBundleName: \n  assetBundleVariant: \n")
-    print("exported; folder .meta files for new subfolders are made by Unity on import")
+    print(f"exported {len(plan)} files with their .meta and the subfolders' .meta from the original")
 
 
 main()
