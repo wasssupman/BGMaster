@@ -1,0 +1,6 @@
+{
+  "comment": "Where the game (dreamsquad) keeps map theme content: the one place the BGMaster tools know the game's layout. User decision via the dreamsquad coordinator, 2026-12-03: everything under Theme/, the prefab inside its art folder, no Themes/ folder.",
+  "themeContent": "Assets/_Project/Runtime/Features/Map/Theme/ThemeContent",
+  "themeArt": "Assets/_Project/Runtime/Features/Map/Theme/{theme}",
+  "themePrefab": "Assets/_Project/Runtime/Features/Map/Theme/{theme}/{theme}.prefab"
+}

@@ -1,0 +1,298 @@
+{
+ "card_tol_px": 5.0,
+ "max_dev_mm": 4.0,
+ "assets": {
+  "SM_SI_SculptureA_Ring": {
+   "tris_before": 24000,
+   "solid": {
+    "ratio": 1.0,
+    "tris_before": 24000,
+    "tris_after": 24000,
+    "p99_mm": 0,
+    "worst_mm": 0
+   },
+   "tris_after": 24000
+  },
+  "SM_SI_SculptureB_Cradle": {
+   "tris_before": 20000,
+   "solid": {
+    "ratio": 1.0,
+    "tris_before": 20000,
+    "tris_after": 20000,
+    "p99_mm": 0,
+    "worst_mm": 0
+   },
+   "tris_after": 20000
+  },
+  "SM_SI_Block_L": {
+   "tris_before": 364,
+   "tris_after": 364
+  },
+  "SM_SI_Block_M": {
+   "tris_before": 316,
+   "tris_after": 316
+  },
+  "SM_SI_Block_S": {
+   "tris_before": 284,
+   "tris_after": 284
+  },
+  "SM_SI_Block_Flat": {
+   "tris_before": 364,
+   "tris_after": 364
+  },
+  "SM_SI_Boulder_L": {
+   "tris_before": 308,
+   "tris_after": 308
+  },
+  "SM_SI_Boulder_M": {
+   "tris_before": 316,
+   "tris_after": 316
+  },
+  "SM_SI_Boulder_S": {
+   "tris_before": 324,
+   "tris_after": 324
+  },
+  "SM_SI_Post_Tall": {
+   "tris_before": 428,
+   "tris_after": 428
+  },
+  "SM_SI_Post_Short": {
+   "tris_before": 492,
+   "tris_after": 492
+  },
+  "SM_SI_LandingPillar": {
+   "tris_before": 712,
+   "tris_after": 712
+  },
+  "SM_SI_BridgeSlab": {
+   "tris_before": 364,
+   "tris_after": 364
+  },
+  "SM_SI_Steps": {
+   "tris_before": 1136,
+   "tris_after": 1136
+  },
+  "SM_SI_FloatRock_S": {
+   "tris_before": 4319,
+   "cards": {
+    "cards": 31,
+    "kept_as_is": 0,
+    "points_before": 4005,
+    "points_after": 2095,
+    "worst_mm": 8.34
+   },
+   "tris_after": 2409
+  },
+  "SM_SI_FloatRock_M": {
+   "tris_before": 3827,
+   "cards": {
+    "cards": 27,
+    "kept_as_is": 0,
+    "points_before": 3463,
+    "points_after": 1821,
+    "worst_mm": 12.5
+   },
+   "tris_after": 2185
+  },
+  "SM_SI_FloatRock_L": {
+   "tris_before": 5103,
+   "cards": {
+    "cards": 37,
+    "kept_as_is": 0,
+    "points_before": 4749,
+    "points_after": 2505,
+    "worst_mm": 21.78
+   },
+   "tris_after": 2859
+  },
+  "SM_SI_OldTree": {
+   "tris_before": 82857,
+   "cards": {
+    "cards": 409,
+    "kept_as_is": 0,
+    "points_before": 53675,
+    "points_after": 27977,
+    "worst_mm": 54.54
+   },
+   "solid": {
+    "ratio": 0.8,
+    "tris_before": 30000,
+    "tris_after": 24000,
+    "p99_mm": 1.72,
+    "worst_mm": 4.08,
+    "normal_p95_deg": 4.7,
+    "normal_p99_deg": 9.2
+   },
+   "tris_after": 51159
+  },
+  "SM_SI_Tree_Small": {
+   "tris_before": 33148,
+   "cards": {
+    "cards": 192,
+    "kept_as_is": 0,
+    "points_before": 24532,
+    "points_after": 12970,
+    "worst_mm": 25.56
+   },
+   "solid": {
+    "ratio": 0.9,
+    "tris_before": 9000,
+    "tris_after": 8100,
+    "p99_mm": 0.81,
+    "worst_mm": 2.59,
+    "normal_p95_deg": 4.8,
+    "normal_p99_deg": 10.6
+   },
+   "tris_after": 20686
+  },
+  "SM_SI_Tree_Red": {
+   "tris_before": 35654,
+   "cards": {
+    "cards": 200,
+    "kept_as_is": 0,
+    "points_before": 27054,
+    "points_after": 13808,
+    "worst_mm": 30.68
+   },
+   "solid": {
+    "ratio": 0.9,
+    "tris_before": 9000,
+    "tris_after": 8100,
+    "p99_mm": 0.88,
+    "worst_mm": 2.75,
+    "normal_p95_deg": 4.5,
+    "normal_p99_deg": 9.1
+   },
+   "tris_after": 21508
+  },
+  "SM_SI_Bush_Orange": {
+   "tris_before": 5962,
+   "cards": {
+    "cards": 46,
+    "kept_as_is": 0,
+    "points_before": 6054,
+    "points_after": 3150,
+    "worst_mm": 11.46
+   },
+   "tris_after": 3058
+  },
+  "SM_SI_Bush_Red": {
+   "tris_before": 5334,
+   "cards": {
+    "cards": 40,
+    "kept_as_is": 0,
+    "points_before": 5414,
+    "points_after": 2780,
+    "worst_mm": 11.19
+   },
+   "tris_after": 2700
+  },
+  "SM_SI_Bush_Yellow": {
+   "tris_before": 3724,
+   "cards": {
+    "cards": 30,
+    "kept_as_is": 0,
+    "points_before": 3784,
+    "points_after": 2014,
+    "worst_mm": 11.12
+   },
+   "tris_after": 1954
+  },
+  "SM_SI_Bush_Big": {
+   "tris_before": 5378,
+   "cards": {
+    "cards": 42,
+    "kept_as_is": 0,
+    "points_before": 5462,
+    "points_after": 2872,
+    "worst_mm": 13.87
+   },
+   "tris_after": 2788
+  },
+  "SM_SI_GrassTuft": {
+   "tris_before": 495,
+   "cards": {
+    "cards": 0,
+    "kept_as_is": 3,
+    "points_before": 0,
+    "points_after": 0,
+    "worst_mm": 0.0
+   },
+   "tris_after": 495
+  },
+  "SM_SI_GrassTuft_Tall": {
+   "tris_before": 495,
+   "cards": {
+    "cards": 0,
+    "kept_as_is": 3,
+    "points_before": 0,
+    "points_after": 0,
+    "worst_mm": 0.0
+   },
+   "tris_after": 495
+  },
+  "SM_SI_Fern": {
+   "tris_before": 690,
+   "cards": {
+    "cards": 3,
+    "kept_as_is": 0,
+    "points_before": 696,
+    "points_after": 381,
+    "worst_mm": 9.5
+   },
+   "tris_after": 375
+  },
+  "SM_SI_Flowers": {
+   "tris_before": 386,
+   "cards": {
+    "cards": 2,
+    "kept_as_is": 0,
+    "points_before": 390,
+    "points_after": 216,
+    "worst_mm": 4.74
+   },
+   "tris_after": 212
+  },
+  "SM_SI_FallenLeaves": {
+   "tris_before": 320,
+   "cards": {
+    "cards": 7,
+    "kept_as_is": 0,
+    "points_before": 334,
+    "points_after": 151,
+    "worst_mm": 7.75
+   },
+   "tris_after": 137
+  },
+  "SM_SI_FallenLog": {
+   "tris_before": 1620,
+   "tris_after": 1620
+  },
+  "SM_SI_GlowOrb": {
+   "tris_before": 80,
+   "tris_after": 80
+  },
+  "SM_SI_GlowSeed": {
+   "tris_before": 80,
+   "tris_after": 80
+  },
+  "TER_Island_Main": {
+   "tris_before": 6467,
+   "tris_after": 6467
+  },
+  "TER_Terrace": {
+   "tris_before": 512,
+   "tris_after": 512
+  },
+  "TER_Island_Neighbour": {
+   "tris_before": 744,
+   "tris_after": 744
+  },
+  "SM_SI_TerraceWall": {
+   "tris_before": 9912,
+   "tris_after": 9912
+  }
+ },
+ "library_tris_before": 256515,
+ "library_tris_after": 181843
+}

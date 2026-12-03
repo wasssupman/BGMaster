@@ -1,0 +1,27 @@
+{
+ "package": "Somnia.Features.Map.ThemeContent",
+ "version": "0.1.2",
+ "original": "BGMaster Assets/Art/Themes/ThemeContent",
+ "files": {
+  "Runtime/MapTheme.cs": "4acc869aa4da49310cf33adf9efd727a51b96fd7973aef0270c7a7de583ef4a2",
+  "Runtime/MapTheme.cs.meta": "c5aca186cbd8ba94dbb79e183782bf68641430734867337c94f94855449c005c",
+  "Runtime/ThemeContentRules.cs": "d28a4a5ac2577a5e547bbcfe30be2cd461cff807545f3ce5a8d8a2fc79b5acd9",
+  "Runtime/ThemeContentRules.cs.meta": "816178ec0a2a4c6e795bc6eea0f2da79cd9a89d43569999b4187fce17517d57e",
+  "Runtime/ThemeMotion.cs": "f3acbba5ff7b56d618142b9cac1f56c6aff4eddd18321ebf3bd102141a1f0609",
+  "Runtime/ThemeMotion.cs.meta": "e284e3d34d55dc67f6f8cd6998306f345351061cad6644808b624fc2b42fc329",
+  "Runtime/ThemeStage.cs": "9245ab2dcb994561a9616067e697827372e828bea4c4423b11f60924a3a64a06",
+  "Runtime/ThemeStage.cs.meta": "aaa269e0f8ef0e0062499bcd49abdac51666ca0f80b40928bb7286f63220ec64",
+  "Runtime.meta": "fe83f68ab4fee18fd933e9becf714265e57481101e3f8b718fb6468a19482923",
+  "Shaders/ThemeCel2D.hlsl": "3fd067c41af010df49add02533772e3abcbcc596c68c188be953f69b66e412d7",
+  "Shaders/ThemeCel2D.hlsl.meta": "e7646410788eb169b838f0f52191299c58aa103be0cf517e468ba35087ebcdff",
+  "Shaders/ThemeCel2D.shader": "f2e729cc9840381fbf80803ff3f9008313b0fc7f9f2c7cefa4a3324a1442099e",
+  "Shaders/ThemeCel2D.shader.meta": "19a42292a1dda8593b59337c763c127ac3edeaac26de3af1cfd29dc820b9f40e",
+  "Shaders/ThemeCel2DFar.shader": "bbf50258b7b646f01b769ecf3e8e96ed0d9d57374e8bcd024e0fcc5ddd477a62",
+  "Shaders/ThemeCel2DFar.shader.meta": "be064d1cc4c19495d245fd3591226efb1bfeea2b1bda9d61a0756693158ce1ee",
+  "Shaders/ThemeUnlit2D.shader": "7d7b282e8b1ca10481d32c65c6ab08730e770ea19f9b30fdc7fdf13226f805ea",
+  "Shaders/ThemeUnlit2D.shader.meta": "f51bfbbf2c3b88f841687091b2331eb86ad80405deefcd5fe8246926536d0c65",
+  "Shaders.meta": "b1608d985d226c2002b5c95c814fe01d0b406ff4051b5ed54a76c13051e2e4de",
+  "Somnia.Features.Map.ThemeContent.asmdef": "f51cf06ffb82cfb20e395212fba1edbcba353535c757f83464a53ec1acfba5f3",
+  "Somnia.Features.Map.ThemeContent.asmdef.meta": "1ea1fb63913bed0a5abf399bfae0da411c9af8ad0bd2354a3c8b28fd63863bd6"
+ }
+}

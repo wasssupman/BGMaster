@@ -1,0 +1,387 @@
+{
+    "theme": "SkyIsland",
+    "files": [
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Bark.mat",
+            "role": "art",
+            "path": "Materials/M_SI_Bark.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Cliff.mat",
+            "role": "art",
+            "path": "Materials/M_SI_Cliff.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Cliff_Far.mat",
+            "role": "art",
+            "path": "Materials/M_SI_Cliff_Far.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Cliff_FarBob.mat",
+            "role": "art",
+            "path": "Materials/M_SI_Cliff_FarBob.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_CloudFloor.mat",
+            "role": "art",
+            "path": "Materials/M_SI_CloudFloor.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Foliage.mat",
+            "role": "art",
+            "path": "Materials/M_SI_Foliage.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Foliage_Far.mat",
+            "role": "art",
+            "path": "Materials/M_SI_Foliage_Far.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Foliage_FarBob.mat",
+            "role": "art",
+            "path": "Materials/M_SI_Foliage_FarBob.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Glow.mat",
+            "role": "art",
+            "path": "Materials/M_SI_Glow.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_GrassTile.mat",
+            "role": "art",
+            "path": "Materials/M_SI_GrassTile.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_GrassTile_Far.mat",
+            "role": "art",
+            "path": "Materials/M_SI_GrassTile_Far.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_GrassTile_FarBob.mat",
+            "role": "art",
+            "path": "Materials/M_SI_GrassTile_FarBob.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Ground.mat",
+            "role": "art",
+            "path": "Materials/M_SI_Ground.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_OldTreeBark.mat",
+            "role": "art",
+            "path": "Materials/M_SI_OldTreeBark.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_PropSide.mat",
+            "role": "art",
+            "path": "Materials/M_SI_PropSide.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_PropSide_Slab.mat",
+            "role": "art",
+            "path": "Materials/M_SI_PropSide_Slab.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_PropTop.mat",
+            "role": "art",
+            "path": "Materials/M_SI_PropTop.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_PropTop_Slab.mat",
+            "role": "art",
+            "path": "Materials/M_SI_PropTop_Slab.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_SculptureA_Ring.mat",
+            "role": "art",
+            "path": "Materials/M_SI_SculptureA_Ring.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_SculptureB_Cradle.mat",
+            "role": "art",
+            "path": "Materials/M_SI_SculptureB_Cradle.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_SkyBackdrop.mat",
+            "role": "art",
+            "path": "Materials/M_SI_SkyBackdrop.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Stone.mat",
+            "role": "art",
+            "path": "Materials/M_SI_Stone.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Tree_RedBark.mat",
+            "role": "art",
+            "path": "Materials/M_SI_Tree_RedBark.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Tree_SmallBark.mat",
+            "role": "art",
+            "path": "Materials/M_SI_Tree_SmallBark.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Tree_SmallBark_Far.mat",
+            "role": "art",
+            "path": "Materials/M_SI_Tree_SmallBark_Far.mat"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Block_L.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Block_L.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Block_M.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Block_M.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Block_S.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Block_S.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Boulder_L.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Boulder_L.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Boulder_M.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Boulder_M.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Boulder_S.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Boulder_S.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_BridgeSlab.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_BridgeSlab.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Bush_Big.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Bush_Big.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Bush_Orange.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Bush_Orange.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Bush_Red.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Bush_Red.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Bush_Yellow.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Bush_Yellow.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_CloudFloor_Map.asset",
+            "role": "art",
+            "path": "Meshes/SM_SI_CloudFloor_Map.asset"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_FallenLog.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_FallenLog.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_FloatRock_L.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_FloatRock_L.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_FloatRock_M.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_FloatRock_M.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_FloatRock_S.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_FloatRock_S.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_GlowOrb.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_GlowOrb.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_GlowSeed.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_GlowSeed.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_LandingPillar.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_LandingPillar.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_OldTree.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_OldTree.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Plants_Merged.asset",
+            "role": "art",
+            "path": "Meshes/SM_SI_Plants_Merged.asset"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Post_Short.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Post_Short.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Post_Tall.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Post_Tall.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_SculptureA_Ring.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_SculptureA_Ring.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_SculptureB_Cradle.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_SculptureB_Cradle.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_SkyBackdrop_Map.asset",
+            "role": "art",
+            "path": "Meshes/SM_SI_SkyBackdrop_Map.asset"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Steps.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Steps.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_TerraceWall.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_TerraceWall.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Tree_Red.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Tree_Red.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Tree_Small.fbx",
+            "role": "art",
+            "path": "Meshes/SM_SI_Tree_Small.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/TER_Island_Main_Cliff.asset",
+            "role": "art",
+            "path": "Meshes/TER_Island_Main_Cliff.asset"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/TER_Island_Main_Top.asset",
+            "role": "art",
+            "path": "Meshes/TER_Island_Main_Top.asset"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/TER_Island_Neighbour.fbx",
+            "role": "art",
+            "path": "Meshes/TER_Island_Neighbour.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/Meshes/TER_Terrace.fbx",
+            "role": "art",
+            "path": "Meshes/TER_Terrace.fbx"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/SkyIsland.prefab",
+            "role": "prefab",
+            "path": "SkyIsland.prefab"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/SkyIslandEntrance.playable",
+            "role": "art",
+            "path": "SkyIslandEntrance.playable"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_Bark.png",
+            "role": "art",
+            "path": "Textures/T_SI_Bark.png"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_Cliff.png",
+            "role": "art",
+            "path": "Textures/T_SI_Cliff.png"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_Foliage.png",
+            "role": "art",
+            "path": "Textures/T_SI_Foliage.png"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_Grass.png",
+            "role": "art",
+            "path": "Textures/T_SI_Grass.png"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_Ground.png",
+            "role": "art",
+            "path": "Textures/T_SI_Ground.png"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_OldTreeBark.png",
+            "role": "art",
+            "path": "Textures/T_SI_OldTreeBark.png"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_PropSide.png",
+            "role": "art",
+            "path": "Textures/T_SI_PropSide.png"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_PropTop.png",
+            "role": "art",
+            "path": "Textures/T_SI_PropTop.png"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_SculptureA_Ring.png",
+            "role": "art",
+            "path": "Textures/T_SI_SculptureA_Ring.png"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_SculptureB_Cradle.png",
+            "role": "art",
+            "path": "Textures/T_SI_SculptureB_Cradle.png"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_SkyBackdrop.png",
+            "role": "art",
+            "path": "Textures/T_SI_SkyBackdrop.png"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_Stone.png",
+            "role": "art",
+            "path": "Textures/T_SI_Stone.png"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_Tree_RedBark.png",
+            "role": "art",
+            "path": "Textures/T_SI_Tree_RedBark.png"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Textures/T_SI_Tree_SmallBark.png",
+            "role": "art",
+            "path": "Textures/T_SI_Tree_SmallBark.png"
+        }
+    ],
+    "platform": [
+        "Assets/Art/Themes/ThemeContent/Runtime/MapTheme.cs",
+        "Assets/Art/Themes/ThemeContent/Runtime/ThemeStage.cs",
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeCel2D.shader",
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeCel2DFar.shader",
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeUnlit2D.shader"
+    ]
+}

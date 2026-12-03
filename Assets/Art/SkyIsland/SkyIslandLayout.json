@@ -1,0 +1,1998 @@
+{
+ "arena": {
+  "width": 21.0,
+  "depth": 12.0
+ },
+ "camera": {
+  "position": [
+   -0.0,
+   26.0,
+   23.2
+  ],
+  "pitch": 48,
+  "fov": 27,
+  "projection": "perspective"
+ },
+ "props": [
+  {
+   "name": "TER_Island_Main",
+   "prefab": "TER_Island_Main",
+   "zone": "Terrain",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TER_Terrace",
+   "prefab": "TER_Terrace",
+   "zone": "Terrain",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TER_Island_Neighbour",
+   "prefab": "TER_Island_Neighbour",
+   "zone": "Terrain",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_SI_TerraceWall",
+   "prefab": "SM_SI_TerraceWall",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_SI_SkyBackdrop",
+   "prefab": "SM_SI_SkyBackdrop",
+   "zone": "Sky",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "FX_GlowOrb_A",
+   "prefab": "SM_SI_GlowOrb",
+   "zone": "Main",
+   "position": [
+    4.0,
+    1.9,
+    -8.8
+   ],
+   "yaw": 8.0,
+   "scale": 1.0
+  },
+  {
+   "name": "FX_GlowSeed_B",
+   "prefab": "SM_SI_GlowSeed",
+   "zone": "Main",
+   "position": [
+    12.1,
+    1.46,
+    4.0
+   ],
+   "yaw": -28.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_OldTree",
+   "prefab": "SM_SI_OldTree",
+   "zone": "Main",
+   "position": [
+    -13.6,
+    1.5,
+    -5.4
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_SculptureA_Ring",
+   "prefab": "SM_SI_SculptureA_Ring",
+   "zone": "Main",
+   "position": [
+    4.0,
+    0.0,
+    -8.8
+   ],
+   "yaw": 8.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_SculptureB_Cradle",
+   "prefab": "SM_SI_SculptureB_Cradle",
+   "zone": "Main",
+   "position": [
+    12.1,
+    0.0,
+    4.0
+   ],
+   "yaw": -28.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Steps",
+   "prefab": "SM_SI_Steps",
+   "zone": "Main",
+   "position": [
+    -10.9,
+    0.0,
+    0.1
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "HERO_BridgeSlab_0",
+   "prefab": "SM_SI_BridgeSlab",
+   "zone": "Hero",
+   "position": [
+    11.52,
+    0.05,
+    -9.36
+   ],
+   "yaw": -124.251,
+   "scale": 1.0
+  },
+  {
+   "name": "HERO_BridgeSlab_1",
+   "prefab": "SM_SI_BridgeSlab",
+   "zone": "Hero",
+   "position": [
+    12.6,
+    0.35,
+    -10.8
+   ],
+   "yaw": -126.887,
+   "scale": 1.0
+  },
+  {
+   "name": "HERO_BridgeSlab_2",
+   "prefab": "SM_SI_BridgeSlab",
+   "zone": "Hero",
+   "position": [
+    13.68,
+    0.65,
+    -12.24
+   ],
+   "yaw": -126.951,
+   "scale": 1.0
+  },
+  {
+   "name": "HERO_BridgeSlab_3",
+   "prefab": "SM_SI_BridgeSlab",
+   "zone": "Hero",
+   "position": [
+    14.76,
+    0.95,
+    -13.68
+   ],
+   "yaw": -129.345,
+   "scale": 1.0
+  },
+  {
+   "name": "HERO_BridgeSlab_4",
+   "prefab": "SM_SI_BridgeSlab",
+   "zone": "Hero",
+   "position": [
+    15.84,
+    1.25,
+    -15.12
+   ],
+   "yaw": -124.138,
+   "scale": 1.0
+  },
+  {
+   "name": "HERO_BridgeSlab_5",
+   "prefab": "SM_SI_BridgeSlab",
+   "zone": "Hero",
+   "position": [
+    16.92,
+    1.55,
+    -16.56
+   ],
+   "yaw": -124.967,
+   "scale": 1.0
+  },
+  {
+   "name": "HERO_LandingPillar_L",
+   "prefab": "SM_SI_LandingPillar",
+   "zone": "Hero",
+   "position": [
+    11.32,
+    0.0,
+    -6.76
+   ],
+   "yaw": -127.518,
+   "scale": 1.0
+  },
+  {
+   "name": "HERO_LandingPillar_R",
+   "prefab": "SM_SI_LandingPillar",
+   "zone": "Hero",
+   "position": [
+    9.08,
+    0.0,
+    -8.44
+   ],
+   "yaw": -128.028,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_BottomBush_0",
+   "prefab": "SM_SI_Bush_Yellow",
+   "zone": "Dressing",
+   "position": [
+    4.3,
+    0.0,
+    9.7
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_BottomBush_1",
+   "prefab": "SM_SI_Bush_Red",
+   "zone": "Dressing",
+   "position": [
+    -1.9,
+    0.0,
+    9.6
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_BottomBush_2",
+   "prefab": "SM_SI_Bush_Orange",
+   "zone": "Dressing",
+   "position": [
+    -6.9,
+    0.0,
+    9.7
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_BottomStone_0",
+   "prefab": "SM_SI_Boulder_M",
+   "zone": "Dressing",
+   "position": [
+    8.3,
+    0.0,
+    8.9
+   ],
+   "yaw": -11.459,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_BottomStone_1",
+   "prefab": "SM_SI_Block_S",
+   "zone": "Dressing",
+   "position": [
+    5.8,
+    0.0,
+    9.1
+   ],
+   "yaw": -20.054,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_BottomStone_2",
+   "prefab": "SM_SI_Boulder_M",
+   "zone": "Dressing",
+   "position": [
+    2.7,
+    0.0,
+    9.3
+   ],
+   "yaw": -74.485,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_BottomStone_3",
+   "prefab": "SM_SI_Boulder_S",
+   "zone": "Dressing",
+   "position": [
+    -5.1,
+    0.0,
+    9.2
+   ],
+   "yaw": -40.107,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_FallenLog",
+   "prefab": "SM_SI_FallenLog",
+   "zone": "Dressing",
+   "position": [
+    -10.7,
+    0.0,
+    -9.9
+   ],
+   "yaw": -14.324,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_IsletBush",
+   "prefab": "SM_SI_Bush_Orange",
+   "zone": "Dressing",
+   "position": [
+    16.4,
+    1.8,
+    -17.4
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_IsletTree",
+   "prefab": "SM_SI_Tree_Small",
+   "zone": "Dressing",
+   "position": [
+    18.0,
+    1.8,
+    -19.6
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_LeftBush_0",
+   "prefab": "SM_SI_Bush_Red",
+   "zone": "Dressing",
+   "position": [
+    13.0,
+    0.0,
+    -1.9
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_LeftBush_1",
+   "prefab": "SM_SI_Bush_Orange",
+   "zone": "Dressing",
+   "position": [
+    12.2,
+    0.0,
+    -4.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_LeftStone_0",
+   "prefab": "SM_SI_Block_M",
+   "zone": "Dressing",
+   "position": [
+    11.2,
+    0.0,
+    7.2
+   ],
+   "yaw": -25.783,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_LeftStone_1",
+   "prefab": "SM_SI_Boulder_S",
+   "zone": "Dressing",
+   "position": [
+    12.1,
+    0.0,
+    -5.0
+   ],
+   "yaw": -17.189,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Plant_0",
+   "prefab": "SM_SI_Fern",
+   "zone": "Dressing",
+   "position": [
+    2.979,
+    0.0,
+    -7.3991
+   ],
+   "yaw": 7.45,
+   "scale": 1.0846
+  },
+  {
+   "name": "PRP_Plant_1",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    5.5459,
+    0.0,
+    -7.9632
+   ],
+   "yaw": -5.305,
+   "scale": 1.1759
+  },
+  {
+   "name": "PRP_Plant_10",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    11.9104,
+    0.0,
+    5.5222
+   ],
+   "yaw": 10.863,
+   "scale": 0.9295
+  },
+  {
+   "name": "PRP_Plant_11",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    9.0002,
+    0.0,
+    -7.4936
+   ],
+   "yaw": 11.247,
+   "scale": 0.9805
+  },
+  {
+   "name": "PRP_Plant_12",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    8.9654,
+    0.0,
+    -7.675
+   ],
+   "yaw": 4.437,
+   "scale": 1.2171
+  },
+  {
+   "name": "PRP_Plant_13",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    9.6734,
+    0.0,
+    -7.6588
+   ],
+   "yaw": 5.079,
+   "scale": 1.0746
+  },
+  {
+   "name": "PRP_Plant_14",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    11.1389,
+    0.0,
+    -5.7582
+   ],
+   "yaw": 6.691,
+   "scale": 0.8971
+  },
+  {
+   "name": "PRP_Plant_15",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    10.4039,
+    0.0,
+    -6.8889
+   ],
+   "yaw": 0.837,
+   "scale": 1.2274
+  },
+  {
+   "name": "PRP_Plant_16",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    11.1462,
+    0.0,
+    -5.7255
+   ],
+   "yaw": -0.802,
+   "scale": 1.2342
+  },
+  {
+   "name": "PRP_Plant_17",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    6.9679,
+    0.0,
+    -7.8482
+   ],
+   "yaw": -10.351,
+   "scale": 0.9345
+  },
+  {
+   "name": "PRP_Plant_18",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    5.9998,
+    0.0,
+    -7.9034
+   ],
+   "yaw": -4.322,
+   "scale": 0.9955
+  },
+  {
+   "name": "PRP_Plant_19",
+   "prefab": "SM_SI_Fern",
+   "zone": "Dressing",
+   "position": [
+    6.0147,
+    0.0,
+    -7.8841
+   ],
+   "yaw": -2.09,
+   "scale": 1.1697
+  },
+  {
+   "name": "PRP_Plant_2",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    5.0594,
+    0.0,
+    -7.7734
+   ],
+   "yaw": -8.741,
+   "scale": 1.2217
+  },
+  {
+   "name": "PRP_Plant_20",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    1.0721,
+    0.0,
+    -8.1346
+   ],
+   "yaw": -13.105,
+   "scale": 1.215
+  },
+  {
+   "name": "PRP_Plant_21",
+   "prefab": "SM_SI_Fern",
+   "zone": "Dressing",
+   "position": [
+    1.6608,
+    0.0,
+    -7.8067
+   ],
+   "yaw": -11.463,
+   "scale": 1.0127
+  },
+  {
+   "name": "PRP_Plant_22",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    7.1121,
+    0.0,
+    -7.7625
+   ],
+   "yaw": 9.938,
+   "scale": 1.0663
+  },
+  {
+   "name": "PRP_Plant_23",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    7.39,
+    0.0,
+    -7.7423
+   ],
+   "yaw": 5.368,
+   "scale": 1.1945
+  },
+  {
+   "name": "PRP_Plant_24",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -1.099,
+    0.0,
+    -6.6718
+   ],
+   "yaw": 3.303,
+   "scale": 1.2282
+  },
+  {
+   "name": "PRP_Plant_25",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    -3.2629,
+    0.0,
+    -6.7811
+   ],
+   "yaw": -5.476,
+   "scale": 0.9403
+  },
+  {
+   "name": "PRP_Plant_26",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -3.3818,
+    0.0,
+    -6.676
+   ],
+   "yaw": -7.197,
+   "scale": 1.246
+  },
+  {
+   "name": "PRP_Plant_27",
+   "prefab": "SM_SI_Fern",
+   "zone": "Dressing",
+   "position": [
+    -3.2787,
+    0.0,
+    -8.0536
+   ],
+   "yaw": 11.259,
+   "scale": 1.1986
+  },
+  {
+   "name": "PRP_Plant_28",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -4.8877,
+    0.0,
+    -7.5309
+   ],
+   "yaw": 13.434,
+   "scale": 0.9258
+  },
+  {
+   "name": "PRP_Plant_29",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -3.8484,
+    0.0,
+    -7.8831
+   ],
+   "yaw": -8.47,
+   "scale": 1.2492
+  },
+  {
+   "name": "PRP_Plant_3",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    3.7709,
+    0.0,
+    -7.3221
+   ],
+   "yaw": -5.843,
+   "scale": 1.2006
+  },
+  {
+   "name": "PRP_Plant_30",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -5.919,
+    0.0,
+    -8.4216
+   ],
+   "yaw": 5.514,
+   "scale": 1.0926
+  },
+  {
+   "name": "PRP_Plant_31",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -8.0964,
+    0.0,
+    -9.2917
+   ],
+   "yaw": -2.246,
+   "scale": 1.096
+  },
+  {
+   "name": "PRP_Plant_32",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    -7.2792,
+    0.0,
+    -7.937
+   ],
+   "yaw": 4.686,
+   "scale": 0.8991
+  },
+  {
+   "name": "PRP_Plant_33",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -8.3085,
+    0.0,
+    -7.7668
+   ],
+   "yaw": 1.989,
+   "scale": 1.1795
+  },
+  {
+   "name": "PRP_Plant_34",
+   "prefab": "SM_SI_Fern",
+   "zone": "Dressing",
+   "position": [
+    -8.6111,
+    0.0,
+    -7.6894
+   ],
+   "yaw": 4.277,
+   "scale": 1.0045
+  },
+  {
+   "name": "PRP_Plant_35",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -9.4095,
+    0.0,
+    -8.3239
+   ],
+   "yaw": 5.729,
+   "scale": 0.9547
+  },
+  {
+   "name": "PRP_Plant_36",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -7.4432,
+    0.0,
+    -7.9892
+   ],
+   "yaw": 6.1,
+   "scale": 1.1582
+  },
+  {
+   "name": "PRP_Plant_37",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -10.7912,
+    0.0,
+    -11.001
+   ],
+   "yaw": -13.791,
+   "scale": 0.9648
+  },
+  {
+   "name": "PRP_Plant_38",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    -13.6449,
+    1.5,
+    -0.8964
+   ],
+   "yaw": 1.454,
+   "scale": 1.1949
+  },
+  {
+   "name": "PRP_Plant_39",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -14.2117,
+    1.5,
+    -0.3887
+   ],
+   "yaw": 8.486,
+   "scale": 1.0976
+  },
+  {
+   "name": "PRP_Plant_4",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    2.5382,
+    0.0,
+    -8.177
+   ],
+   "yaw": 7.892,
+   "scale": 0.8602
+  },
+  {
+   "name": "PRP_Plant_40",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    -17.4402,
+    1.5,
+    3.1813
+   ],
+   "yaw": -5.279,
+   "scale": 1.246
+  },
+  {
+   "name": "PRP_Plant_41",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -16.6135,
+    1.5,
+    3.6128
+   ],
+   "yaw": -10.799,
+   "scale": 1.0836
+  },
+  {
+   "name": "PRP_Plant_42",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -17.8368,
+    1.5,
+    3.2802
+   ],
+   "yaw": 4.56,
+   "scale": 1.0383
+  },
+  {
+   "name": "PRP_Plant_43",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    -16.7909,
+    1.5,
+    3.8431
+   ],
+   "yaw": -2.343,
+   "scale": 1.1754
+  },
+  {
+   "name": "PRP_Plant_44",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -11.1208,
+    0.0,
+    6.6226
+   ],
+   "yaw": 6.871,
+   "scale": 0.9838
+  },
+  {
+   "name": "PRP_Plant_45",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -11.3851,
+    0.0,
+    -2.6419
+   ],
+   "yaw": -3.242,
+   "scale": 0.8853
+  },
+  {
+   "name": "PRP_Plant_46",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -11.2727,
+    0.0,
+    -2.3791
+   ],
+   "yaw": -2.873,
+   "scale": 1.1527
+  },
+  {
+   "name": "PRP_Plant_47",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -7.7615,
+    0.0,
+    8.9182
+   ],
+   "yaw": 0.194,
+   "scale": 0.855
+  },
+  {
+   "name": "PRP_Plant_48",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -8.4267,
+    0.0,
+    7.4916
+   ],
+   "yaw": 6.843,
+   "scale": 1.0971
+  },
+  {
+   "name": "PRP_Plant_49",
+   "prefab": "SM_SI_Fern",
+   "zone": "Dressing",
+   "position": [
+    -7.6609,
+    0.0,
+    8.9392
+   ],
+   "yaw": 10.043,
+   "scale": 1.098
+  },
+  {
+   "name": "PRP_Plant_5",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    2.2981,
+    0.0,
+    -8.0925
+   ],
+   "yaw": -4.863,
+   "scale": 1.0739
+  },
+  {
+   "name": "PRP_Plant_50",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    10.3674,
+    0.0,
+    7.9331
+   ],
+   "yaw": 10.681,
+   "scale": 1.214
+  },
+  {
+   "name": "PRP_Plant_51",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    11.5659,
+    0.0,
+    6.0325
+   ],
+   "yaw": 8.773,
+   "scale": 1.1534
+  },
+  {
+   "name": "PRP_Plant_52",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    11.9061,
+    0.0,
+    6.2935
+   ],
+   "yaw": -6.513,
+   "scale": 1.0317
+  },
+  {
+   "name": "PRP_Plant_53",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    11.2674,
+    0.0,
+    -4.737
+   ],
+   "yaw": 4.951,
+   "scale": 1.1781
+  },
+  {
+   "name": "PRP_Plant_54",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    11.1026,
+    0.0,
+    -4.5049
+   ],
+   "yaw": 1.975,
+   "scale": 0.9463
+  },
+  {
+   "name": "PRP_Plant_55",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    7.4635,
+    0.0,
+    9.2638
+   ],
+   "yaw": -11.693,
+   "scale": 0.875
+  },
+  {
+   "name": "PRP_Plant_56",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    7.7765,
+    0.0,
+    7.9878
+   ],
+   "yaw": 0.684,
+   "scale": 0.9629
+  },
+  {
+   "name": "PRP_Plant_57",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    8.9246,
+    0.0,
+    8.3881
+   ],
+   "yaw": -0.176,
+   "scale": 0.8982
+  },
+  {
+   "name": "PRP_Plant_58",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    7.5771,
+    0.0,
+    8.3353
+   ],
+   "yaw": -4.788,
+   "scale": 0.9743
+  },
+  {
+   "name": "PRP_Plant_59",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    6.78,
+    0.0,
+    8.9418
+   ],
+   "yaw": -5.147,
+   "scale": 1.1404
+  },
+  {
+   "name": "PRP_Plant_6",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    11.53,
+    0.0,
+    5.3495
+   ],
+   "yaw": 8.522,
+   "scale": 1.0108
+  },
+  {
+   "name": "PRP_Plant_60",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    4.9141,
+    0.0,
+    8.6849
+   ],
+   "yaw": -2.777,
+   "scale": 0.9243
+  },
+  {
+   "name": "PRP_Plant_61",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    6.1444,
+    0.0,
+    8.2162
+   ],
+   "yaw": -5.459,
+   "scale": 1.0383
+  },
+  {
+   "name": "PRP_Plant_62",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    5.7045,
+    0.0,
+    8.1493
+   ],
+   "yaw": -4.062,
+   "scale": 0.9933
+  },
+  {
+   "name": "PRP_Plant_63",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    3.6488,
+    0.0,
+    8.9083
+   ],
+   "yaw": -12.529,
+   "scale": 1.1084
+  },
+  {
+   "name": "PRP_Plant_64",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -4.5507,
+    0.0,
+    9.8003
+   ],
+   "yaw": 13.071,
+   "scale": 1.0191
+  },
+  {
+   "name": "PRP_Plant_65",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -5.5809,
+    0.0,
+    8.6826
+   ],
+   "yaw": 0.617,
+   "scale": 0.9243
+  },
+  {
+   "name": "PRP_Plant_66",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -4.0863,
+    0.0,
+    9.1412
+   ],
+   "yaw": -0.933,
+   "scale": 0.9729
+  },
+  {
+   "name": "PRP_Plant_67",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -4.442,
+    0.0,
+    9.3972
+   ],
+   "yaw": 10.499,
+   "scale": 1.2398
+  },
+  {
+   "name": "PRP_Plant_68",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -15.8985,
+    1.5,
+    8.2462
+   ],
+   "yaw": 0.019,
+   "scale": 1.2499
+  },
+  {
+   "name": "PRP_Plant_69",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -17.7393,
+    1.5,
+    3.7392
+   ],
+   "yaw": 6.663,
+   "scale": 0.9146
+  },
+  {
+   "name": "PRP_Plant_7",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    12.2435,
+    0.0,
+    5.4922
+   ],
+   "yaw": -4.695,
+   "scale": 1.0237
+  },
+  {
+   "name": "PRP_Plant_70",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -18.2146,
+    1.5,
+    -0.9657
+   ],
+   "yaw": -10.179,
+   "scale": 1.0593
+  },
+  {
+   "name": "PRP_Plant_71",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    12.0893,
+    0.0,
+    -2.842
+   ],
+   "yaw": -7.271,
+   "scale": 1.0802
+  },
+  {
+   "name": "PRP_Plant_72",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    9.7328,
+    0.0,
+    8.7041
+   ],
+   "yaw": 11.16,
+   "scale": 1.2435
+  },
+  {
+   "name": "PRP_Plant_73",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -3.7181,
+    0.0,
+    9.5684
+   ],
+   "yaw": -2.577,
+   "scale": 1.1551
+  },
+  {
+   "name": "PRP_Plant_74",
+   "prefab": "SM_SI_Fern",
+   "zone": "Dressing",
+   "position": [
+    -15.1376,
+    0.0,
+    10.2397
+   ],
+   "yaw": -10.926,
+   "scale": 1.0377
+  },
+  {
+   "name": "PRP_Plant_75",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -14.0238,
+    0.0,
+    10.105
+   ],
+   "yaw": -2.44,
+   "scale": 0.9416
+  },
+  {
+   "name": "PRP_Plant_76",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -12.9969,
+    0.0,
+    9.5924
+   ],
+   "yaw": 2.872,
+   "scale": 1.1569
+  },
+  {
+   "name": "PRP_Plant_77",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -11.5814,
+    0.0,
+    8.3396
+   ],
+   "yaw": 6.137,
+   "scale": 1.0841
+  },
+  {
+   "name": "PRP_Plant_78",
+   "prefab": "SM_SI_Fern",
+   "zone": "Dressing",
+   "position": [
+    -11.5022,
+    0.0,
+    7.2237
+   ],
+   "yaw": 4.717,
+   "scale": 1.0816
+  },
+  {
+   "name": "PRP_Plant_79",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -11.4466,
+    0.0,
+    6.1866
+   ],
+   "yaw": -5.968,
+   "scale": 1.172
+  },
+  {
+   "name": "PRP_Plant_8",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    11.8168,
+    0.0,
+    2.5534
+   ],
+   "yaw": -12.089,
+   "scale": 0.9535
+  },
+  {
+   "name": "PRP_Plant_80",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -11.2054,
+    0.0,
+    5.2606
+   ],
+   "yaw": 5.057,
+   "scale": 1.2424
+  },
+  {
+   "name": "PRP_Plant_81",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -11.3077,
+    0.0,
+    4.2196
+   ],
+   "yaw": 13.978,
+   "scale": 1.1759
+  },
+  {
+   "name": "PRP_Plant_82",
+   "prefab": "SM_SI_Fern",
+   "zone": "Dressing",
+   "position": [
+    -11.3565,
+    0.0,
+    2.7266
+   ],
+   "yaw": -10.453,
+   "scale": 1.0988
+  },
+  {
+   "name": "PRP_Plant_83",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -11.3677,
+    0.0,
+    -2.43
+   ],
+   "yaw": -10.696,
+   "scale": 1.0134
+  },
+  {
+   "name": "PRP_Plant_84",
+   "prefab": "SM_SI_Fern",
+   "zone": "Dressing",
+   "position": [
+    -11.563,
+    0.0,
+    -3.3532
+   ],
+   "yaw": 11.801,
+   "scale": 0.9981
+  },
+  {
+   "name": "PRP_Plant_85",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -11.6805,
+    0.0,
+    -4.361
+   ],
+   "yaw": -4.143,
+   "scale": 0.902
+  },
+  {
+   "name": "PRP_Plant_86",
+   "prefab": "SM_SI_Fern",
+   "zone": "Dressing",
+   "position": [
+    -11.6208,
+    0.0,
+    -4.6923
+   ],
+   "yaw": 2.188,
+   "scale": 0.9463
+  },
+  {
+   "name": "PRP_Plant_87",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -11.4468,
+    0.0,
+    -5.7765
+   ],
+   "yaw": 3.069,
+   "scale": 1.0522
+  },
+  {
+   "name": "PRP_Plant_88",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -11.186,
+    0.0,
+    -7.2309
+   ],
+   "yaw": -12.662,
+   "scale": 1.1412
+  },
+  {
+   "name": "PRP_Plant_89",
+   "prefab": "SM_SI_Fern",
+   "zone": "Dressing",
+   "position": [
+    -10.9464,
+    0.0,
+    -8.3338
+   ],
+   "yaw": -4.926,
+   "scale": 1.0666
+  },
+  {
+   "name": "PRP_Plant_9",
+   "prefab": "SM_SI_Flowers",
+   "zone": "Dressing",
+   "position": [
+    12.406,
+    0.0,
+    5.4478
+   ],
+   "yaw": -11.553,
+   "scale": 1.1094
+  },
+  {
+   "name": "PRP_Plant_90",
+   "prefab": "SM_SI_Fern",
+   "zone": "Dressing",
+   "position": [
+    -11.0163,
+    0.0,
+    -9.8745
+   ],
+   "yaw": 5.88,
+   "scale": 1.0098
+  },
+  {
+   "name": "PRP_Plant_91",
+   "prefab": "SM_SI_GrassTuft_Tall",
+   "zone": "Dressing",
+   "position": [
+    -11.6637,
+    0.0,
+    -11.185
+   ],
+   "yaw": -13.424,
+   "scale": 1.2272
+  },
+  {
+   "name": "PRP_Plant_92",
+   "prefab": "SM_SI_GrassTuft",
+   "zone": "Dressing",
+   "position": [
+    -11.7983,
+    0.0,
+    -12.1766
+   ],
+   "yaw": 3.857,
+   "scale": 1.0295
+  },
+  {
+   "name": "PRP_RightBush_0",
+   "prefab": "SM_SI_Bush_Orange",
+   "zone": "Dressing",
+   "position": [
+    -10.6,
+    0.0,
+    9.4
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_RightStone_0",
+   "prefab": "SM_SI_Boulder_M",
+   "zone": "Dressing",
+   "position": [
+    -11.4,
+    0.0,
+    5.6
+   ],
+   "yaw": -17.189,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_RightStone_1",
+   "prefab": "SM_SI_Boulder_S",
+   "zone": "Dressing",
+   "position": [
+    -11.6,
+    0.0,
+    -3.4
+   ],
+   "yaw": -80.214,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_RightStone_2",
+   "prefab": "SM_SI_Boulder_L",
+   "zone": "Dressing",
+   "position": [
+    -8.9,
+    0.0,
+    8.6
+   ],
+   "yaw": -45.837,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TerraceBush_0",
+   "prefab": "SM_SI_Bush_Yellow",
+   "zone": "Dressing",
+   "position": [
+    -15.4,
+    1.5,
+    -3.2
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TerraceBush_1",
+   "prefab": "SM_SI_Bush_Orange",
+   "zone": "Dressing",
+   "position": [
+    -13.6,
+    1.5,
+    4.4
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TerraceBush_2",
+   "prefab": "SM_SI_Bush_Red",
+   "zone": "Dressing",
+   "position": [
+    -16.6,
+    1.5,
+    -0.4
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TerraceBush_3",
+   "prefab": "SM_SI_Bush_Yellow",
+   "zone": "Dressing",
+   "position": [
+    -14.0,
+    1.5,
+    -9.6
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TerraceBush_4",
+   "prefab": "SM_SI_Bush_Orange",
+   "zone": "Dressing",
+   "position": [
+    -17.2,
+    1.5,
+    -8.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TerraceStone_0",
+   "prefab": "SM_SI_Block_S",
+   "zone": "Dressing",
+   "position": [
+    -14.6,
+    1.5,
+    -1.2
+   ],
+   "yaw": -22.918,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TerraceStone_1",
+   "prefab": "SM_SI_Boulder_S",
+   "zone": "Dressing",
+   "position": [
+    -16.8,
+    1.5,
+    2.8
+   ],
+   "yaw": -57.296,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TerraceStone_2",
+   "prefab": "SM_SI_Boulder_M",
+   "zone": "Dressing",
+   "position": [
+    -15.8,
+    1.5,
+    -6.4
+   ],
+   "yaw": -126.051,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopBush_0",
+   "prefab": "SM_SI_Bush_Orange",
+   "zone": "Dressing",
+   "position": [
+    0.5,
+    0.0,
+    -9.1
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopBush_1",
+   "prefab": "SM_SI_Bush_Red",
+   "zone": "Dressing",
+   "position": [
+    -3.4,
+    0.0,
+    -9.3
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopBush_2",
+   "prefab": "SM_SI_Bush_Yellow",
+   "zone": "Dressing",
+   "position": [
+    -5.6,
+    0.0,
+    -9.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopBush_3",
+   "prefab": "SM_SI_Bush_Red",
+   "zone": "Dressing",
+   "position": [
+    8.6,
+    0.0,
+    -9.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopBush_4",
+   "prefab": "SM_SI_Bush_Big",
+   "zone": "Dressing",
+   "position": [
+    -9.0,
+    0.0,
+    -10.2
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopBush_5",
+   "prefab": "SM_SI_Bush_Yellow",
+   "zone": "Dressing",
+   "position": [
+    5.3,
+    0.0,
+    -9.3
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopBush_6",
+   "prefab": "SM_SI_Bush_Orange",
+   "zone": "Dressing",
+   "position": [
+    -1.6,
+    0.0,
+    -9.4
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopBush_7",
+   "prefab": "SM_SI_Bush_Red",
+   "zone": "Dressing",
+   "position": [
+    -6.2,
+    0.0,
+    -9.9
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopBush_8",
+   "prefab": "SM_SI_Bush_Yellow",
+   "zone": "Dressing",
+   "position": [
+    2.8,
+    0.0,
+    -9.3
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopBush_9",
+   "prefab": "SM_SI_Bush_Orange",
+   "zone": "Dressing",
+   "position": [
+    -4.6,
+    0.0,
+    -9.6
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopStone_0",
+   "prefab": "SM_SI_Post_Tall",
+   "zone": "Dressing",
+   "position": [
+    6.4,
+    0.0,
+    -8.5
+   ],
+   "yaw": -11.459,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopStone_1",
+   "prefab": "SM_SI_Post_Short",
+   "zone": "Dressing",
+   "position": [
+    1.7,
+    0.0,
+    -8.9
+   ],
+   "yaw": 8.594,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopStone_2",
+   "prefab": "SM_SI_Boulder_M",
+   "zone": "Dressing",
+   "position": [
+    7.9,
+    0.0,
+    -8.5
+   ],
+   "yaw": -34.377,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopStone_3",
+   "prefab": "SM_SI_Block_L",
+   "zone": "Dressing",
+   "position": [
+    -0.8,
+    0.0,
+    -7.9
+   ],
+   "yaw": -6.875,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopStone_4",
+   "prefab": "SM_SI_Block_M",
+   "zone": "Dressing",
+   "position": [
+    -2.1,
+    0.0,
+    -8.9
+   ],
+   "yaw": 17.189,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopStone_5",
+   "prefab": "SM_SI_Block_S",
+   "zone": "Dressing",
+   "position": [
+    -2.6,
+    0.0,
+    -7.4
+   ],
+   "yaw": -28.648,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopStone_6",
+   "prefab": "SM_SI_Boulder_M",
+   "zone": "Dressing",
+   "position": [
+    -4.6,
+    0.0,
+    -8.4
+   ],
+   "yaw": -63.025,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopStone_7",
+   "prefab": "SM_SI_Block_M",
+   "zone": "Dressing",
+   "position": [
+    -7.0,
+    0.0,
+    -9.0
+   ],
+   "yaw": -14.324,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_TopStone_8",
+   "prefab": "SM_SI_Boulder_S",
+   "zone": "Dressing",
+   "position": [
+    -8.4,
+    0.0,
+    -8.6
+   ],
+   "yaw": -114.592,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Tree_Red_0",
+   "prefab": "SM_SI_Tree_Red",
+   "zone": "Dressing",
+   "position": [
+    -13.0,
+    0.0,
+    9.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Tree_Red_1",
+   "prefab": "SM_SI_Tree_Red",
+   "zone": "Dressing",
+   "position": [
+    13.25,
+    0.0,
+    0.6
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Tree_Small_0",
+   "prefab": "SM_SI_Tree_Small",
+   "zone": "Dressing",
+   "position": [
+    -16.4,
+    1.5,
+    6.2
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SKY_FloatRock_0",
+   "prefab": "SM_SI_FloatRock_M",
+   "zone": "Sky",
+   "position": [
+    18.5,
+    -3.5,
+    -2.0
+   ],
+   "yaw": -0.0,
+   "scale": 0.9
+  },
+  {
+   "name": "SKY_FloatRock_1",
+   "prefab": "SM_SI_FloatRock_L",
+   "zone": "Sky",
+   "position": [
+    19.5,
+    -6.0,
+    6.0
+   ],
+   "yaw": -0.0,
+   "scale": 0.8
+  },
+  {
+   "name": "SKY_FloatRock_2",
+   "prefab": "SM_SI_FloatRock_S",
+   "zone": "Sky",
+   "position": [
+    15.5,
+    -7.0,
+    11.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.1
+  },
+  {
+   "name": "SKY_FloatRock_3",
+   "prefab": "SM_SI_FloatRock_S",
+   "zone": "Sky",
+   "position": [
+    7.0,
+    -9.0,
+    -21.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SKY_FloatRock_4",
+   "prefab": "SM_SI_FloatRock_M",
+   "zone": "Sky",
+   "position": [
+    -11.0,
+    -13.0,
+    -25.0
+   ],
+   "yaw": -0.0,
+   "scale": 0.8
+  }
+ ]
+}

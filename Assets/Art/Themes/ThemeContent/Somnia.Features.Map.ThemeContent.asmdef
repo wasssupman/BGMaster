@@ -1,0 +1,16 @@
+{
+    "name": "Somnia.Features.Map.ThemeContent",
+    "rootNamespace": "Somnia.Features.Map",
+    "references": [
+        "Unity.Timeline"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

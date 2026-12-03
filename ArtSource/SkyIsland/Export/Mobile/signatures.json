@@ -1,0 +1,148 @@
+{
+ "meshes": [
+  {
+   "name": "SM_SI_Block_Flat",
+   "signature": "3550da60e7684fb0f42c6d9443f96ccc973096f6a378f7a867c48d304c00258f"
+  },
+  {
+   "name": "SM_SI_Block_L",
+   "signature": "65c9b4df5eea3c6ff440712744206311c994a81df9864e8ebeb29d33469b0db4"
+  },
+  {
+   "name": "SM_SI_Block_M",
+   "signature": "9605795f88acf6fc2b1046eff1dac5bb4870764c51bfbe14006816259e86c615"
+  },
+  {
+   "name": "SM_SI_Block_S",
+   "signature": "cb0741888b19d97c2c1573a17f5bca621b100ba58b977eb6b87fab3acda1e5d7"
+  },
+  {
+   "name": "SM_SI_Boulder_L",
+   "signature": "af13378af27f45f399d05ce3eb20be3072e4d3e852fd4e2e0ec415881a37a186"
+  },
+  {
+   "name": "SM_SI_Boulder_M",
+   "signature": "851305585e28d25a003eb538cdab326817d72f5ae032ce221af22e36a674e5ab"
+  },
+  {
+   "name": "SM_SI_Boulder_S",
+   "signature": "9adabe6d8d6ea38b72abe19c4a017b96b0aeb0ac99b89e5dae978ff2de5609e3"
+  },
+  {
+   "name": "SM_SI_BridgeSlab",
+   "signature": "716b9fde079041a21e41804116a68e9fb318b2d0eb8bf42025dba3c80dfd591d"
+  },
+  {
+   "name": "SM_SI_Bush_Big",
+   "signature": "1030bd75f2bb87c7df949a094e9da5fb1ef77ad5f7db52f77c181436364927c1"
+  },
+  {
+   "name": "SM_SI_Bush_Orange",
+   "signature": "c3b7a7ce05b858d64d65b5465f427e9ab6e19a285afe7bf01ec56b376ffd300c"
+  },
+  {
+   "name": "SM_SI_Bush_Red",
+   "signature": "de922c297eefcdda369a6becf804f4b334aa28c6ce8cf67af7eb230580c8705b"
+  },
+  {
+   "name": "SM_SI_Bush_Yellow",
+   "signature": "f1f93b0f83f739523803a93f92d1543f4aa15d912ecfbe2850ec423b66e6794d"
+  },
+  {
+   "name": "SM_SI_FallenLeaves",
+   "signature": "4844455a0ecf8e8ac4e265d585f50973f8b2f17e04f7b02bfd16401e402fbcda"
+  },
+  {
+   "name": "SM_SI_FallenLog",
+   "signature": "99ef3a355f9f8504fd006aec5f16274476dc79dd2237704900cfa4169bcc294f"
+  },
+  {
+   "name": "SM_SI_Fern",
+   "signature": "67a65180c47323f850724e9b029be9ba5a1e070cd8cf508462390774df1128c8"
+  },
+  {
+   "name": "SM_SI_FloatRock_L",
+   "signature": "f4467d7a4143c59f5e5156b0644199548b90d4a216ea911b959f89a6f579e386"
+  },
+  {
+   "name": "SM_SI_FloatRock_M",
+   "signature": "02cdbfb4ccdf0800d08603ee488492af45b7f1d56fa8ba76d347c5f69c78750d"
+  },
+  {
+   "name": "SM_SI_FloatRock_S",
+   "signature": "406c2af60b45b33b55b296c496ef354d4bbac374c0d5977d267dc3941cad4c8f"
+  },
+  {
+   "name": "SM_SI_Flowers",
+   "signature": "51b2257998d08faa915b80c02dbe410fa60898705158002650771f4480f4ff01"
+  },
+  {
+   "name": "SM_SI_GlowOrb",
+   "signature": "0b976c8d76b2171225b8bac21d421177bd3a08f535860853c1ea4b479c0d231d"
+  },
+  {
+   "name": "SM_SI_GlowSeed",
+   "signature": "674900680e5c0557a211a5c42e1672ece051fa729d78e91c07d998fc29a28a35"
+  },
+  {
+   "name": "SM_SI_GrassTuft",
+   "signature": "6a8c9702e538337cb1ec185e5de9b8993d19a1bc5317b1a768d904a47363c1dd"
+  },
+  {
+   "name": "SM_SI_GrassTuft_Tall",
+   "signature": "9a0190845d3873be2fc591621d5e7cdaff74c71df77e3746bb64a579756586bc"
+  },
+  {
+   "name": "SM_SI_LandingPillar",
+   "signature": "e6dbd3ca58f5049915e76f536a5c0cd486fc13f9c59d0149415a1792a360359b"
+  },
+  {
+   "name": "SM_SI_OldTree",
+   "signature": "93f3f7b3344c206f3856bb81cb3acf30de81b56d55f17d2371682deed0d711a4"
+  },
+  {
+   "name": "SM_SI_Post_Short",
+   "signature": "29e8df56444e90eb2fc8ef71aef217a9462e4955ca3449e033e33f345c09abfe"
+  },
+  {
+   "name": "SM_SI_Post_Tall",
+   "signature": "78147e7fbbff659bfe043fd955754109b1bcb387aa30d2ecef0d0264ac6f39e3"
+  },
+  {
+   "name": "SM_SI_SculptureA_Ring",
+   "signature": "775c2c2bd807195bfd02d69c6ec9b610f34a701f3eb5782b8b4a6d7a5967f711"
+  },
+  {
+   "name": "SM_SI_SculptureB_Cradle",
+   "signature": "fac796fc7ea75bfed287227f8cc42f9b4f707e2ff1856e7ec62a8ef132b25f78"
+  },
+  {
+   "name": "SM_SI_Steps",
+   "signature": "2855522a155d13bf0f2552306fedb85dd677529d3bc63dc678072a4d62060858"
+  },
+  {
+   "name": "SM_SI_TerraceWall",
+   "signature": "0ba9109df3e10bd3a7f0317b78ca435f039cd3d0a053596dde5c6a958f652af6"
+  },
+  {
+   "name": "SM_SI_Tree_Red",
+   "signature": "1bdbc2dac6e527eae122efcd6530948962406e3e1095cb6785bb73181e95e224"
+  },
+  {
+   "name": "SM_SI_Tree_Small",
+   "signature": "fdbb9bf959b6d669fad2b605f902f3a6fed187b3f0f6b56daffa928d94505a7b"
+  },
+  {
+   "name": "TER_Island_Main",
+   "signature": "ff30cba1947a4f73375069a1b160c7091a94212e9f1d20dd89257f7b2ab7757d"
+  },
+  {
+   "name": "TER_Island_Neighbour",
+   "signature": "bd1598ddfa8916ac5879309d3911f60b4f3ada23b25d8109326d1e3cd76a35a1"
+  },
+  {
+   "name": "TER_Terrace",
+   "signature": "016e0f08f03ed565b6cce831428e56541b5094443608188885f281556bd7d8a4"
+  }
+ ]
+}
