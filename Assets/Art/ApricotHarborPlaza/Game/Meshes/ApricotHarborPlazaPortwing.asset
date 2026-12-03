@@ -6,19 +6,19 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: ApricotHarborPlazaSquare
+  m_Name: ApricotHarborPlazaPortwing
   serializedVersion: 12
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
-    indexCount: 6
+    indexCount: 36
     topology: 0
     baseVertex: 0
     firstVertex: 0
-    vertexCount: 4
+    vertexCount: 24
     localAABB:
-      m_Center: {x: 0, y: 0.025, z: -0.33500004}
-      m_Extent: {x: 16.2, y: 0, z: 7.665}
+      m_Center: {x: -0.36, y: 0.037, z: -0.004999995}
+      m_Extent: {x: 0.32, y: 0.056999996, z: 0.155}
   m_Shapes:
     vertices: []
     shapes: []
@@ -35,10 +35,10 @@ Mesh:
   m_KeepVertices: 0
   m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000002000100000003000200y
+  m_IndexBuffer: 000001000200000002000300040005000600040006000700080009000a0008000a000b000c000d000e000c000e000f00100011001200100012001300140015001600140016001700y
   m_VertexData:
     serializedVersion: 3
-    m_VertexCount: 4
+    m_VertexCount: 24
     m_Channels:
     - stream: 0
       offset: 0
@@ -49,15 +49,15 @@ Mesh:
       format: 0
       dimension: 3
     - stream: 0
-      offset: 24
+      offset: 0
       format: 0
-      dimension: 4
+      dimension: 0
     - stream: 0
       offset: 0
       format: 0
       dimension: 0
     - stream: 0
-      offset: 40
+      offset: 24
       format: 0
       dimension: 2
     - stream: 0
@@ -96,8 +96,8 @@ Mesh:
       offset: 0
       format: 0
       dimension: 0
-    m_DataSize: 192
-    _typelessdata: 9a9981c1cdcccc3c000000c1000000000000803f000000000000803f0000000000000000000080bf00000000000000009a998141cdcccc3c000000c1000000000000803f000000000000803f0000000000000000000080bfcdcce23f000000009a998141cdcccc3c5c8fea40000000000000803f000000000000803f0000000000000000000080bfcdcce23fae47753f9a9981c1cdcccc3c5c8fea40000000000000803f000000000000803f0000000000000000000080bf00000000ae47753f
+    m_DataSize: 768
+    _typelessdata: 0ad723bd0ad7233c5c8fc23d15617abe38d976bf3f2ed13d0000303f0000603f9a9999be1283c03d9a99193ef42c8cbef6fb72bfb91d1f3e0000303f0000603fc3f5a8beb81e853d0ad7a3bd15617abe38d976bf3f2ed13d0000303f0000603f0ad723bd000000001f85ebbd203f5abebed579bfb5593e3d0000303f0000603f0ad723bd000000001f85ebbd15617a3e39d9763f402ed1bd0000e03e0000c03ec3f5a8beb81e853d0ad7a3bd4b064c3e14fc773fb4ae17be0000e03e0000c03e9a9999be1283c03d9a99193e15617a3e39d9763f402ed1bd0000e03e0000c03e0ad723bd0ad7233c5c8fc23d85c8983e570f743f4ef339bd0000e03e0000c03e9a9999be1283c03d9a99193e7d163d3ebf1d7abff019da3d0000303f0000603f8fc2f5be8716593d295c8f3d451c2e3ece6e7abf1347f33d0000303f0000603f8fc2f5bebc74133d295c8fbd7d163d3ebf1d7abff019da3d0000303f0000603fc3f5a8beb81e853d0ad7a3bd48dd473e97d479bf44ddc73d0000303f0000603fc3f5a8beb81e853d0ad7a3bd7d163dbebf1d7a3fee19dabd0000e03e0000c03e8fc2f5bebc74133d295c8fbdbbc848be3a33793f8114f2bd0000e03e0000c03e8fc2f5be8716593d295c8f3d7d163dbebf1d7a3fee19dabd0000e03e0000c03e9a9999be1283c03d9a99193e99bb36be3c957a3fac17cdbd0000e03e0000c03e8fc2f5be8716593d295c8f3da276233eb95678bfb45a3b3e0000803d0000c03e7b142ebfa69b44bc9a9919be48c91fbe755266bfc0bad03e0000803d0000c03ec3f528bf0ad7a3bc0ad723bea276233eb95678bfb45a3b3e0000803d0000c03e8fc2f5bebc74133d295c8fbd0505773ed2a076bfe994ef3d0000803d0000c03e8fc2f5bebc74133d295c8fbda77623beb956783fb45a3bbe0000403e0000603fc3f528bf0ad7a3bc0ad723bee142143de77d503fcc4214bf0000403e0000603f7b142ebfa69b44bc9a9919bea77623beb956783fb45a3bbe0000403e0000603f8fc2f5be8716593d295c8f3d172c3fbe4eaa793f2f88f2bd0000403e0000603f
   m_CompressedMesh:
     m_Vertices:
       m_NumItems: 0
@@ -151,8 +151,8 @@ Mesh:
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
-    m_Center: {x: 0, y: 0.025, z: -0.33500004}
-    m_Extent: {x: 16.2, y: 0, z: 7.665}
+    m_Center: {x: -0.36, y: 0.037, z: -0.004999995}
+    m_Extent: {x: 0.32, y: 0.056999996, z: 0.155}
   m_CookingOptions: 30
   m_PreBakeConvexCollisionMesh: 0
   m_PreBakeTriangleCollisionMesh: 0

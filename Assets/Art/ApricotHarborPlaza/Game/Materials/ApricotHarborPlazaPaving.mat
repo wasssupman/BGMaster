@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ApricotHarborPlazaPaving
+  m_Shader: {fileID: 4800000, guid: b465615a6e2a243e3aa57d8e2ab1743c, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - SRPDEFAULTUNLIT
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 67ffe52381764104e109b44b5b29a2b5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MapShadowHeights:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Contrast: 1
+    - _FacetMode: 2
+    - _FlutterAmount: 0
+    - _Glass: 0
+    - _InkWidth: 0
+    - _KeyLevel: 1
+    - _KeyResponse: 0
+    - _LoopAfterEntrance: 0
+    - _PaletteCells: 0
+    - _Saturation: 1.15
+    - _SwayAmount: 0
+    - _Water: 0
+    m_Colors:
+    - _Bands: {r: 0.16, g: 0.18, b: 0.54, a: 0.565}
+    - _Bob: {r: 0, g: 6, b: 0, a: 0}
+    - _GlassColor: {r: 0.5370987, g: 0.773573, b: 0.8488705, a: 1}
+    - _GlassRect: {r: 0.25, g: 0.375, b: 0.75, a: 2}
+    - _InkColor: {r: 0.1, g: 0.13, b: 0.23, a: 1}
+    - _KeyColor: {r: 1, g: 1, b: 1, a: 1}
+    - _MapShadowParams: {r: 0, g: 0, b: 0, a: 0}
+    - _MapShadowRect: {r: 0, g: 0, b: 0, a: 0}
+    - _Mid: {r: 0.78999996, g: 0.8399999, b: 0.96999997, a: 1}
+    - _PaletteGrid: {r: 8, g: 4, b: 0, a: 0}
+    - _PaletteTile: {r: 3.87, g: 0.06, b: 0.05, a: 1}
+    - _Rim: {r: 0.35749114, g: 0.3189971, b: 0.24269366, a: 1}
+    - _Shade: {r: 0.42999998, g: 0.50999993, b: 0.78, a: 1}
+    - _ShadeFloor: {r: 0.11207492, g: 0.12315818, b: 0.20285088, a: 1}
+    - _Sun: {r: 1, g: 0.97499996, b: 0.895, a: 1}
+    - _SunDir: {r: -0.42, g: 0.8, b: -0.48, a: 0}
+    - _WaterColor: {r: 0.7797062, g: 0.95468706, b: 0.93092453, a: 1}
+    - _Wind: {r: 0.94, g: 0.34, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

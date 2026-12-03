@@ -1,0 +1,116 @@
+{
+    "theme": "ApricotHarborPlaza",
+    "files": [
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/ApricotHarborPlaza.prefab",
+            "role": "prefab",
+            "path": "ApricotHarborPlaza.prefab"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/ApricotHarborPlazaEntrance.playable",
+            "role": "art",
+            "path": "ApricotHarborPlazaEntrance.playable"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/ApricotHarborPlazaLife.playable",
+            "role": "art",
+            "path": "ApricotHarborPlazaLife.playable"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Materials/ApricotHarborPlazaColors.mat",
+            "role": "art",
+            "path": "Materials/ApricotHarborPlazaColors.mat"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Materials/ApricotHarborPlazaColorsBunting.mat",
+            "role": "art",
+            "path": "Materials/ApricotHarborPlazaColorsBunting.mat"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Materials/ApricotHarborPlazaHorizon.mat",
+            "role": "art",
+            "path": "Materials/ApricotHarborPlazaHorizon.mat"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Materials/ApricotHarborPlazaPaving.mat",
+            "role": "art",
+            "path": "Materials/ApricotHarborPlazaPaving.mat"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Materials/ApricotHarborPlazaSignal.mat",
+            "role": "art",
+            "path": "Materials/ApricotHarborPlazaSignal.mat"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Materials/ApricotHarborPlazaWater.mat",
+            "role": "art",
+            "path": "Materials/ApricotHarborPlazaWater.mat"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Meshes/ApricotHarborPlazaBunting.asset",
+            "role": "art",
+            "path": "Meshes/ApricotHarborPlazaBunting.asset"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Meshes/ApricotHarborPlazaGullbreastandbill.asset",
+            "role": "art",
+            "path": "Meshes/ApricotHarborPlazaGullbreastandbill.asset"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Meshes/ApricotHarborPlazaHarborSquare.asset",
+            "role": "art",
+            "path": "Meshes/ApricotHarborPlazaHarborSquare.asset"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Meshes/ApricotHarborPlazaHorizon.fbx",
+            "role": "art",
+            "path": "Meshes/ApricotHarborPlazaHorizon.fbx"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Meshes/ApricotHarborPlazaPortwing.asset",
+            "role": "art",
+            "path": "Meshes/ApricotHarborPlazaPortwing.asset"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Meshes/ApricotHarborPlazaQuays.fbx",
+            "role": "art",
+            "path": "Meshes/ApricotHarborPlazaQuays.fbx"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Meshes/ApricotHarborPlazaSphere.asset",
+            "role": "art",
+            "path": "Meshes/ApricotHarborPlazaSphere.asset"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Meshes/ApricotHarborPlazaStarboardwing.asset",
+            "role": "art",
+            "path": "Meshes/ApricotHarborPlazaStarboardwing.asset"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Meshes/ApricotHarborPlazaTown.fbx",
+            "role": "art",
+            "path": "Meshes/ApricotHarborPlazaTown.fbx"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Textures/ApricotHarborPlazaColors.png",
+            "role": "art",
+            "path": "Textures/ApricotHarborPlazaColors.png"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Textures/ApricotHarborPlazaHorizon.png",
+            "role": "art",
+            "path": "Textures/ApricotHarborPlazaHorizon.png"
+        },
+        {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/Textures/ApricotHarborPlazaPaving.png",
+            "role": "art",
+            "path": "Textures/ApricotHarborPlazaPaving.png"
+        }
+    ],
+    "platform": [
+        "Assets/Art/Themes/ThemeContent/Runtime/MapTheme.cs",
+        "Assets/Art/Themes/ThemeContent/Runtime/ThemeStage.cs",
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeCel2D.shader",
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeUnlit2D.shader"
+    ]
+}
