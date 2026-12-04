@@ -147,3 +147,9 @@ crashlytics-build.properties
 
 # dryforge working documents
 .dryforge/
+
+# 컴퓨터마다 다른 게임 저장소 위치 (Tools/ThemeExport/find_game.py --save)
+Tools/ThemeExport/game_root.local.json
+
+# 렌더 캡처는 git에 넣지 않는다 (2026-12-04 사용자: 렌더 이력 삭제). 인용은 로컬 파일 이름으로만 한다.
+ArtSource/*/Renders/

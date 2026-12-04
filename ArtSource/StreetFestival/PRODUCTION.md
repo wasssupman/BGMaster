@@ -70,7 +70,7 @@ realistic-imagine 텍스트 모드 2라운드 합의(2026-11-27). 화면 검수 
 ## Gate log
 
 - **Revision 1 (user): StreetFestival 잉크 켜기 — 사용자 결정 "켠다 (Recommended)" (2026-11-27, 화풍 가이드 S3).**
-  - **Changes:** 공용 빌더로 씬을 다시 빌드했습니다(`StreetFestivalBuilder.Build` → `ThemeSceneBuilder`, 브리지 `rebuild`). 빌더는 메인 카메라에 `HarborInkCamera`를 켠 채로 붙입니다. 저장된 씬은 커밋 `7de4024`(브리지 `camdefaults` 저장)부터 꺼져 있었고, 그때 왜 꺼져 있었는지는 확인하지 못했습니다. 증거 캡처용 브리지 명령 `revbefore` / `revafter`를 추가했습니다(캡처만, 씬 변경 없음).
+  - **Changes:** 공용 빌더로 씬을 다시 빌드했습니다(`StreetFestivalBuilder.Build` → `ThemeSceneBuilder`, 브리지 `rebuild`). 빌더는 메인 카메라에 `HarborInkCamera`를 켠 채로 붙입니다. 저장된 씬은 커밋 `4ecb543`(브리지 `camdefaults` 저장)부터 꺼져 있었고, 그때 왜 꺼져 있었는지는 확인하지 못했습니다. 증거 캡처용 브리지 명령 `revbefore` / `revafter`를 추가했습니다(캡처만, 씬 변경 없음).
   - **Before:** `Renders/revision_before_StreetFestival_20261127-103012.png` (ink=off, sun shadows=Soft)
   - **After:** `Renders/revision_after_StreetFestival_20261127-103035.png` (ink=on, sun shadows=Soft). 빌더 캡처: `Renders/unity_view_20261127-103023.png`
   - **Re-verify (Unity):** objects 80, GPU verts 32,394, tris 27,742. 프레임당 verts 81,759, tris 71,479, draw calls 193, set-pass 35, shadow casters 103(목표 ≤ 120,000 verts). Tonemapping Neutral(기본 프로필 상속). Before/After 픽셀 차이는 5.3 %이고 차이 마스크는 외곽선 자리에만 있습니다.

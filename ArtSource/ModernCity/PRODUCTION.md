@@ -43,7 +43,7 @@ The harbor assets this theme starts from, as found before any work:
 - **Time of day / mood:** (추천안) 맑은 늦은 오후. 따뜻한 햇빛, 긴 그림자, 유리 빌딩에 비친 하늘.
 - **Cinematic moment:** (추천안) 시작 때 스카이라인과 시계탑에서 광장으로 내려오는 카메라와 정류장에 들어오는 시내버스.
   끝날 때 신호가 바뀌고 버스와 차들이 떠나며 수상택시가 운하를 지나갑니다.
-  → 제작 중 바뀐 프로젝트 규칙(2026-11-28 사용자, 커밋 542c9eb)에 따라 **카운트다운 등장**으로 바꿨습니다: 전투 카메라 고정,
+  → 제작 중 바뀐 프로젝트 규칙(2026-11-28 사용자, 커밋 9d63219)에 따라 **카운트다운 등장**으로 바꿨습니다: 전투 카메라 고정,
   카운트다운 5초 동안 시내버스가 왼쪽에서 들어와 정류장에 서고 그대로 머뭅니다. 카메라 전환과 끝 연출은 없습니다.
 - **References:** (추천안) 없음. 화풍 시트와 현재 항구 캡처만 씁니다.
 
@@ -148,8 +148,8 @@ User: "ㄱㄱㄱㄱ" (2026-11-28, approved concept 2 and the world plan; the una
   `Renders/unity_view_20261128-193515.png`, cinematic stills `Renders/modern_cinematic_20261128-193516_*.png`.
   Found by looking: the camera was the 29 x 12 reference (`ArenaSize` missing from the builder config - fixed);
   the 13 m corner store's shadow in the low west sun covered half the battle area; colours too orange.
-- 2026-11-28 rule change during production (commit 542c9eb, user): countdown entrance in the fixed battle view instead
-  of a film-style cinematic; style guide redrawn after Lost Castle 2 + Windblown (commit e5d935c). Applied: the intro /
+- 2026-11-28 rule change during production (commit 9d63219, user): countdown entrance in the fixed battle view instead
+  of a film-style cinematic; style guide redrawn after Lost Castle 2 + Windblown (commit 4a43a23). Applied: the intro /
   outro Timelines and shot cameras removed; `ModernCityEntrance.cs` - 5 s Timeline, the bus drives in from the left
   and holds at the stop; `ModernCityMotion.cs` loops - the far walk figures blink (`SM_WalkLight`, unlit HDR material
   `MAT_MC_StreetLit`), a van passes in the far lane every 16 s; tree sway and canal glint in the shader. Look values per

@@ -382,8 +382,8 @@ docx 7단계를 순서대로 따릅니다. CLAUDE.md와 부딪히는 곳은 docx
   - 확인: 내용을 바꾸지 않고 두 번 빌드하니 `Game/` 141개 파일 해시가 같았다.
     - dreamsquad에서도 두 번 export하니 `Theme/SkyIsland/` 155개가 바이트 그대로였다.
   - 실수: `Entrance` 인자를 줄여 항구 광장 빌더 컴파일을 깨뜨림. `[Obsolete]` 겹치기로 되살림.
-  - BGMaster 커밋 `52925f9`(516개 파일, 렌더와 백업 제외).
-  - 재export(bgmaster 52925f9, + uncommitted 없음): 지움 0, 추가 0. 바뀐 것은 THEME_MANIFEST와 하위 폴더 .meta 3개(원본 GUID)뿐이다.
+  - BGMaster 커밋 `93134fa`(516개 파일, 렌더와 백업 제외).
+  - 재export(bgmaster 93134fa, + uncommitted 없음): 지움 0, 추가 0. 바뀐 것은 THEME_MANIFEST와 하위 폴더 .meta 3개(원본 GUID)뿐이다.
 - 2026-12-03 맵 카메라 변경 반영. 사용자가 dreamsquad map_004·005 전투 샷을 바꿈. map_005는 7 m 뒤, 2 m 아래로 물러나고 10° 더 눕힘.
   - `ThemeStageKit.MapShots["map_004"|"map_005"]`로 맵별로 나눔. 예전 `Map21x12Shots`는 map_004 값을 돌려주는 [Obsolete].
   - 새 전투 샷에서 하늘 띠가 그림의 빈 가운데만 보였다.
@@ -394,6 +394,6 @@ docx 7단계를 순서대로 따릅니다. CLAUDE.md와 부딪히는 곳은 docx
     - 결과: 위에서 6개, 아래에서 5개.
   - 다리 돌판 비행은 새 전투 샷에서 화면 위쪽 왼쪽에 잘 보인다. 캡처 `Renders/game_*_20261203-120827.png`, 빈 픽셀 0.
 - 2026-12-03 사용자 결정(조율 세션 전달): "맵 카메라는 게임 프로젝트에서만 조정", 카메라 변경으로 BGMaster 원본과 export를 바꾸지 않는다.
-  - 결정 전에 커밋한 카메라 맞춤(`1a1cd74`: 하늘 맞춤, 돌 경로)을 되돌림. `Assets/Art/SkyIsland`의 빌드 결과물과 빌드 코드는 52925f9 내용으로.
+  - 결정 전에 커밋한 카메라 맞춤(`cf8d2d6`: 하늘 맞춤, 돌 경로)을 되돌림. `Assets/Art/SkyIsland`의 빌드 결과물과 빌드 코드는 93134fa 내용으로.
   - `SkyIslandGame.Shots`를 map_005의 원래 값으로 고정. 다시 빌드하니 `Game/`가 52925f9와 바이트가 같았다.
   - `ThemeStageKit.MapShots`(게임 카메라 사본)는 새 값으로 두고 확인용으로만 쓴다. export는 하지 않음.

@@ -189,7 +189,7 @@ public static class HarborSquare21
 
     // The Dreamsquad theme is built by ApricotHarborPlazaGame (Assets/Art/ApricotHarborPlaza/Editor) on the theme staging
     // structure (docs/theme-staging.md). The first export (staging folder Assets/_DreamsquadExport, materials made inside
-    // Dreamsquad) lived here until 2026-12-03; see git history (83b92e7).
+    // Dreamsquad) lived here until 2026-12-03; see git history (af2c701).
 
     static void Limit(Transform limits, string name, Vector3 pos, Vector3 size)
     {
