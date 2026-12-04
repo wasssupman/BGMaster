@@ -1,7 +1,0 @@
-{
-  "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"ls /Users/sy/.claude/projects/-Users-sy-dev-BGMaster/memory/; cat /Users/sy/.claude/projects/-Users-sy-dev-BGMaster/memory/MEMORY.md 2>/dev/null\",\"description\":\"Check the memory index file...",
-  "error": "Exit code 1\nstreet-festival-scene.md",
-  "timestamp": "2026-11-23T07:32:48.108Z",
-  "retry_count": 1
-}
