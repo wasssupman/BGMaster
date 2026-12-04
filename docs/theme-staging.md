@@ -102,18 +102,20 @@ BGMaster에서 만든 맵(테마)의 모든 콘텐츠를 게임(dreamsquad)으�
   - `check`는 게임 사본이 낡기만 했을 때도 0으로 끝난다. 버전 줄의 "push needed"를 본다.
 - **제작 도구:** `Assets/Art/Themes/Editor/ThemeStageKit.cs`(게임 카메라 계산을 옮김, 출처는 파일 머리에)
 - **테마별 게임용 빌드:** `Assets/Art/<테마>/Editor/<테마>Game.cs` → `Assets/Art/<테마>/Game/`(프리팹, Timeline, 재질, 메시, `EXPORT.json`)
-- **내보내기:** `Tools/ThemeExport/export_game_theme.py <테마> --game <게임 루트> [--dry-run]`
+- **내보내기:** `Tools/ThemeExport/export_game_theme.py <테마> [--game <게임 루트>] [--rev <커밋>] [--dry-run]`
   - 게임 쪽 경로는 `Tools/ThemeExport/game_layout.json` 한 곳에만 둔다.
-  - 게임의 ThemeContent가 같은 버전일 때만 내보낸다. git은 돌리지 않는다.
-  - 다음 경우에는 거부한다(2026-12-04 추가):
+  - 게임의 ThemeContent가 같은 버전일 때만 내보낸다. git은 바꾸지 않는다.
+  - **커밋에서 읽는다(2026-12-04).** 보내는 파일은 작업 폴더가 아니라 커밋(`--rev`, 기본 HEAD)에서 읽는다. 커밋 안 된 변경은 보내지 않고 경고만 한다. 그래서 "+ uncommitted changes" 표시는 더 생기지 않는다.
+  - **THEME_MANIFEST의 내용(2026-12-04):**
+    - `bgmaster`와 `bgmasterCommit`: 보내는 파일을 마지막으로 바꾼 커밋. 같은 내용이면 같은 기록이 나와서, 게임 쪽에 빈 커밋이 생기지 않는다.
+    - `files`: 파일 해시. `metaFiles`: `.meta` 해시(하위 폴더 `.meta` 포함).
+  - 다음 경우에는 거부한다. 덮어쓸지는 조율 세션이 정한다:
     - 게임 폴더에 `THEME_MANIFEST.json`이 없다. 게임이 직접 만든 테마이기 때문이다.
-    - 게임 쪽 테마 폴더에 커밋 안 된 변경이 있다. 조율 세션이 정하면 `--overwrite-uncommitted`로 덮어쓴다.
-  - `--dry-run`은 새로 생길·바뀔·그대로인·지워질 파일과, 기록할 BGMaster 커밋을 보여 준다.
-  - "+ uncommitted changes" 표시는 다음 중 하나라도 커밋되지 않았으면 붙는다:
-    - 테마 폴더
-    - export 원본
-    - 그 테마가 쓰는 플랫폼 파일
-    - `Assets/Art/Themes`
+    - 게임 쪽 테마 폴더에 커밋 안 된 변경이 있다(`--overwrite-uncommitted`).
+    - 게임 쪽 테마 폴더가 지난 THEME_MANIFEST와 다르다. 게임에서 파일이나 `.meta`를 고친 것이다(`--overwrite-game-edits`).
+    - 게임에 있는 테마의 커밋이 보내려는 커밋의 조상이 아니다. 옛 커밋으로 새 것을 덮는 경우다(`--allow-older`). 이력 재작성 전 해시는 `docs/history-rewrite-*.md`로 찾는다.
+  - 기록할 커밋이 원격 브랜치에 없으면 경고한다.
+  - `--dry-run`은 다음을 보여 준다: 새로 생길·바뀔(`.meta`만 바뀐 것 포함)·그대로인·지워질 파일, THEME_MANIFEST 변화.
 - **들어간 테마(2026-12-03):** 하늘섬(map_005, BGMaster 93134fa), 항구 광장(map_004, 353c627). 둘 다 플랫폼 0.1.2이고 dreamsquad origin/master에 있다.
   - 하늘섬의 다리 등장은 게임 카메라에서 잘 보이지 않았다. 그래서 보드 둘레에 내려앉는 돌 8개를 더했다.
 - **게임 쪽(조율 세션):** MapTheme 이동, 카운트다운 연결(`IMapThemeStaging`), 고정 그림자 행렬 기억을 마쳤다.

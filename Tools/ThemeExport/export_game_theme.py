@@ -1,23 +1,39 @@
 #!/usr/bin/env python3
-"""Export a BGMaster game theme to the game project as it is (docs/theme-staging.md).
+"""BGMaster 게임용 테마를 게임 프로젝트로 그대로 내보낸다 (docs/theme-staging.md, theme-deploy 스킬).
 
-    python3 Tools/ThemeExport/export_game_theme.py SkyIsland --game /path/to/dreamsquad [--dry-run] [--overwrite-uncommitted]
+    python3 Tools/ThemeExport/export_game_theme.py SkyIsland [--game <게임 루트>] [--rev <커밋>] [--dry-run]
+                                                   [--overwrite-uncommitted] [--overwrite-game-edits] [--allow-older]
 
-Reads Assets/Art/<Theme>/Game/EXPORT.json (written by the theme's game build, e.g. SkyIslandGame.Build) and the game's
-folder layout from Tools/ThemeExport/game_layout.json (the one file that knows the game's paths). Then:
-  * checks every source file and its .meta, and that no exported GUID already lives elsewhere in the game;
-  * refuses a game folder that the game owns (it exists, has files and no THEME_MANIFEST.json);
-  * reads (never changes) the game's git state of the theme folder and refuses to overwrite uncommitted game
-    changes there unless --overwrite-uncommitted (the coordinator decides);
-  * checks the game's ThemeContent copy is the version this theme was built against (same MANIFEST);
-  * replaces the theme's art folder in the game as a whole (old files the theme no longer has are removed) and writes
-    the theme prefab with its .meta (same GUIDs as in BGMaster);
-  * writes THEME_MANIFEST.json (+ .meta) in the art folder: theme, BGMaster commit, platform version, file hashes.
-    The commit is marked "+ uncommitted changes" when any of these has uncommitted changes in BGMaster: the theme
-    folder, the exported sources, the platform (Assets/Art/Themes/ThemeContent), the kit (ThemeStageKit.cs), and the
-    build inputs the builder lists in EXPORT.json "inputs" (its ArtSource scripts, .blend, FBX, scenes).
---dry-run prints what would be new, changed, unchanged and removed in the game, and the commit it would record.
-It never changes git in either project; the game's coordinator reviews and commits.
+무엇을 읽는가
+  * 보내는 파일은 작업 폴더가 아니라 BGMaster 커밋(--rev, 기본 HEAD)에서 읽는다. 그래서 보내는 것은 언제나 커밋
+    하나와 정확히 같다. 작업 폴더의 커밋 안 된 변경은 보내지 않고 경고만 한다.
+  * 목록은 그 커밋의 Assets/Art/<테마>/Game/EXPORT.json(테마의 게임용 빌드가 쓴다)이고, 게임 쪽 경로는
+    Tools/ThemeExport/game_layout.json 한 곳에 있다. --game을 빼면 find_game.py --save로 기억해 둔 경로를 쓴다.
+
+거부하는 경우
+  * 원본이나 .meta가 그 커밋에 없을 때.
+  * 내보낼 GUID를 게임의 다른 곳이 이미 쓸 때.
+  * 게임 폴더에 THEME_MANIFEST.json이 없을 때. 그 폴더는 게임이 직접 만든 테마다.
+  * 게임 쪽 테마 폴더에 커밋 안 된 변경이 있을 때. 조율 세션이 정하면 --overwrite-uncommitted를 쓴다.
+  * 게임 쪽 테마 폴더가 지난 THEME_MANIFEST와 다를 때. 누가 게임에서 파일이나 .meta를 고친 것이다.
+    조율 세션이 정하면 --overwrite-game-edits를 쓴다.
+  * 게임에 있는 테마의 커밋이 보내려는 커밋의 조상이 아닐 때. 옛 커밋으로 새 테마를 덮는 경우다.
+    되돌리기로 정했을 때만 --allow-older를 쓴다.
+    이력 재작성 전의 해시는 docs/history-rewrite-*.md 대응표로 찾는다.
+  * 게임의 공통 틀(ThemeContent)이 major.minor가 다를 때.
+
+무엇을 쓰는가
+  * 게임의 테마 폴더를 통째로 바꾼다(테마에 없는 옛 파일은 지운다). 파일과 .meta는 원본 GUID 그대로이고,
+    하위 폴더의 .meta도 원본에서 가져온다.
+  * THEME_MANIFEST.json에 다음을 적는다:
+    - theme, themeContent
+    - bgmaster / bgmasterCommit: 보내는 파일을 마지막으로 바꾼 BGMaster 커밋. HEAD가 아니다. 그래서 내용이 같으면
+      기록도 같고, 빈 게임 커밋이 생기지 않는다.
+    - files(파일 해시), metaFiles(.meta 해시)
+  * 같은 입력이면 같은 바이트가 나온다.
+
+--dry-run은 쓰지 않고 다음을 보여 준다: 새로·바뀜·그대로·지워짐, THEME_MANIFEST 변화, 경고.
+어느 프로젝트에서도 git을 바꾸지 않는다(게임 쪽은 잠금 없이 읽기만 한다). 커밋은 게임 세션이 한다.
 """
 import argparse
 import hashlib
@@ -30,24 +46,68 @@ from pathlib import Path
 
 BG = Path(__file__).resolve().parents[2]
 LAYOUT = json.loads((BG / "Tools" / "ThemeExport" / "game_layout.json").read_text())
+MANIFEST = "THEME_MANIFEST.json"
 
 
-def guid(meta):
-    m = re.search(r"^guid: (\w+)", meta.read_text(), re.M)
-    return m.group(1) if m else None
+def git(*args, repo=BG, check=False):
+    r = subprocess.run(["git", "--no-optional-locks", "-C", str(repo), *args], capture_output=True, text=True)
+    if check and r.returncode != 0:
+        sys.exit(f"git {' '.join(args)}: {r.stderr.strip()}")
+    return r
 
 
-def sha(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+class Rev:
+    """BGMaster 커밋 하나의 파일을 읽는다(git cat-file --batch)."""
+
+    def __init__(self, rev):
+        self.sha = git("rev-parse", "--verify", "--quiet", f"{rev}^{{commit}}").stdout.strip()
+        if not self.sha:
+            sys.exit(f"커밋을 찾을 수 없습니다: {rev}")
+        self.proc = subprocess.Popen(["git", "-C", str(BG), "cat-file", "--batch"], stdin=subprocess.PIPE,
+                                     stdout=subprocess.PIPE)
+        self.cache = {}
+
+    def read(self, path):
+        if path not in self.cache:
+            self.proc.stdin.write(f"{self.sha}:{path}\n".encode())
+            self.proc.stdin.flush()
+            header = self.proc.stdout.readline().decode().split()
+            if len(header) < 3 or header[1] != "blob":
+                self.cache[path] = None
+            else:
+                data = self.proc.stdout.read(int(header[2]))
+                self.proc.stdout.read(1)
+                self.cache[path] = data
+        return self.cache[path]
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def guid(meta_bytes):
+    m = re.search(rb"^guid: (\w+)", meta_bytes or b"", re.M)
+    return m.group(1).decode() if m else None
+
+
+def rewrite_map():
+    """이력 재작성 대응표(docs/history-rewrite-*.md): 옛 짧은 해시 → 새 짧은 해시."""
+    out = {}
+    for doc in (BG / "docs").glob("history-rewrite-*.md"):
+        for old, new in re.findall(r"\| `([0-9a-f]{7})` \| `([0-9a-f]{7})` \|", doc.read_text()):
+            out[old] = new
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("theme")
     ap.add_argument("--game", type=Path, help="게임 루트. 빼면 find_game.py --save로 기억해 둔 경로")
+    ap.add_argument("--rev", default="HEAD", help="보낼 BGMaster 커밋(기본 HEAD)")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--overwrite-uncommitted", action="store_true",
-                    help="replace the theme folder even if the game has uncommitted changes there (coordinator's call)")
+    ap.add_argument("--overwrite-uncommitted", action="store_true", help="게임 쪽 미커밋 변경을 덮어씀(조율 세션이 정할 때만)")
+    ap.add_argument("--overwrite-game-edits", action="store_true", help="게임에서 고쳐 커밋한 것을 덮어씀(조율 세션이 정할 때만)")
+    ap.add_argument("--allow-older", action="store_true", help="게임에 있는 것보다 옛 커밋을 보냄(되돌리기로 정했을 때만)")
     a = ap.parse_args()
     if a.game is None:
         sys.path.insert(0, str(Path(__file__).parent))
@@ -56,88 +116,147 @@ def main():
         if a.game is None:
             sys.exit("--game이 없고 기억해 둔 게임 경로도 없습니다. 먼저 python3 Tools/ThemeExport/find_game.py --save")
     game = a.game.resolve()
-    export = json.loads((BG / "Assets" / "Art" / a.theme / "Game" / "EXPORT.json").read_text())
+    rev = Rev(a.rev)
+    export_path = f"Assets/Art/{a.theme}/Game/EXPORT.json"
+    export_bytes = rev.read(export_path)
+    if export_bytes is None:
+        sys.exit(f"커밋 {rev.sha[:7]}에 {export_path}가 없습니다(게임용 빌드를 커밋하세요)")
+    export = json.loads(export_bytes)
     art = game / LAYOUT["themeArt"].format(theme=a.theme)
     prefab = game / LAYOUT["themePrefab"].format(theme=a.theme)
     platform = game / LAYOUT["themeContent"]
-    problems = []
+    problems, warnings = [], []
 
-    # 1. sources
+    # 1. 원본: 커밋에서 읽는다. plan = (원본 경로, 게임 경로, 바이트, .meta 바이트)
     plan = []
     for f in export["files"]:
-        src = BG / f["source"]
-        if not src.exists() or not Path(str(src) + ".meta").exists():
-            problems.append(f"원본이나 .meta가 없습니다: {f['source']}")
+        data, meta = rev.read(f["source"]), rev.read(f["source"] + ".meta")
+        if data is None or meta is None:
+            problems.append(f"커밋 {rev.sha[:7]}에 원본이나 .meta가 없습니다: {f['source']}")
             continue
-        dst = prefab if f["role"] == "prefab" else art / f["path"]
-        plan.append((src, dst))
+        plan.append((f["source"], prefab if f["role"] == "prefab" else art / f["path"], data, meta))
+    # 하위 폴더 .meta도 원본 폴더의 것을 쓴다(폴더 GUID 유지)
+    folder_metas = {}
+    for src, dst, _, _ in plan:
+        sd, dd = Path(src).parent, dst.parent
+        while dd != art and art in dd.parents:
+            m = rev.read(f"{sd.as_posix()}.meta")
+            if m is not None:
+                folder_metas[Path(str(dd) + ".meta")] = (f"{sd.as_posix()}.meta", m)
+            sd, dd = sd.parent, dd.parent
 
-    # 2. GUIDs: an exported GUID may only exist in the game at the place it is exported to (or in what is replaced)
+    # 2. GUID: 내보낼 GUID는 게임에서 내보낼 자리(또는 바뀔 폴더 안)에만 있어야 한다
     replaced = {p.resolve() for p in art.rglob("*.meta")} if art.exists() else set()
     if prefab.exists():
         replaced.add(Path(str(prefab) + ".meta").resolve())
-    wanted = {guid(Path(str(s) + ".meta")): d for s, d in plan}
+    wanted = {guid(meta): dst for _, dst, _, meta in plan}
     for meta in (game / "Assets").rglob("*.meta"):
-        g = guid(meta)
+        g = guid(meta.read_bytes())
         if g in wanted and meta.resolve() not in replaced and meta.resolve() != Path(str(wanted[g]) + ".meta").resolve():
             problems.append(f"{wanted[g].relative_to(game)}의 GUID {g}를 게임의 {meta.relative_to(game)}가 이미 씁니다")
 
-    # 2b. a folder the game owns (no THEME_MANIFEST.json) is never replaced
-    if art.exists() and any(p.is_file() for p in art.rglob("*")) and not (art / "THEME_MANIFEST.json").exists():
-        problems.append(f"게임의 {art.relative_to(game)}에 THEME_MANIFEST.json이 없습니다. BGMaster에서 보낸 테마가 아니라 "
+    # 3. 게임 쪽 폴더: 게임 소유인가, 커밋 안 된 변경, 지난 기록과 다른 수정
+    old_manifest = json.loads((art / MANIFEST).read_text()) if (art / MANIFEST).exists() else None
+    if art.exists() and any(p.is_file() for p in art.rglob("*")) and old_manifest is None:
+        problems.append(f"게임의 {art.relative_to(game)}에 {MANIFEST}이 없습니다. BGMaster에서 보낸 테마가 아니라 "
                         f"게임이 직접 만든 테마입니다(다른 테마 키를 쓰거나 조율 세션에 물으세요)")
-
-    # 2c. uncommitted game changes in what would be replaced (read-only git)
     rel_art = str(art.relative_to(game))
-    game_dirty = subprocess.run(["git", "--no-optional-locks", "-C", str(game), "status", "--porcelain", "--", rel_art, rel_art + ".meta"],
-                                capture_output=True, text=True).stdout.rstrip()
+    game_dirty = git("status", "--porcelain", "--", rel_art, rel_art + ".meta", repo=game).stdout.rstrip()
+    game_edits = []
+    if old_manifest is not None:
+        recorded = dict(old_manifest.get("files", {}))
+        has_meta = "metaFiles" in old_manifest
+        recorded.update(old_manifest.get("metaFiles", {}))
+        for rel, h in recorded.items():
+            p = game / rel
+            if not p.exists():
+                game_edits.append(f"지워짐 {rel}")
+            elif sha(p.read_bytes()) != h:
+                game_edits.append(f"바뀜 {rel}")
+        for p in sorted(art.rglob("*")):
+            rel = str(p.relative_to(game))
+            if p.is_file() and not p.name.startswith(MANIFEST) and rel not in recorded and (has_meta or p.suffix != ".meta"):
+                game_edits.append(f"추가됨 {rel}")
+        if game_edits and not a.overwrite_game_edits:
+            problems.append("게임 쪽 테마 폴더가 지난 THEME_MANIFEST와 다릅니다(게임에서 고친 것으로 보임). "
+                            "조율 세션에 물으세요. 덮어쓰기로 정했으면 --overwrite-game-edits")
 
-    # 3. platform version
-    src_manifest = json.loads((BG / "Assets" / "Art" / "Themes" / "ThemeContent" / "MANIFEST.json").read_text())
-    game_manifest = platform / "MANIFEST.json"
-    if not game_manifest.exists():
+    # 4. 공통 틀 버전(보내는 커밋의 MANIFEST와 게임 사본)
+    src_platform = json.loads(rev.read("Assets/Art/Themes/ThemeContent/MANIFEST.json"))
+    if not (platform / "MANIFEST.json").exists():
         problems.append(f"게임의 {platform.relative_to(game)}에 공통 틀이 없습니다(먼저 공통 틀을 보내세요)")
     else:
-        game_version = json.loads(game_manifest.read_text())["version"]
-        if game_version.split(".")[:2] != src_manifest["version"].split(".")[:2]:
-            problems.append(f"게임의 공통 틀은 {game_version}, BGMaster는 {src_manifest['version']}입니다(먼저 공통 틀을 맞추세요)")
-        elif game_version != src_manifest["version"]:
-            print(f"참고: 공통 틀 패치 버전이 다릅니다(게임 {game_version}, BGMaster {src_manifest['version']})")
+        game_version = json.loads((platform / "MANIFEST.json").read_text())["version"]
+        if game_version.split(".")[:2] != src_platform["version"].split(".")[:2]:
+            problems.append(f"게임의 공통 틀은 {game_version}, 보내는 커밋은 {src_platform['version']}입니다(먼저 공통 틀을 맞추세요)")
+        elif game_version != src_platform["version"]:
+            warnings.append(f"공통 틀 패치 버전이 다릅니다(게임 {game_version}, 보내는 커밋 {src_platform['version']})")
 
+    # 5. 출처: 보내는 파일을 마지막으로 바꾼 커밋
+    sources = sorted({export_path} | {s for s, _, _, _ in plan} | {s + ".meta" for s, _, _, _ in plan}
+                     | {s for s, _ in folder_metas.values()})
+    source = git("log", "-1", "--format=%H", rev.sha, "--", *sources, check=True).stdout.strip() or rev.sha
+    if not git("branch", "-r", "--contains", source).stdout.strip():
+        warnings.append(f"기록할 커밋 {source[:7]}이 원격 브랜치에 없습니다(푸시 전). 다른 사람이 이 커밋을 받을 수 없습니다")
+    drift = git("status", "--porcelain", "--", *sources, *export.get("inputs", [])).stdout.rstrip()
+    if drift:
+        warnings.append(f"작업 폴더의 커밋 안 된 변경은 보내지 않습니다(커밋 {rev.sha[:7]}에서 읽음):\n    "
+                        + "\n    ".join(drift.splitlines()))
+
+    # 6. 옛 커밋으로 덮기 방지
+    if old_manifest is not None:
+        prev = (old_manifest.get("bgmasterCommit") or old_manifest.get("bgmaster", "")).split(" ")[0]
+        found = git("rev-parse", "--verify", "--quiet", f"{prev}^{{commit}}").stdout.strip() if prev else ""
+        if prev and not found and prev[:7] in rewrite_map():
+            mapped = rewrite_map()[prev[:7]]
+            warnings.append(f"게임의 기록 {prev[:7]}은 이력 재작성 전 해시입니다. 새 해시 {mapped}로 봅니다")
+            found = git("rev-parse", "--verify", "--quiet", f"{mapped}^{{commit}}").stdout.strip()
+        if not found:
+            warnings.append(f"게임의 기록 {prev[:7] or '(없음)'}을 이 저장소에서 찾을 수 없어 순서를 확인하지 못했습니다")
+        elif found != source and git("merge-base", "--is-ancestor", found, source).returncode != 0:
+            if not a.allow_older:
+                problems.append(f"게임에 있는 테마({found[:7]})가 보내려는 커밋({source[:7]})의 조상이 아닙니다. 더 새 커밋이거나 "
+                                f"다른 갈래입니다. BGMaster를 pull했는지 보세요. 되돌리기로 정했으면 --allow-older")
+
+    manifest = {"theme": a.theme, "bgmaster": source[:7], "bgmasterCommit": source,
+                "themeContent": src_platform["version"],
+                "files": {str(d.relative_to(game)): sha(data) for _, d, data, _ in plan},
+                "metaFiles": {**{str(d.relative_to(game)) + ".meta": sha(meta) for _, d, _, meta in plan},
+                              **{str(p.relative_to(game)): sha(m) for p, (_, m) in sorted(folder_metas.items())}}}
+    manifest_text = json.dumps(manifest, indent=1) + "\n"
+
+    print(f"{a.theme}: 파일 {len(plan)}개 → {art.relative_to(game)}; 공통 틀 {src_platform['version']}; "
+          f"읽는 커밋 {rev.sha[:7]}, 기록할 커밋 {source[:7]}")
+    for w in warnings:
+        print("경고: " + w)
+    if game_dirty:
+        print("게임 쪽 테마 폴더에 커밋 안 된 변경:\n  " + "\n  ".join(game_dirty.splitlines()))
+    if game_edits:
+        print("게임 쪽 테마 폴더가 지난 기록과 다른 곳:\n  " + "\n  ".join(game_edits))
     if problems:
         print("거부:\n  " + "\n  ".join(problems))
         sys.exit(1)
 
-    commit = subprocess.run(["git", "-C", str(BG), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-    watched = sorted({f"Assets/Art/{a.theme}", "Assets/Art/Themes/ThemeContent", "Assets/Art/Themes/Editor/ThemeStageKit.cs"}
-                     | {f["source"] for f in export["files"]} | set(export.get("platform", [])) | set(export.get("inputs", [])))
-    dirty = subprocess.run(["git", "-C", str(BG), "status", "--porcelain", "--", *watched], capture_output=True, text=True).stdout.strip()
-    manifest = {"theme": a.theme, "bgmaster": commit + (" + uncommitted changes" if dirty else ""),
-                "themeContent": src_manifest["version"],
-                "files": {str(d.relative_to(game)): sha(s) for s, d in plan}}
-    print(f"{a.theme}: 파일 {len(plan)}개 → {art.relative_to(game)}, 프리팹 {prefab.relative_to(game)}; 공통 틀 {src_manifest['version']}")
-    print(f"기록할 BGMaster 커밋: {manifest['bgmaster']}")
-    if dirty:
-        print("BGMaster에서 커밋 안 된 파일:\n  " + "\n  ".join(dirty.splitlines()))
-    if game_dirty:
-        print("게임 쪽 테마 폴더에 커밋 안 된 변경:\n  " + "\n  ".join(game_dirty.splitlines()))
     if a.dry_run:
-        old = {p.resolve() for p in art.rglob("*") if p.is_file() and p.suffix != ".meta" and p.name != "THEME_MANIFEST.json"} if art.exists() else set()
+        old = {p.resolve() for p in art.rglob("*") if p.is_file() and p.suffix != ".meta" and not p.name.startswith(MANIFEST)} if art.exists() else set()
         new, changed, same = [], [], []
-        for s_, d in plan:
-            sm, dm = Path(str(s_) + ".meta"), Path(str(d) + ".meta")
+        for _, d, data, meta in plan:
+            dm = Path(str(d) + ".meta")
             if not d.exists():
                 new.append(str(d.relative_to(game)))
-            elif sha(d) == sha(s_) and dm.exists() and sha(dm) == sha(sm):
+            elif d.read_bytes() == data and dm.exists() and dm.read_bytes() == meta:
                 same.append(str(d.relative_to(game)))
             else:
-                changed.append(str(d.relative_to(game)) + ("" if sha(d) != sha(s_) else " (.meta만)"))
-        removed = sorted(str(p.relative_to(game.resolve())) for p in old - {d.resolve() for _, d in plan})
+                changed.append(str(d.relative_to(game)) + ("" if d.read_bytes() != data else " (.meta만)"))
+        removed = sorted(str(p.relative_to(game)) for p in old - {d.resolve() for _, d, _, _ in plan})
         print(f"미리보기: 새로 {len(new)}, 바뀜 {len(changed)}, 그대로 {len(same)}, 지워짐 {len(removed)}")
-        tm = art / "THEME_MANIFEST.json"
-        before = json.loads(tm.read_text()).get("bgmaster") if tm.exists() else None
-        print(f"  THEME_MANIFEST.json: bgmaster {before} → {manifest['bgmaster']}"
-              + ("" if before != manifest["bgmaster"] else " (같음)"))
+        before = (art / MANIFEST).read_text() if (art / MANIFEST).exists() else None
+        if before == manifest_text:
+            print(f"  {MANIFEST}: 같음")
+        else:
+            was = old_manifest.get("bgmaster") if old_manifest else None
+            extra = "" if (old_manifest or {}).get("metaFiles") else " (+ .meta 해시를 처음 기록)"
+            print(f"  {MANIFEST}: bgmaster {was} → {manifest['bgmaster']}{extra}")
         for label, items in (("새로", new), ("바뀜", changed), ("지워짐", removed)):
             for i in items:
                 print(f"  {label}: {i}")
@@ -147,9 +266,8 @@ def main():
               "--overwrite-uncommitted를 주면 덮어씁니다.")
         sys.exit(1)
 
-    # 4. replace the art folder as a whole, then copy. The .meta of a subfolder that is still there afterwards is
-    # kept (a new one would get a new GUID and show up as a change in the game's history).
-    keep_dirs = {d.parent for _, d in plan}
+    # 7. 테마 폴더를 통째로 바꾼다. 남는 하위 폴더의 .meta는 지우지 않는다(새로 생기면 GUID가 바뀐다)
+    keep_dirs = {d.parent for _, d, _, _ in plan}
     keep_dirs |= {p for d in list(keep_dirs) for p in d.parents}
     if art.exists():
         for p in sorted(art.rglob("*"), reverse=True):
@@ -160,23 +278,17 @@ def main():
                 p.unlink()
             elif p.is_dir() and p not in keep_dirs and not any(p.iterdir()):
                 p.rmdir()
-    for s, d in plan:
+    for _, d, data, meta in plan:
         d.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(s, d)
-        shutil.copy2(Path(str(s) + ".meta"), Path(str(d) + ".meta"))
-    # the subfolders' .meta come from the source folders too, so the folder GUIDs are the original's
-    for s, d in plan:
-        sd, dd = s.parent, d.parent
-        while dd != art and art in dd.parents:
-            src_meta = Path(str(sd) + ".meta")
-            if src_meta.exists():
-                shutil.copy2(src_meta, Path(str(dd) + ".meta"))
-            sd, dd = sd.parent, dd.parent
-    (art / "THEME_MANIFEST.json").write_text(json.dumps(manifest, indent=1) + "\n")
+        d.write_bytes(data)
+        Path(str(d) + ".meta").write_bytes(meta)
+    for p, (_, m) in folder_metas.items():
+        p.write_bytes(m)
+    (art / MANIFEST).write_text(manifest_text)
     g = hashlib.md5(f"BGMaster/{a.theme}/THEME_MANIFEST".encode()).hexdigest()
-    (art / "THEME_MANIFEST.json.meta").write_text(f"fileFormatVersion: 2\nguid: {g}\nTextScriptImporter:\n  externalObjects: {{}}\n"
-                                                  "  userData: \n  assetBundleName: \n  assetBundleVariant: \n")
-    print(f"파일 {len(plan)}개와 그 .meta, 하위 폴더 .meta를 원본에서 보냈습니다")
+    (art / (MANIFEST + ".meta")).write_text(f"fileFormatVersion: 2\nguid: {g}\nTextScriptImporter:\n  externalObjects: {{}}\n"
+                                            "  userData: \n  assetBundleName: \n  assetBundleVariant: \n")
+    print(f"커밋 {rev.sha[:7]}의 파일 {len(plan)}개와 그 .meta, 하위 폴더 .meta {len(folder_metas)}개를 보냈습니다")
 
 
 main()

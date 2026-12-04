@@ -58,7 +58,7 @@ metadata:
    - BGMaster에서 그 커밋을 받는다. 게임용 결과물(`Assets/Art/<테마>/Game/`)이 커밋에 있으므로 Blender나 다시 빌드할 필요가 없다.
    - BGMaster 세션을 열면 0번에서 방법 1이 나온다.
    - "확인" 2–3을 하고 "단계" 4–8을 한다.
-   - 미리보기(dry run)에서 기록할 커밋이 디자이너가 넘긴 커밋과 같은지 본다.
+   - 디자이너가 넘긴 커밋을 `--rev <커밋>`으로 지정해 미리보기를 돌린다. 기록할 커밋이 그 커밋(또는 그 커밋이 바꾼 게임용 결과물의 마지막 커밋)인지 본다.
 
 ## 게임 쪽 규칙 (조율 세션에서 받은 것)
 
@@ -69,7 +69,7 @@ metadata:
 - **저장 방식:** 에디터 스크립트는 `AssetDatabase.SaveAssetIfDirty`와 `PrefabUtility.SaveAsPrefabAsset`으로 저장한다. `AssetDatabase.SaveAssets()`는 쓰지 않는다.
 - **텍스처 플랫폼 설정은 게임 몫 (2026-12-04 사용자):** 텍스처의 플랫폼별 압축과 최대 크기는 게임이 자기 가져오기 규칙으로 정한다. BGMaster 빌더는 기본 플랫폼 최대 크기(원본 품질)만 정하고 Android·iOS 값은 두지 않는다.
 - **게임 사본 수정 금지:** 게임의 사본(`Theme/ThemeContent/`, `THEME_MANIFEST.json`이 있는 `Theme/<키>/`)은 고치지 않는다. BGMaster 원본을 고치고 다시 배포한다.
-- **강제 옵션 금지:** `sync_theme_content.py push`에 `--force`를 쓰지 않는다. export의 `--overwrite-uncommitted`는 게임 세션이 정했을 때만 쓴다.
+- **강제 옵션 금지:** `sync_theme_content.py push`에 `--force`를 쓰지 않는다. export의 덮어쓰기 옵션은 게임 세션이 정했을 때만 쓴다: `--overwrite-uncommitted`(게임 쪽 미커밋 변경), `--overwrite-game-edits`(게임에서 고쳐 커밋한 것), `--allow-older`(옛 커밋으로 되돌리기).
 
 ## 확인 (빌드 전에)
 
@@ -135,7 +135,7 @@ metadata:
      - **저장:** `ThemeStageKit.SavePrefabStable`로 저장한다.
      - **EXPORT.json:**
        - `platform`에는 테마가 쓰는 공통 틀 파일을 적는다.
-       - `inputs`에는 빌더가 읽는 원본을 적는다: ArtSource 스크립트, `.blend`, FBX, 장면. export가 그 파일들이 커밋되지 않았을 때 표시하기 위해서다.
+       - `inputs`에는 빌더가 읽는 원본을 적는다: ArtSource 스크립트, `.blend`, FBX, 장면. 그 파일들이 커밋되지 않았으면 export가 경고한다.
        - 기존 두 빌더는 아직 `inputs`를 적지 않는다. 그 테마는 미리보기 전에 테마의 ArtSource 폴더를 `git status`로 직접 본다.
    - **배치 모드로 돌린다.** `Temp/UnityLockfile`이 없을 때, 즉 BGMaster를 연 에디터가 없을 때만 한다. 경로는 절대 경로로 쓴다:
      ```sh
@@ -163,12 +163,20 @@ metadata:
    - 사용자 승인으로 푸시한다. THEME_MANIFEST에 기록되는 커밋이 원격에 있어야 다른 사람도 같은 것을 받는다.
    - 남의 작업(다른 세션이 커밋하지 않은 파일)은 커밋하지 않고 사용자에게 알린다.
 4. **미리보기와 게임 쪽 상태:** `python3 Tools/ThemeExport/export_game_theme.py <테마> --dry-run`.
+   - export는 작업 폴더가 아니라 커밋(`--rev`, 기본 HEAD)에서 읽는다. 보내는 것은 언제나 커밋 하나와 같다.
    - 출력에서 볼 것:
-     - **기록할 BGMaster 커밋.** "+ uncommitted changes"가 붙으면 3번으로 돌아간다. 붙게 만든 파일이 함께 나온다.
+     - **읽는 커밋과 기록할 커밋.** 기록할 커밋은 보내는 파일을 마지막으로 바꾼 커밋이다. 내용이 같으면 기록도 같다.
+     - **경고:**
+       - "작업 폴더의 커밋 안 된 변경은 보내지 않습니다": 보내려던 것이면 3번으로 돌아가 커밋한다.
+       - "원격 브랜치에 없습니다": 푸시한다.
      - **파일 수:** 새로, 바뀜(".meta만" 포함), 그대로, 지워짐.
-     - **THEME_MANIFEST.json의 bgmaster 값:** 옛 값 → 새 값.
-     - **게임 쪽 테마 폴더의 커밋 안 된 변경.**
-   - 게임 폴더에 `THEME_MANIFEST.json`이 없으면 거부한다. 게임이 직접 만든 테마이기 때문이다. 다른 키를 쓰거나 게임 세션에 묻는다.
+     - **THEME_MANIFEST.json:** "같음"이면 게임 쪽에 바뀌는 것이 없다.
+   - 거부하는 경우(거부 이유가 함께 나온다):
+     - 게임 폴더에 `THEME_MANIFEST.json`이 없다. 게임이 직접 만든 테마다. 다른 키를 쓰거나 게임 세션에 묻는다.
+     - 게임 쪽 테마 폴더에 커밋 안 된 변경이 있다.
+     - 게임 쪽 테마 폴더가 지난 THEME_MANIFEST와 다르다. 게임에서 파일이나 `.meta`를 고친 것이다.
+     - 게임에 있는 테마의 커밋이 보내려는 커밋의 조상이 아니다. BGMaster가 뒤처졌거나 다른 갈래다.
+     - 이런 거부는 게임 세션과 사용자에게 알린다. 덮어쓸지는 게임 세션이 정한다.
 5. **게임 세션에 "진행"을 요청한다.** 보낼 것:
    - 테마
    - BGMaster 커밋
@@ -231,7 +239,7 @@ metadata:
 |---|---|
 | 완성되지 않은 테마의 게임 빌더를 만든다 | "확인" 1 |
 | BGMaster 장면의 모습만 바꾸고 게임에도 바뀌리라 여긴다 | `<테마>Game.cs`로 옮긴다 |
-| 커밋하지 않은 원본으로 export한다 | 먼저 커밋한다. 미리보기가 기록할 커밋을 보여 준다 |
+| 커밋 안 된 변경도 게임에 가리라 여긴다 | export는 커밋에서 읽는다. 먼저 커밋한다 |
 | 게임 저장소가 없는데 배포를 시도한다 | 방법 2로 커밋·푸시까지 하고 넘긴다 |
 | 게임 세션이 있는데 새로 또 띄운다 | 있는 세션과 일한다 |
 | dreamsquad에 파일을 쓰거나 git을 돌린다 | "진행"을 먼저 받는다. git은 게임 세션이 한다 |
@@ -239,6 +247,6 @@ metadata:
 | 본보기의 `GamePrefabGuid`를 그대로 쓴다 | 새 테마는 새 GUID |
 | `MapShots` 기준으로 연출을 만든다 | 테마 자기 샷을 고정한다 |
 | `AssetDatabase.SaveAssets()` | `SaveAssetIfDirty` |
-| `push --force`, 혼자 정한 `--overwrite-uncommitted` | 게임 세션에 묻는다 |
+| `push --force`, 혼자 정한 `--overwrite-uncommitted`·`--overwrite-game-edits`·`--allow-older` | 게임 세션에 묻는다 |
 | 맵이 쓰는 테마 키를 바꾼다 | 키는 그대로 둔다. 사용자에게 묻는다 |
 | Blender FBX 내보내기를 배포로 여긴다 | 그것은 `theme-production` 4단계다 |
