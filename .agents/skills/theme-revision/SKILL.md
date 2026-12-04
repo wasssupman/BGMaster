@@ -4,7 +4,7 @@ description: Use for ANY change to an existing BGMaster theme (StreetFestival, C
 metadata:
   domain: blender
   role: orchestrator
-  related-skills: theme-production, blender-director
+  related-skills: theme-production, theme-deploy, blender-director
 ---
 
 # Theme Revision
@@ -13,6 +13,8 @@ metadata:
 2. **Change** it in `Source/*.py` or the Unity builder config, not by hand in the scene.
 3. **After:** capture again with the same camera, a new file name.
 4. **Show the user** Before and After. The user decides whether it is done or what to polish next.
+   - If the theme is already in the game (`Assets/Art/<Theme>/Game/EXPORT.json` exists) and the user says it is done, ask: "게임에도 다시 배포할까요?"
+   - On yes, follow `theme-deploy`.
 5. **Log** in `ArtSource/<Theme>/PRODUCTION.md` under `## Log` (create a short brief from
    `../theme-production/references/brief-template.md` if the theme has none):
 

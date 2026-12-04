@@ -33,7 +33,9 @@ public static class ThemeStageKit
 
     // The maps' own camera shots (dreamsquad Assets/_Project/Runtime/Features/Map/Presentations/map_00{4,5}.asset,
     // cameraSettings; read 2026-12-03 from the working tree after the user moved both battle shots, base 385e0a27).
-    // The game owns these: when a planner changes a map camera, update them here and rebuild that map's theme.
+    // A hand copy, for checking how a theme reads in the game's current cameras. The game owns its cameras (user,
+    // 2026-12-03): a camera change never means rebuilding or re-exporting a theme. Each theme builder pins the shots
+    // it was authored against (SkyIslandGame.Shots, ApricotHarborPlazaGame.Map004Shots); see docs/theme-staging.md.
     static readonly Shot Placement = new("placement", 90f, 25f, 0f, .94f, .62f, .54f);
     static readonly Shot Result = new("result", 90f, 24f, 0f, .96f, .64f, .54f);
     public static readonly Dictionary<string, Shot[]> MapShots = new()

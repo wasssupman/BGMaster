@@ -93,19 +93,30 @@ BGMaster에서 만든 맵(테마)의 모든 콘텐츠를 게임(dreamsquad)으�
 
 ## 구현 상태 (2026-12-03)
 
-- **플랫폼 원본 0.1.1:** `Assets/Art/Themes/ThemeContent/`. 조율 세션의 0.1.0 검토를 반영했다.
+- **배포 절차:** `theme-deploy` 스킬(2026-12-04). 테마를 게임에 넣는 일과 공통 틀을 바꾸는 일 모두 이 스킬을 따른다.
+- **플랫폼 원본 0.1.2:** `Assets/Art/Themes/ThemeContent/`. 조율 세션의 0.1.0 검토를 반영했다.
   - 전역 값은 주인 하나만 쓴다.
   - Done 다음의 호출은 아무것도 하지 않는다.
   - 미리보기 자동 재생은 검사에서 오류로 잡는다.
 - **동기화:** `Tools/ThemeContent/sync_theme_content.py manifest | check | push --game <게임 루트>`
+  - `check`는 게임 사본이 낡기만 했을 때도 0으로 끝난다. 버전 줄의 "push needed"를 본다.
 - **제작 도구:** `Assets/Art/Themes/Editor/ThemeStageKit.cs`(게임 카메라 계산을 옮김, 출처는 파일 머리에)
 - **테마별 게임용 빌드:** `Assets/Art/<테마>/Editor/<테마>Game.cs` → `Assets/Art/<테마>/Game/`(프리팹, Timeline, 재질, 메시, `EXPORT.json`)
-- **내보내기:** `Tools/ThemeExport/export_game_theme.py <테마> --game <게임 루트>`
+- **내보내기:** `Tools/ThemeExport/export_game_theme.py <테마> --game <게임 루트> [--dry-run]`
   - 게임 쪽 경로는 `Tools/ThemeExport/game_layout.json` 한 곳에만 둔다.
   - 게임의 ThemeContent가 같은 버전일 때만 내보낸다. git은 돌리지 않는다.
-- **하늘섬:** `SkyIslandGame`이 끝까지 통과했다(검사 통과, 빈 화면 0).
-  - 게임 카메라에서 다리 등장이 거의 보이지 않는 문제가 있어, 사용자 결정을 기다린다.
-- **게임 쪽(조율 세션):** MapTheme 이동, 카운트다운 연결, 고정 그림자 행렬 기억. audio 세션이 끝난 뒤에 한다.
+  - 다음 경우에는 거부한다(2026-12-04 추가):
+    - 게임 폴더에 `THEME_MANIFEST.json`이 없다. 게임이 직접 만든 테마이기 때문이다.
+    - 게임 쪽 테마 폴더에 커밋 안 된 변경이 있다. 조율 세션이 정하면 `--overwrite-uncommitted`로 덮어쓴다.
+  - `--dry-run`은 새로 생길·바뀔·그대로인·지워질 파일과, 기록할 BGMaster 커밋을 보여 준다.
+  - "+ uncommitted changes" 표시는 다음 중 하나라도 커밋되지 않았으면 붙는다:
+    - 테마 폴더
+    - export 원본
+    - 그 테마가 쓰는 플랫폼 파일
+    - `Assets/Art/Themes`
+- **들어간 테마(2026-12-03):** 하늘섬(map_005, BGMaster 93134fa), 항구 광장(map_004, 353c627). 둘 다 플랫폼 0.1.2이고 dreamsquad origin/master에 있다.
+  - 하늘섬의 다리 등장은 게임 카메라에서 잘 보이지 않았다. 그래서 보드 둘레에 내려앉는 돌 8개를 더했다.
+- **게임 쪽(조율 세션):** MapTheme 이동, 카운트다운 연결(`IMapThemeStaging`), 고정 그림자 행렬 기억을 마쳤다.
 
 ## 버전 올리기 (공통 틀)
 
@@ -119,15 +130,30 @@ BGMaster에서 만든 맵(테마)의 모든 콘텐츠를 게임(dreamsquad)으�
 3. **테마:** 플랫폼을 바꾼 뒤 필요한 테마를 다시 export한다.
    - export는 게임의 ThemeContent가 BGMaster와 다르면 거부한다. 셰이더 속성이나 직렬화 필드가 바뀌었을 때만 재export가 필요하다.
 
-## 결정적 export (2026-12-03 검토, 할 일)
+## 결정적 export (2026-12-03, 52925f9에서 마침)
 
-통째 교체(`Theme/<키>/`)가 git diff에서 바뀐 파일만 보이려면 같은 입력에서 같은 바이트가 나와야 한다. 지금 같지 않은 것은 셋이다.
+통째 교체(`Theme/<키>/`)가 git diff에서 바뀐 파일만 보이려면 같은 입력에서 같은 바이트가 나와야 한다. 같지 않던 것은 셋이었고, 모두 고쳤다.
 
-- **FBX:** Blender 내보내기의 `CreationTimeStamp`, `CreationTime`, `FileId`(같은 메시인데 99바이트 차이). 고정값으로 내보낸다.
-- **프리팹:** 빌드마다 새로 조립해 오브젝트 fileID가 무작위로 바뀐다. 기존 프리팹을 열어 경로가 같은 오브젝트는 그대로 두고 바뀐 것만 고친다.
-- **Timeline(.playable):** 트랙을 지우고 다시 만들어 하위 에셋 ID가 바뀐다. 트랙을 이름으로 다시 쓴다.
+- **FBX:** Blender 내보내기의 `CreationTimeStamp`, `CreationTime`, `FileId`가 매번 달랐다(같은 메시인데 99바이트 차이). 고정값으로도 같아지지 않아서, 메시 내용 서명이 바뀐 것만 복사한다.
+- **프리팹:** 빌드마다 새로 조립해 오브젝트 fileID가 무작위로 바뀌었다. 지금은 기존 프리팹을 열어 경로가 같은 오브젝트는 그대로 두고 바뀐 것만 고친다(`SavePrefabStable`).
+- **Timeline(.playable):** 트랙을 지우고 다시 만들어 하위 에셋 ID가 바뀌었다. 지금은 트랙을 이름으로 다시 쓴다.
 
 THEME_MANIFEST의 BGMaster 커밋 기록은 해시 목록과 따로 본다. 게임이 THEME_MANIFEST 해시를 검사하려면 테마 폴더도 LF로 고정해야 한다.
+
+## 텍스처 플랫폼 설정 (2026-12-04 사용자 결정)
+
+- 텍스처의 플랫폼별 압축과 최대 크기는 게임이 정한다.
+  - 게임은 테마 폴더(`Theme/<키>/`) 기준의 가져오기 규칙(AssetPostprocessor나 Preset)으로 기기별 값을 정한다.
+  - 테마 폴더의 파일과 `.meta`는 고치지 않는다.
+- BGMaster는 원본 품질만 정한다. 기본 플랫폼의 최대 크기가 그것이다. 예: 하늘섬 바닥 4096.
+  - Android·iOS 설정은 두지 않는다.
+- 게임 쪽 규칙을 어떻게 만들지는 조율 세션이 정한다. 단, 그 규칙이 `.meta`를 다시 쓰면 다음 export가 덮어쓰므로, `.meta`를 바꾸지 않는 방식이어야 한다.
+
+## 정밀도는 게임 샷 안에 (2026-12-04 사용자 동의)
+
+- 게임 샷(배치·전투·결과)이 보는 땅은 세계의 일부다. 예: map_005 전투 샷 16:9는 약 30×24 m를 본다.
+- 샷이 보는 곳은 정밀하게 만든다. 그 밖은 실루엣과 색 덩어리만 둔다.
+- 세계는 그대로 100 × 100 m로 끊김 없이 짓는다.
 
 ## 맵 카메라 (2026-12-03 사용자 결정)
 
@@ -135,5 +161,5 @@ THEME_MANIFEST의 BGMaster 커밋 기록은 해시 목록과 따로 본다. 게�
   - 연출 위치를 바꾸라는 요청이 따로 오면 그때 고친다.
 - 각 테마 빌더는 그 테마를 만들 때 기준으로 삼은 샷을 자기 코드에 고정한다. 하늘 맞춤, 연출 경로 선택, 캡처에 이 값을 쓴다.
   - 하늘섬: `SkyIslandGame.Shots`(map_005의 원래 값)
-- `ThemeStageKit.MapShots["map_00x"]`는 게임 카메라 값을 따라가는 사본이다. 지금 게임 카메라에서 어떻게 보이는지 확인하는 데만 쓴다.
+- `ThemeStageKit.MapShots["map_00x"]`는 게임 카메라 값을 손으로 옮겨 둔 사본이다. 지금 게임 카메라에서 어떻게 보이는지 확인하는 데만 쓴다.
   - 이 사본이 바뀌었다고 테마를 다시 빌드하거나 export하지 않는다.

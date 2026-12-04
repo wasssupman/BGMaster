@@ -4,7 +4,7 @@ description: Use to build a new BGMaster battle-backdrop theme after scene-refin
 metadata:
   domain: blender
   role: orchestrator
-  related-skills: scene-refine, theme-revision, blender-director, environment-artist, prop-artist, set-dressing, lighting, lookdev, uv-workflow, texture-workflow, camera-cinematography, animation, unity-export
+  related-skills: scene-refine, theme-revision, theme-deploy, blender-director, environment-artist, prop-artist, set-dressing, lighting, lookdev, uv-workflow, texture-workflow, camera-cinematography, animation, unity-export
 ---
 
 # Theme Production
@@ -22,6 +22,9 @@ The user judges by looking. Build the draft, show it, then polish on the user's 
 2. **Assets.** Load `environment-artist`, `prop-artist` (and `vehicle-artist`, `vegetation-artist` where they fit),
    `uv-workflow`, `texture-workflow`.
    - Model every kind in the place inventory that the cameras see, with strong, chunky silhouettes.
+   - 정밀도는 게임 샷 안에 씁니다(2026-12-04 사용자 동의).
+     - 대상 맵의 배치·전투·결과 샷(`ThemeStageKit.MapShots`, 맵이 없으면 21×12 기본 샷)이 보는 곳은 정밀하게 만듭니다.
+     - 그 밖은 실루엣과 색 덩어리로만 둡니다. 땅은 끊김 없이 이어집니다.
    - Meshes the entrance moves (doors, vehicles, gates) and the looping props are separate objects with their
      pivots where they move (hanging things at their hanging point).
    - UV-unwrap each asset and paint its own texture, up to 2048 px (one texture or a small atlas per asset or
@@ -47,6 +50,8 @@ The user judges by looking. Build the draft, show it, then polish on the user's 
    video.
 5. **Show the draft to the user**: the captures and what is still rough. The user decides what to polish.
 6. **Polish** what the user asks, recapture, show again. Repeat until the user says it is done.
+7. **Offer the deploy.** When the user says it is done, ask: "게임(dreamsquad)에 배포할까요? 대상 맵: <map or 미정>".
+   - On yes, follow `theme-deploy`.
 
 ## Record (in `ArtSource/<Theme>/PRODUCTION.md`, `## Log`)
 
