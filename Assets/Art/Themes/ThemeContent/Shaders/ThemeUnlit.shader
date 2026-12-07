@@ -1,6 +1,6 @@
-Shader "BGMaster/Theme Unlit 2D"
+Shader "BGMaster/Theme Unlit"
 {
-    // Shared unlit for the BGMaster themes on the map's URP 2D Renderer: painted skies, horizon planes, glow cores.
+    // Shared unlit for the BGMaster themes on the game's map: painted skies, horizon planes, glow cores.
     // _Pulse breathes the object's scale about its pivot and its brightness (a theme carries no scripts).
     Properties
     {
@@ -44,15 +44,6 @@ Shader "BGMaster/Theme Unlit 2D"
             return half4(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb * _BaseColor.rgb * i.glow, 1);
         }
         ENDHLSL
-        Pass
-        {
-            Name "ThemeUnlit2D"
-            Tags { "LightMode"="Universal2D" }
-            HLSLPROGRAM
-            #pragma vertex Vert
-            #pragma fragment Frag
-            ENDHLSL
-        }
         Pass
         {
             Name "ThemeUnlitForward"

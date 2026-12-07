@@ -17,6 +17,11 @@
             "path": "ApricotHarborPlazaLife.playable"
         },
         {
+            "source": "Assets/Art/ApricotHarborPlaza/Game/ApricotHarborPlazaPost.asset",
+            "role": "art",
+            "path": "ApricotHarborPlazaPost.asset"
+        },
+        {
             "source": "Assets/Art/ApricotHarborPlaza/Game/Materials/ApricotHarborPlazaColors.mat",
             "role": "art",
             "path": "Materials/ApricotHarborPlazaColors.mat"
@@ -110,7 +115,7 @@
     "platform": [
         "Assets/Art/Themes/ThemeContent/Runtime/MapTheme.cs",
         "Assets/Art/Themes/ThemeContent/Runtime/ThemeStage.cs",
-        "Assets/Art/Themes/ThemeContent/Shaders/ThemeCel2D.shader",
-        "Assets/Art/Themes/ThemeContent/Shaders/ThemeUnlit2D.shader"
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeCel.shader",
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeUnlit.shader"
     ]
 }

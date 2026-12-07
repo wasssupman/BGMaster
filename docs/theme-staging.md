@@ -10,13 +10,17 @@ BGMaster에서 만든 맵(테마)의 모든 콘텐츠를 게임(dreamsquad)으�
   담아서 보내야한다" (2026-12-03)
 - "조율 세션 제안 설계를 격리 에이전트에게 검토시키고 문제없으면 확정해" (2026-12-03)
   - 검토 판정은 "수정 후 승인"이었다. 아래가 수정을 반영한 판이다.
+- 게임은 URP Universal(3D) 렌더러로 바뀌었다(dreamsquad `92912610`, 2026-12-07). 사용자 결정(2026-12-07):
+  - "더이상 urp2d에서 잘보이기 위한 내용이 없어야함". 2D 렌더러를 위해 넣은 것(가짜 해, 높이맵 바닥 그림자, `Far` 셰이더, 재질 속 대비, `Universal2D` 패스, 이름의 "2D")을 모두 걷어낸다.
+  - 해, 그림자, 후처리는 테마가 가진다. 테마 프리팹에 Directional Light와 Volume을 넣고, 셰이더는 URP의 해와 실시간 그림자를 쓴다.
+  - BGMaster만 먼저 바꾸고, 게임이 맞출 때까지 보내지 않는다("2로하고"). 외곽선 껍질은 남긴다("외곽선 남겨").
 
 ## 세 층
 
 | 층 | 내용 | 소유 |
 |---|---|---|
-| 게임 계약 | 카운트다운 시각을 테마에 넘기는 연결, 고정 그림자 | dreamsquad |
-| 테마 플랫폼 | 공통 런타임과 공용 2D 셰이더 | 원본은 BGMaster 하나. dreamsquad는 해시 고정 사본 |
+| 게임 계약 | 카운트다운 시각을 테마에 넘기는 연결 | dreamsquad |
+| 테마 플랫폼 | 공통 런타임과 공용 셰이더 | 원본은 BGMaster 하나. dreamsquad는 해시 고정 사본 |
 | 맵 콘텐츠 | 메시, 텍스처, 재질, 프리팹, Timeline(.playable), 설정값. 코드는 없다 | BGMaster |
 
 ### 테마 플랫폼 (`Somnia.Features.Map.ThemeContent`)
@@ -42,7 +46,13 @@ BGMaster에서 만든 맵(테마)의 모든 콘텐츠를 게임(dreamsquad)으�
 - **`ThemeMotion`:** 셰이더로 못 하는 반복 움직임만 맡는다(회전, 흔들기, 미끄러지기, 깜빡임, 지나가기 등).
   - 동작 종류는 정해 둔다. 새 종류는 플랫폼 버전이 올라갈 때만 늘어난다.
   - 등장 Timeline이 움직이는 오브젝트와 같은 Transform에 붙이지 않는다. 위의 앵커에 붙인다.
-- **공용 2D 셰이더:** `Theme Cel 2D`, `Theme Cel 2D Far`, `Theme Unlit 2D`. 원본은 하나다.
+- **공용 셰이더:** `Theme Cel`과 `Theme Unlit`. BGMaster 장면과 게임이 같은 `Theme Cel`을 쓴다. 원본은 하나다.
+  - 해는 테마 프리팹의 Directional Light다. 가장 밝은 것이 메인 라이트가 되어 띠와 실시간 그림자를 만든다. 맵에는 자기 라이트가 없다.
+  - 그림자 바이어스는 테마의 해가 직접 가진다(`ThemeStageKit.Sun`). 게임 파이프라인 값을 따르지 않는다.
+  - 후처리는 테마 프리팹의 전역 Volume이다. 프로필은 테마의 `Game/` 안에 있다. BGMaster 장면이 그려지는 그대로, BGMaster 파이프라인 후처리(톤매핑, 블룸, 비네트) 위에 장면 Volume을 얹어 만든다(`ThemeStageKit.PostFrom`).
+  - 보조광과 점광도 장면에 있는 그대로 테마 프리팹에 넣는다(사용자 2026-12-07 "ㄱㄱ"). BGMaster 장면의 등장 연출에만 쓰는 라이트(하늘섬의 다리 착지 빛)는 넣지 않는다. 게임용 등장은 따로 만든다.
+  - 외곽선 껍질은 깊이 프라이밍이 꺼져 있어야 보인다(켜면 불투명 단계가 깊이 같음 검사로 바뀌어 껍질이 사라진다). 게임 렌더러는 지금 꺼져 있다.
+  - 게임용으로 더한 것은 기본값이 꺼짐이다. 떠다님(`_Bob`, `_LoopAfterEntrance`)과 외곽선 껍질(`_InkWidth`, `_InkColor`)이다. 그래서 BGMaster 장면은 전과 같다.
   - 반복 움직임(흔들림, 떠다님, 맥동)은 셰이더가 우선 맡는다.
   - 떠다님의 위상은 정점 데이터에서 얻는다. 지금은 위치에서 얻어서, 움직이는 물체가 떨린다.
   - "등장이 끝난 뒤 시작"은 전역 값 `_ThemeStageSettledTime`으로 맞춘다.
@@ -51,18 +61,18 @@ BGMaster에서 만든 맵(테마)의 모든 콘텐츠를 게임(dreamsquad)으�
   - `playOnAwake`는 꺼져 있다.
   - 테마 루트에는 Animator를 두지 않는다. 루트 Transform은 게임 소유다.
   - 빌보드 루트와 그 조상은 회전시키지 않는다.
-  - 3D `Light`는 두지 않는다. 2D 렌더러에서는 아무 일도 하지 않는다.
+  - `Theme Cel`을 쓰는 테마는 Directional Light(해)를 가져야 한다. 그림자를 드리우는 Directional Light가 둘 이상이면 경고한다(메인 라이트 것만 그려진다). 보조광은 그림자 없이 둔다.
+  - 외곽선이 없는데(`_InkWidth` 0) 외곽선 단계(`SRPDefaultUnlit`)가 켜진 재질은 경고한다. 렌더러마다 빈 그리기가 하나 더 생긴다.
   - Cinemachine·Audio·Signal 트랙과 UnityEvent는 두지 않는다. 카메라는 게임이, 소리는 Core.Audio가 맡는다.
   - 파티클 Control 트랙은 시점 이동 비용을 계산해 둔다.
   - Timeline의 마지막 프레임이 저장 상태와 같아야 한다.
-  - 날아오는 물체처럼 크게 움직이는 것은 Cast Shadows를 끈다. 재질은 `Theme Cel 2D`를 그대로 써서 그림자는 받는다.
 
 ### 게임 계약 (dreamsquad, 조율 세션이 만든다)
 
 - **연결 위치:**
   - 연출 상태는 `MapVisualSession`이 가진다. `Candidate.Activate()` 뒤에 적용하고, 맵을 다시 게시하거나 되돌릴 때마다 다시 적용한다.
   - 호출하는 쪽은 `ServerGameplayMapCoordinator`(App/Orchestration, ITickable)다. 서버 시계로 남은 시간을 넘긴다.
-- **고정 그림자:** `MapGroundShadowMap`은 생성할 때(저장 자세) 그림자 드리우는 물체들의 행렬과 범위를 기억한다.
+- **고정 그림자(2D 렌더러 시절, 걷어낼 것):** `MapGroundShadowMap`은 생성할 때(저장 자세) 그림자 드리우는 물체들의 행렬과 범위를 기억한다. 테마가 실시간 그림자를 가지면 필요 없다.
   - GPU 컨텍스트를 잃어 다시 그릴 때 연출 중간 자세가 구워지지 않게 하기 위해서다.
 - **Timeline 사용 승인:** `docs/dependencies.md`에 "맵 테마 연출에 한해 승인"으로 기록한다. 이 승인이 나야 Timeline 에셋을 들여온다.
 - **검사:**
@@ -73,11 +83,12 @@ BGMaster에서 만든 맵(테마)의 모든 콘텐츠를 게임(dreamsquad)으�
 
 ### 맵 콘텐츠 (BGMaster)
 
-- **재질:** 게임에 가는 재질은 공용 2D 셰이더로 만든다. 3D용 `Theme Cel`은 컨셉 그림에만 쓴다.
+- **재질:** 게임에 가는 재질은 공용 셰이더(`Theme Cel`, `Theme Unlit`)로 만든다.
 - **연출을 만들 카메라:** 카운트다운 동안 실제로 켜져 있는 샷 기준으로 만든다.
   - 일반전의 카운트다운은 배치 샷이다(map_005는 위에서 보는 90°). 전투 샷(55°)으로는 시작할 때 넘어간다.
   - 두 샷 모두에서 읽히게 만들고, 미리보기도 맵의 실제 샷으로 본다.
-- **BGMaster 미리보기:** 2D 렌더러, 고정 그림자, 맵 카메라 샷으로 게임 화면과 같게 본다.
+- **BGMaster 미리보기:** 게임의 URP 설정 사본(`Assets/Settings/GameMirror`, `Tools/ThemeExport/mirror_game_render.py`)으로, 후처리를 켜고 맵 카메라 샷으로 찍는다(`ThemeStageKit.GameRendering`).
+  - BGMaster 장면의 설정(Forward+, SSAO, 그림자 4단, 파이프라인 후처리)은 게임에 없다.
 - **저장과 내보내기:**
   - 프리팹은 등장이 끝난 상태로 저장한다.
   - 프리팹, .playable, 에셋은 항상 함께 내보낸다. 트랙을 지우고 다시 만들면 fileID가 바뀌어 바인딩이 끊기기 때문이다.
@@ -87,7 +98,7 @@ BGMaster에서 만든 맵(테마)의 모든 콘텐츠를 게임(dreamsquad)으�
 ## 순서
 
 1. dreamsquad: Timeline 승인 기록(사용자). `MapTheme`를 플랫폼 asmdef로 옮김. 게임 계약과 그림자 수정(조율 세션).
-2. BGMaster: 플랫폼 원본(`ThemeStage`, `ThemeMotion`, `ThemeContentRules`, 셰이더 통합), 제작·캡처·내보내기 도구, 2D 미리보기.
+2. BGMaster: 플랫폼 원본(`ThemeStage`, `ThemeMotion`, `ThemeContentRules`, 셰이더 통합), 제작·캡처·내보내기 도구, 맵 미리보기.
 3. 하늘섬 하나로 끝까지 통과시킨다. BGMaster에서 만들고 내보내면 게임이 그대로 임포트하고, 카운트다운 때 다리 돌판이 날아와야 한다.
 4. 나머지 테마의 연출을 같은 틀로 옮긴다. 대상은 ModernCity, Subway, Steampunk, 축제, 항구다.
 
@@ -119,6 +130,20 @@ BGMaster에서 만든 맵(테마)의 모든 콘텐츠를 게임(dreamsquad)으�
 - **들어간 테마(2026-12-03):** 하늘섬(map_005, BGMaster 93134fa), 항구 광장(map_004, 353c627). 둘 다 플랫폼 0.1.2이고 dreamsquad origin/master에 있다.
   - 하늘섬의 다리 등장은 게임 카메라에서 잘 보이지 않았다. 그래서 보드 둘레에 내려앉는 돌 8개를 더했다.
 - **게임 쪽(조율 세션):** MapTheme 이동, 카운트다운 연결(`IMapThemeStaging`), 고정 그림자 행렬 기억을 마쳤다.
+- **플랫폼 0.2.0(2026-12-07, BGMaster에만, 게임에 보내지 않음):** 2D 렌더러 잔재를 걷어냈다.
+  - 공용 셰이더는 `Theme Cel`(BGMaster 장면 셰이더를 옮김)과 `Theme Unlit`이다. `Theme Cel 2D`, `Theme Cel 2D Far`, `Theme Unlit 2D`는 없다.
+  - 하늘섬: 장면의 해, 보조광, 수정 점광 2개, 후처리(파이프라인 + 장면 Volume)를 프리팹에 넣었다.
+  - 항구 광장: 장면의 해와 BGMaster 파이프라인 후처리를 넣었다. 장면에 자기 Volume은 없다.
+  - **게임이 맞출 것**(조명 작업과 함께):
+    - 0.2.0을 받으면서 두 테마를 다시 받는다. 재질이 가리키는 셰이더가 바뀐다.
+    - `MapGroundShadowMap`과 그 검사를 걷어낸다(`MapThemeFillTests`의 바닥 그림자 검사). `MapThemeFillTests`가 `Shader.Find("BGMaster/Theme Cel 2D")`로 찾는 두 곳은 `BGMaster/Theme Cel`로 바꾼다(지금 그대로면 null로 재질을 만들다 실패한다).
+    - 게임이 직접 만든 `Map/Objects/Art/HeartBase/HeartBase.mat`가 `Theme Cel 2D`를 쓴다. 0.2.0을 받기 전에 `Theme Cel`(또는 게임 셰이더)로 옮긴다. 그대로 받으면 셰이더 파일이 지워져 자홍색으로 나온다.
+    - 테마를 바꿀 때 옛 테마와 새 테마가 잠깐 함께 있으면 해 둘, 전역 Volume 둘이 겹친다. 옛 테마를 먼저 끄거나 둘의 우선순위를 정한다.
+    - 테마의 전역 Volume은 후처리를 켠 다른 카메라(UI 등)에도 걸린다. 카메라의 Volume 레이어 마스크로 맵 카메라에만 걸리게 한다.
+    - 맵 카메라의 후처리를 켠다. 테마의 Volume이 그래야 보인다.
+    - 테마의 해가 게임 쪽 Lit 재질(유닛, 하트 등)도 비춘다. 게임 자체 라이트와 겹치지 않게 정한다.
+    - 실시간 그림자의 모바일 비용을 잰다(게임 후속 49).
+    - 레벨 디자이너 안내서와 테마 들여오기 안내서의 셰이더 설명을 고친다.
 
 ## 버전 올리기 (공통 틀)
 

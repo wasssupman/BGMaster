@@ -12,14 +12,9 @@
             "path": "Materials/M_SI_Cliff.mat"
         },
         {
-            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Cliff_Far.mat",
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Cliff_Bob.mat",
             "role": "art",
-            "path": "Materials/M_SI_Cliff_Far.mat"
-        },
-        {
-            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Cliff_FarBob.mat",
-            "role": "art",
-            "path": "Materials/M_SI_Cliff_FarBob.mat"
+            "path": "Materials/M_SI_Cliff_Bob.mat"
         },
         {
             "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_CloudFloor.mat",
@@ -32,14 +27,9 @@
             "path": "Materials/M_SI_Foliage.mat"
         },
         {
-            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Foliage_Far.mat",
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Foliage_Bob.mat",
             "role": "art",
-            "path": "Materials/M_SI_Foliage_Far.mat"
-        },
-        {
-            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Foliage_FarBob.mat",
-            "role": "art",
-            "path": "Materials/M_SI_Foliage_FarBob.mat"
+            "path": "Materials/M_SI_Foliage_Bob.mat"
         },
         {
             "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Glow.mat",
@@ -52,14 +42,9 @@
             "path": "Materials/M_SI_GrassTile.mat"
         },
         {
-            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_GrassTile_Far.mat",
+            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_GrassTile_Bob.mat",
             "role": "art",
-            "path": "Materials/M_SI_GrassTile_Far.mat"
-        },
-        {
-            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_GrassTile_FarBob.mat",
-            "role": "art",
-            "path": "Materials/M_SI_GrassTile_FarBob.mat"
+            "path": "Materials/M_SI_GrassTile_Bob.mat"
         },
         {
             "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Ground.mat",
@@ -120,11 +105,6 @@
             "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Tree_SmallBark.mat",
             "role": "art",
             "path": "Materials/M_SI_Tree_SmallBark.mat"
-        },
-        {
-            "source": "Assets/Art/SkyIsland/Game/Materials/M_SI_Tree_SmallBark_Far.mat",
-            "role": "art",
-            "path": "Materials/M_SI_Tree_SmallBark_Far.mat"
         },
         {
             "source": "Assets/Art/SkyIsland/Game/Meshes/SM_SI_Block_L.fbx",
@@ -277,14 +257,9 @@
             "path": "Meshes/SM_SI_Tree_Small.fbx"
         },
         {
-            "source": "Assets/Art/SkyIsland/Game/Meshes/TER_Island_Main_Cliff.asset",
+            "source": "Assets/Art/SkyIsland/Game/Meshes/TER_Island_Main.fbx",
             "role": "art",
-            "path": "Meshes/TER_Island_Main_Cliff.asset"
-        },
-        {
-            "source": "Assets/Art/SkyIsland/Game/Meshes/TER_Island_Main_Top.asset",
-            "role": "art",
-            "path": "Meshes/TER_Island_Main_Top.asset"
+            "path": "Meshes/TER_Island_Main.fbx"
         },
         {
             "source": "Assets/Art/SkyIsland/Game/Meshes/TER_Island_Neighbour.fbx",
@@ -305,6 +280,11 @@
             "source": "Assets/Art/SkyIsland/Game/SkyIslandEntrance.playable",
             "role": "art",
             "path": "SkyIslandEntrance.playable"
+        },
+        {
+            "source": "Assets/Art/SkyIsland/Game/SkyIslandPost.asset",
+            "role": "art",
+            "path": "SkyIslandPost.asset"
         },
         {
             "source": "Assets/Art/SkyIsland/Textures/T_SI_Bark.png",
@@ -380,8 +360,7 @@
     "platform": [
         "Assets/Art/Themes/ThemeContent/Runtime/MapTheme.cs",
         "Assets/Art/Themes/ThemeContent/Runtime/ThemeStage.cs",
-        "Assets/Art/Themes/ThemeContent/Shaders/ThemeCel2D.shader",
-        "Assets/Art/Themes/ThemeContent/Shaders/ThemeCel2DFar.shader",
-        "Assets/Art/Themes/ThemeContent/Shaders/ThemeUnlit2D.shader"
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeCel.shader",
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeUnlit.shader"
     ]
 }

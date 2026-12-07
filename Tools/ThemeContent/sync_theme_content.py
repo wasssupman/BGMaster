@@ -2,7 +2,7 @@
 """ThemeContent sync (BGMaster docs/theme-staging.md).
 
 The original of the map theme platform (Somnia.Features.Map.ThemeContent: MapTheme, ThemeStage, ThemeMotion,
-ThemeContentRules, the shared 2D shaders) lives in BGMaster at Assets/Art/Themes/ThemeContent. The game keeps a
+ThemeContentRules, the shared Theme Cel / Theme Unlit shaders) lives in BGMaster at Assets/Art/Themes/ThemeContent. The game keeps a
 hash-pinned copy (the folder is in Tools/ThemeExport/game_layout.json, "themeContent") and changes it only through
 this script.
 
@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "Assets" / "Art" / "Themes" / "ThemeContent"
-VERSION = "0.1.2"
+VERSION = "0.2.0"
 MANIFEST = "MANIFEST.json"
 SKIP = {".DS_Store"}
 
@@ -87,7 +87,8 @@ def check(dest, quiet=False):
             state = "원본이 더 새것: push 필요"
         elif ver(src["version"]) == ver(pinned["version"]):
             ok = False
-            state = "버전은 같은데 파일이 다름: 원본을 고치고 버전을 안 올림(VERSION을 올리세요)"
+            state = ("버전은 같은데 파일이 다름: 원본을 고치고 버전을 안 올렸거나(VERSION을 올리세요), "
+                     "게임 쪽이 사본과 MANIFEST를 함께 고쳤습니다(원본에 같은 변경을 넣고 VERSION을 올리세요)")
         else:
             ok = False
             state = "게임 사본이 이 원본보다 새것(BGMaster가 옛 브랜치?): push 금지"

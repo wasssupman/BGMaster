@@ -16,10 +16,12 @@ using UnityEngine.Timeline;
 
 // ApricotHarborPlaza (the 21 x 12 harbor square, ArtSource/ApricotHarbor/PRODUCTION.md; dreamsquad map_004) as the
 // game's map theme on the theme staging structure (docs/theme-staging.md), like SkyIslandGame. Everything the game
-// needs is built here from Assets/Scenes/ApricotHarborPlaza21x12.unity (HarborSquare21.Build):
-//  * meshes and textures copied into Game/ with their own stable GUIDs: the unoptimized harbor FBX (the 2D shaders have
+// needs is built here from Assets/Scenes/ApricotHarborPlaza21x12.unity, the harbor theme's own scene (user 2026-12-07):
+//  * meshes and textures copied into Game/ with their own stable GUIDs: the unoptimized harbor FBX (the theme shaders have
 //    no shared-vertex mode), the square, the horizon, and a bunting mesh with flutter weights in its vertex colours;
-//  * materials on the shared 2D shaders (ThemeContent/Shaders) with the harbor values that Dreamsquad showed on map_004
+//  * the scene's sun and BGMaster's pipeline post (a Volume) in the prefab: the map has no light or post of its own
+//    (user 2026-12-07);
+//  * materials on the shared shaders (ThemeContent/Shaders: Theme Cel, Theme Unlit) with the harbor values that Dreamsquad showed on map_004
 //    (ArtSource/ApricotHarbor/Source/dreamsquad_shared_shader.cs.txt), outline 2.15 ("외곽선 오케이");
 //  * the prefab: MapTheme (21 x 12, ground -0.19), the square turned onto the board, ThemeStage with the countdown
 //    entrance, saved in the end pose;
@@ -57,7 +59,7 @@ public static class ApricotHarborPlazaGame
     // Addressables entry and map_004 hold
     const string GamePrefabGuid = "f0cb9ca51351b417d95b4a2d4a5e858c";
     const float GroundY = -.19f;
-    const float Lift = .025f;                                   // HarborSquare21.Lift: the paving top above the scene's y 0
+    const float Lift = .025f;                                   // the paving top above the scene's y 0
     static readonly Vector3 BoardCenter = new(10f, 0f, 5.5f);
     static readonly string[] Roots = { "SummerHorizon", "Harbor life", "Station street and clocktower",
         "Canal and landings", "Cafe lane", "Market lane", "Promenade", "Battle Plaza 21 x 12" };
@@ -172,13 +174,14 @@ public static class ApricotHarborPlazaGame
         var m = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (!m) { m = new Material(shader); AssetDatabase.CreateAsset(m, path); }
         m.shader = shader;
+        ThemeStageKit.OnlyShaderProperties(m);   // no values left from earlier shaders
         return m;
     }
 
     static Dictionary<string, Material> Materials()
     {
-        var cel = AssetDatabase.LoadAssetAtPath<Shader>($"{Shaders}/ThemeCel2D.shader");
-        var unlit = AssetDatabase.LoadAssetAtPath<Shader>($"{Shaders}/ThemeUnlit2D.shader");
+        var cel = AssetDatabase.LoadAssetAtPath<Shader>($"{Shaders}/ThemeCel.shader");
+        var unlit = AssetDatabase.LoadAssetAtPath<Shader>($"{Shaders}/ThemeUnlit.shader");
         if (!cel || !unlit) throw new InvalidOperationException("ThemeContent shaders missing");
         var oldColors = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/ApricotHarbor/HarborColors.mat");
         var oldHorizon = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/ApricotHarbor/SummerHorizon.mat");
@@ -204,6 +207,7 @@ public static class ApricotHarborPlazaGame
             m.SetColor("_WaterColor", new Color(.57f, .90f, .85f, 1f).gamma);
             m.SetFloat("_Saturation", 1.15f);
             m.SetFloat("_KeyResponse", 0f);
+            m.SetFloat("_LanternGain", 0f);   // no point-light pools, as Harbor Cel (FestivalEditorBridge.HarborThemeCelValues)
             m.SetVector("_Bands", new Vector4(.16f, .18f, .54f, .565f));
             m.SetFloat("_PaletteCells", 0f);
             m.SetFloat("_FacetMode", 2f);
@@ -255,8 +259,6 @@ public static class ApricotHarborPlazaGame
 
     // ------------------------------------------------------------------ assembly
     static string PathOf(Transform t) => t.parent ? PathOf(t.parent) + "/" + t.name : t.name;
-    static bool Under(Transform t, string name) { for (; t; t = t.parent) if (t.name == name) return true; return false; }
-    static readonly string[] Moving = { "Lateen sail", "Harbor line 07", "Gulls over the canal", "Crossing beacons" };
 
     static GameObject Assemble(UnityEngine.SceneManagement.Scene scene, Dictionary<string, Material> mats, out Transform content)
     {
@@ -292,6 +294,14 @@ public static class ApricotHarborPlazaGame
         for (int pass = 0; pass < 4; pass++)
             foreach (var c in content.GetComponentsInChildren<Component>(true))
                 if (!(c is Transform || c is MeshFilter || c is MeshRenderer)) UnityEngine.Object.DestroyImmediate(c);
+        // the scene's sun: the map has no light of its own (user 2026-12-07). The harbor materials ignore its colour and
+        // intensity (_KeyResponse 0, as Harbor Cel); its direction and shadows count
+        var sceneSun = RenderSettings.sun ? RenderSettings.sun
+            : UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None).FirstOrDefault(l => l.type == LightType.Directional)
+              ?? throw new InvalidOperationException("the source scene has no sun");
+        ThemeStageKit.Sun(content, sceneSun.name, sceneSun.transform.rotation, sceneSun.color, sceneSun.intensity, sceneSun.shadows);
+        // the post the scene is drawn with: BGMaster's pipeline profile (the scene has no Volume of its own)
+        ThemeStageKit.Post(content, "Post", $"{Game}/{Theme}Post.asset", p => ThemeStageKit.PostFrom(p, ThemeStageKit.AuthoringPipelinePost));
 
         Mesh buntingMesh = null;
         var problems = new StringBuilder();
@@ -329,9 +339,7 @@ public static class ApricotHarborPlazaGame
                 else list[i] = mats[key];
             }
             mr.sharedMaterials = list;
-            // what travels casts nothing into the game's static ground shadows (they keep the saved pose): the arriving
-            // boat, the tram, the gulls, the lamps
-            if (Moving.Any(name => Under(mr.transform, name))) mr.shadowCastingMode = ShadowCastingMode.Off;
+            // shadows as the scene casts them: real-time, so what travels (the boat, the tram, the gulls) casts too
             mr.receiveShadows = true;
             mr.sortingOrder = 0;                                                         // theme floor and backdrop: 0-999
             mr.lightProbeUsage = LightProbeUsage.Off;
@@ -569,6 +577,7 @@ public static class ApricotHarborPlazaGame
     public static void Capture(string frames = null)
     {
         string stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
+        using var gameRendering = ThemeStageKit.GameRendering();   // the game's URP settings, the theme's sun and post
         var scene = EditorSceneManager.NewPreviewScene();
         try
         {

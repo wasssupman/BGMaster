@@ -388,29 +388,187 @@ public static class ThemeStageKit
         return issues.ConvertAll(i => i.ToString());
     }
 
-    // ------------------------------------------------------------------ captures
-    public static void Render(Camera cam, string path, int width, int height, Color background)
+    // ------------------------------------------------------------------ the theme's light and post
+    // The map has no light or post of its own and the game draws with URP Universal (user 2026-12-07: the theme brings
+    // its sun, shadows and post; no 2D-renderer workarounds). Theme Cel takes its bands and cast shadows from the main
+    // light, the brightest Directional Light.
+
+    // shadow bias the theme scenes were authored with (BGMaster PC_RPAsset), so the shadows do not follow the game
+    // pipeline's bias
+    const float SunDepthBias = .1f, SunNormalBias = .5f;
+
+    /// <summary>The theme's sun below `parent`: `localRotation` in the parent's frame (the BGMaster scene's frame).</summary>
+    public static Light Sun(Transform parent, string name, Quaternion localRotation, Color color, float intensity, LightShadows shadows)
     {
-        var rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 4 };
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        go.transform.localRotation = localRotation;
+        var light = go.AddComponent<Light>();
+        light.type = LightType.Directional;
+        light.color = color;
+        light.intensity = intensity;
+        light.shadows = shadows;
+        light.shadowStrength = 1f;
+        light.shadowBias = SunDepthBias;
+        light.shadowNormalBias = SunNormalBias;
+        go.AddComponent<UniversalAdditionalLightData>().usePipelineSettings = false;   // the bias above, not the pipeline's
+        return light;
+    }
+
+    /// <summary>
+    /// The theme's post: a global Volume below `parent` whose profile is the asset at `profilePath` (in the theme's
+    /// Game folder). `fill` overrides what the theme uses; components are kept across rebuilds, so an unchanged build
+    /// saves the same bytes.
+    /// </summary>
+    public static Volume Post(Transform parent, string name, string profilePath, Action<VolumeProfile> fill)
+    {
+        var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(profilePath);
+        if (!profile)
+        {
+            profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(profile, profilePath);
+        }
+        fill(profile);
+        foreach (var c in profile.components)
+        {
+            if (!AssetDatabase.Contains(c)) AssetDatabase.AddObjectToAsset(c, profile);
+            EditorUtility.SetDirty(c);
+        }
+        EditorUtility.SetDirty(profile);
+        AssetDatabase.SaveAssetIfDirty(profile);
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        var volume = go.AddComponent<Volume>();
+        volume.isGlobal = true;
+        volume.sharedProfile = profile;
+        return volume;
+    }
+
+    /// <summary>
+    /// Drops the values a material keeps from shaders it used before (Unity keeps every saved property when the shader
+    /// changes), so a game material holds only what its shader reads. Call right after setting the shader.
+    /// </summary>
+    public static void OnlyShaderProperties(Material m)
+    {
+        var clean = new Material(m.shader) { name = m.name };
+        clean.CopyMatchingPropertiesFromMaterial(m);
+        clean.renderQueue = m.rawRenderQueue;
+        clean.enableInstancing = m.enableInstancing;
+        clean.globalIlluminationFlags = m.globalIlluminationFlags;
+        clean.doubleSidedGI = m.doubleSidedGI;
+        clean.shaderKeywords = m.shaderKeywords;
+        EditorUtility.CopySerialized(clean, m);
+        UnityEngine.Object.DestroyImmediate(clean);
+    }
+
+    /// <summary>
+    /// The post the BGMaster scenes are drawn with under their own Volume: the pipeline profile of BGMaster's
+    /// PC_RPAsset (neutral tonemapping, bloom, vignette). The game's pipeline has none, so a theme carries it.
+    /// </summary>
+    public static VolumeProfile AuthoringPipelinePost =>
+        AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Settings/PC_RPAsset.asset")?.volumeProfile
+        ?? throw new InvalidOperationException("BGMaster's PC_RPAsset has no volume profile");
+
+    /// <summary>
+    /// Fills `to` from `sources` in order, each overriding the ones before as the volume stack does (BGMaster's
+    /// pipeline profile first, then the scene's Volume): every overridden parameter is copied, the rest is left off.
+    /// Effects no source has are removed.
+    /// </summary>
+    public static void PostFrom(VolumeProfile to, params VolumeProfile[] sources)
+    {
+        var used = sources.SelectMany(s => s.components.Where(c => c && c.active)).ToList();
+        var types = new HashSet<Type>(used.Select(c => c.GetType()));
+        foreach (var c in to.components.ToList())
+            if (!c || !types.Contains(c.GetType()))
+            {
+                to.components.Remove(c);
+                if (c) UnityEngine.Object.DestroyImmediate(c, true);
+            }
+        foreach (var c in to.components)
+            foreach (var p in c.parameters) p.overrideState = false;
+        foreach (var sc in used)
+        {
+            var dc = to.components.FirstOrDefault(c => c.GetType() == sc.GetType()) ?? to.Add(sc.GetType(), false);
+            dc.active = true;
+            for (int i = 0; i < sc.parameters.Count; i++)
+                if (sc.parameters[i].overrideState)
+                {
+                    dc.parameters[i].SetValue(sc.parameters[i]);
+                    dc.parameters[i].overrideState = true;
+                }
+        }
+    }
+
+    // ------------------------------------------------------------------ captures
+    // Game captures render with the game's URP settings, not BGMaster's (Forward+, SSAO, four soft cascades, a pipeline
+    // post profile): Assets/Settings/GameMirror holds copies of the game's pipeline asset and renderer
+    // (Tools/ThemeExport/mirror_game_render.py). Dispose puts BGMaster's pipeline back.
+    public const string GameMirrorPipeline = "Assets/Settings/GameMirror/UniversalRP.asset";
+
+    public static IDisposable GameRendering()
+    {
+        var mirror = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>(GameMirrorPipeline)
+                     ?? throw new InvalidOperationException($"no copy of the game's render settings at {GameMirrorPipeline} (Tools/ThemeExport/mirror_game_render.py)");
+        var before = QualitySettings.renderPipeline;
+        QualitySettings.renderPipeline = mirror;
+        return new Restore(() => QualitySettings.renderPipeline = before);
+    }
+
+    sealed class Restore : IDisposable
+    {
+        Action undo;
+        public Restore(Action undo) { this.undo = undo; }
+        public void Dispose() { undo?.Invoke(); undo = null; }
+    }
+
+    static readonly HashSet<Camera> warmed = new();
+
+    // draws `cam` into a png, with its post (the theme's Volume) unless `post` is false
+    public static void Render(Camera cam, string path, int width, int height, Color background, bool post = true)
+    {
+        var data = cam.GetUniversalAdditionalCameraData();
+        data.renderPostProcessing = post;
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = background;
         cam.aspect = (float)width / height;
-        var prev = cam.targetTexture;
-        cam.targetTexture = rt;
-        var request = new UniversalRenderPipeline.SingleCameraRequest { destination = rt };
-        if (RenderPipeline.SupportsRenderRequest(cam, request)) RenderPipeline.SubmitRenderRequest(cam, request);
-        else cam.Render();
+        // the first frame of a new camera (or right after a pipeline switch) draws lit parts black and creates the
+        // pipeline: draw it once into a throwaway target
+        warmed.RemoveWhere(c => !c);   // capture cameras are destroyed with their preview scenes
+        if (warmed.Add(cam))
+        {
+            var warm = new RenderTexture(64, 64, 24);
+            Draw(cam, warm);
+            warm.Release();
+            UnityEngine.Object.DestroyImmediate(warm);
+        }
+        // a single-camera request skips URP's per-camera volume update, so the theme's Volume would not count
+        if (VolumeManager.instance.isInitialized)
+        {
+            VolumeManager.instance.ResetMainStack();
+            VolumeManager.instance.Update(cam.transform, data.volumeLayerMask);
+        }
+        var rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 4 };
+        Draw(cam, rt);
         var active = RenderTexture.active;
         RenderTexture.active = rt;
         var tex = new Texture2D(width, height, TextureFormat.RGB24, false);
         tex.ReadPixels(new Rect(0, 0, width, height), 0, 0);
         tex.Apply();
         RenderTexture.active = active;
-        cam.targetTexture = prev;
         Directory.CreateDirectory(Path.GetDirectoryName(path));
         File.WriteAllBytes(path, tex.EncodeToPNG());
         UnityEngine.Object.DestroyImmediate(tex);
         rt.Release();
         UnityEngine.Object.DestroyImmediate(rt);
+    }
+
+    static void Draw(Camera cam, RenderTexture rt)
+    {
+        var prev = cam.targetTexture;
+        cam.targetTexture = rt;
+        var request = new UniversalRenderPipeline.SingleCameraRequest { destination = rt };
+        if (RenderPipeline.SupportsRenderRequest(cam, request)) RenderPipeline.SubmitRenderRequest(cam, request);
+        else cam.Render();
+        cam.targetTexture = prev;
     }
 }

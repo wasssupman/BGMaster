@@ -12,6 +12,10 @@ Shader "BGMaster/Theme Cel"
     // tiles, glass stripes and canal glints (FestivalEditorBridge.HarborThemeCelValues).
     // Colour properties are sRGB in the material; the old shaders' constants were linear.
     // _ShadowStep and _PoolMerge are lighting options, off by default (= the look as it was).
+    // It is also the shader of the game's map themes (ThemeContent, the platform the game copies; user 2026-12-07: no
+    // 2D-renderer workarounds). The theme prefab brings its sun (a Directional Light) and post (a Volume); for the map
+    // it adds a floating bob (_Bob, _LoopAfterEntrance) and an inverted-hull outline (_InkWidth, _InkColor), both off
+    // by default, so the BGMaster scenes draw as before.
     Properties
     {
         [MainTexture] _BaseMap("Painted surfaces", 2D) = "white" {}
@@ -39,6 +43,10 @@ Shader "BGMaster/Theme Cel"
         _GlassRect("Glass uv rect: xMin, xMax, yMin, yMax", Vector) = (0.25,0.375,0.75,1)
         _GlassColor("Glass colour", Color) = (0.537,0.774,0.849,1)
         _WaterColor("Canal glint colour", Color) = (0.780,0.955,0.931,1)
+        _Bob("Floating bob: metres, period (s)", Vector) = (0,6,0,0)
+        [ToggleUI] _LoopAfterEntrance("Bob starts after the theme entrance", Float) = 0
+        _InkColor("Outline colour (inverted hull)", Color) = (0.12,0.10,0.22,1)
+        _InkWidth("Outline width (px at 1080 lines, 0 = none)", Range(0,6)) = 0
     }
     SubShader
     {
@@ -50,10 +58,10 @@ Shader "BGMaster/Theme Cel"
         SAMPLER(sampler_BaseMap);
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
-            half4 _Shade, _Mid, _Sun, _ShadeFloor, _Rim, _GlassColor, _WaterColor;
-            float4 _PaletteTile, _PaletteGrid, _GlassRect, _Bands, _Wind;
-            half _LanternGain, _Saturation, _KeyResponse, _ShadowStep, _PoolMerge;
-            float _SwayAmount, _FlutterAmount;
+            half4 _Shade, _Mid, _Sun, _ShadeFloor, _Rim, _GlassColor, _WaterColor, _InkColor;
+            float4 _PaletteTile, _PaletteGrid, _GlassRect, _Bands, _Wind, _Bob;
+            half _LanternGain, _Saturation, _KeyResponse, _ShadowStep, _PoolMerge, _LoopAfterEntrance;
+            float _SwayAmount, _FlutterAmount, _InkWidth;
             half _PaletteCells, _FacetMode, _Water, _Glass;
         CBUFFER_END
         ENDHLSL
@@ -81,11 +89,11 @@ Shader "BGMaster/Theme Cel"
             Varyings Vert(Attributes v)
             {
                 Varyings o;
-                o.positionWS = ThemeSway(TransformObjectToWorld(v.positionOS.xyz), v.color);
+                o.positionWS = ThemeMove(TransformObjectToWorld(v.positionOS.xyz), v.color);
                 o.positionCS = TransformWorldToHClip(o.positionWS);
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
                 o.uv = TRANSFORM_TEX(v.uv, _BaseMap);
-                o.positionOS = v.positionOS.xyz;   // unswayed: the painted texture rides with the part
+                o.positionOS = v.positionOS.xyz;   // unmoved: the painted texture rides with the part
                 o.smoothPart = v.color.a;
                 return o;
             }
@@ -184,6 +192,18 @@ Shader "BGMaster/Theme Cel"
                 color += albedo * pools * _LanternGain;
                 return half4(color,1);
             }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "ThemeInk"
+            Tags { "LightMode"="SRPDefaultUnlit" }
+            Cull Front
+            HLSLPROGRAM
+            #pragma vertex ThemeInkVert
+            #pragma fragment ThemeInkFrag
+            #include "ThemePasses.hlsl"
             ENDHLSL
         }
 

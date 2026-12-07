@@ -12,13 +12,17 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 // SkyIsland as the game's map theme (docs/theme-staging.md): BGMaster builds the finished dreamsquad theme prefab, and
 // the game imports it as it is. Everything the game needs is built here:
 //  * mobile meshes (ArtSource/SkyIsland/Export/Mobile, from Source/sky_mobile.py) copied to Game/Meshes with their own
-//    stable GUIDs; the ground split from its cliff; the ground plants merged into one mesh; a sky backdrop fitted to
+//    stable GUIDs; the ground plants merged into one mesh; a sky backdrop fitted to
 //    the map's battle shot and a cloud floor for the top-down shots;
-//  * materials on the shared 2D shaders (ThemeContent/Shaders) with the SkyIsland look values;
+//  * materials on the shared shaders (ThemeContent/Shaders: Theme Cel, Theme Unlit) with the SkyIsland look values;
+//  * the scene's light and post in the prefab, as the BGMaster scene has them: the key (hard shadows), the rim, the
+//    glow cores' point lights, and a Volume with BGMaster's pipeline post under the scene's (the map has no light or
+//    post of its own; user 2026-12-07);
 //  * the prefab: MapTheme (21 x 12, ground -0.19), the island turned onto the board (cell (0,0) at the origin, X+ right,
 //    Z+ up the screen), ThemeStage with the countdown entrance (the stone bridge flies in), saved in the end pose;
 //  * ThemeContentRules on the instance, captures through the map's camera shots, and Game/EXPORT.json (what goes where
@@ -68,6 +72,13 @@ public static class SkyIslandGame
         Directory.CreateDirectory(Mats);
         ImportMeshes();
         var mats = Materials();
+        // materials this build no longer makes (the Far variants of the 2D-renderer ground shadows)
+        var made = new HashSet<string>(mats.Values.Select(AssetDatabase.GetAssetPath));
+        foreach (var guid in AssetDatabase.FindAssets("t:Material", new[] { Mats }))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            if (!made.Contains(path)) AssetDatabase.DeleteAsset(path);
+        }
         var scene = EditorSceneManager.NewPreviewScene();
         try
         {
@@ -143,11 +154,11 @@ public static class SkyIslandGame
         ["PropSide"] = "PropSide", ["PropTop"] = "PropTop", ["SculptureA_Ring"] = "SculptureA_Ring", ["SculptureB_Cradle"] = "SculptureB_Cradle",
         ["OldTreeBark"] = "OldTreeBark", ["Tree_SmallBark"] = "Tree_SmallBark", ["Tree_RedBark"] = "Tree_RedBark",
     };
-    // variants: "" cel, Far (out of the ground shadows), FarBob (floating rocks), Slab (bridge slabs: bob once the entrance settled)
+    // variants: "" cel, Bob (floating rocks), Slab (bridge slabs: bob once the entrance settled)
     static readonly Dictionary<string, string[]> Variants = new()
     {
-        ["Cliff"] = new[] { "", "Far", "FarBob" }, ["GrassTile"] = new[] { "", "Far", "FarBob" }, ["Foliage"] = new[] { "", "Far", "FarBob" },
-        ["Tree_SmallBark"] = new[] { "", "Far" }, ["PropSide"] = new[] { "", "Slab" }, ["PropTop"] = new[] { "", "Slab" },
+        ["Cliff"] = new[] { "", "Bob" }, ["GrassTile"] = new[] { "", "Bob" }, ["Foliage"] = new[] { "", "Bob" },
+        ["PropSide"] = new[] { "", "Slab" }, ["PropTop"] = new[] { "", "Slab" },
     };
 
     static Material Mat(string name, Shader shader)
@@ -156,15 +167,15 @@ public static class SkyIslandGame
         var m = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (!m) { m = new Material(shader); AssetDatabase.CreateAsset(m, path); }
         m.shader = shader;
+        ThemeStageKit.OnlyShaderProperties(m);   // no values left from earlier shaders
         return m;
     }
 
     static Dictionary<string, Material> Materials()
     {
-        var cel = AssetDatabase.LoadAssetAtPath<Shader>($"{Shaders}/ThemeCel2D.shader");
-        var far = AssetDatabase.LoadAssetAtPath<Shader>($"{Shaders}/ThemeCel2DFar.shader");
-        var unlit = AssetDatabase.LoadAssetAtPath<Shader>($"{Shaders}/ThemeUnlit2D.shader");
-        if (!cel || !far || !unlit) throw new InvalidOperationException("ThemeContent shaders missing");
+        var cel = AssetDatabase.LoadAssetAtPath<Shader>($"{Shaders}/ThemeCel.shader");
+        var unlit = AssetDatabase.LoadAssetAtPath<Shader>($"{Shaders}/ThemeUnlit.shader");
+        if (!cel || !unlit) throw new InvalidOperationException("ThemeContent shaders missing");
         var result = new Dictionary<string, Material>();
         foreach (var kv in Tex)
         {
@@ -172,20 +183,16 @@ public static class SkyIslandGame
             foreach (var variant in variants)
             {
                 string name = "M_SI_" + kv.Key + (variant == "" ? "" : "_" + variant);
-                var m = Mat(name, variant.StartsWith("Far") ? far : cel);
+                var m = Mat(name, cel);
                 m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>($"{Art}/Textures/T_SI_{kv.Value}.png"));
-                // SkyIslandBuilder.Theme (polish 1), the sun turned into the board frame
+                // SkyIslandBuilder.Theme (polish 1); the light and the contrast come from the prefab's sun and Volume
                 m.SetColor("_Shade", new Color(.52f, .50f, .78f));
                 m.SetColor("_Mid", new Color(.68f, .64f, .74f));
                 m.SetColor("_Sun", Color.white);
                 m.SetColor("_ShadeFloor", new Color(.10f, .08f, .19f));
                 m.SetColor("_Rim", new Color(.11f, .08f, .05f));
                 m.SetVector("_Bands", new Vector4(.08f, .30f, .40f, .62f));
-                m.SetVector("_SunDir", new Vector4(-.45f, .86f, -.25f, 0f));
                 m.SetFloat("_KeyResponse", 1f);
-                m.SetFloat("_KeyLevel", 1.05f);
-                m.SetColor("_KeyColor", Color.white);
-                m.SetFloat("_Contrast", 1.06f);
                 m.SetVector("_Wind", new Vector4(-.94f, -.34f, 0f, 0f));
                 m.SetFloat("_PaletteCells", 0f);
                 m.SetFloat("_FacetMode", 0f);
@@ -198,7 +205,7 @@ public static class SkyIslandGame
                 m.SetFloat("_FlutterAmount", leaves ? .05f : 0f);
                 m.SetFloat("_InkWidth", leaves ? 0f : 2.6f);
                 m.SetShaderPassEnabled("SRPDefaultUnlit", !leaves);
-                m.SetVector("_Bob", variant == "FarBob" ? new Vector4(.3f, 6.5f, 0, 0) : variant == "Slab" ? new Vector4(.05f, 3.4f, 0, 0) : new Vector4(0, 6, 0, 0));
+                m.SetVector("_Bob", variant == "Bob" ? new Vector4(.3f, 6.5f, 0, 0) : variant == "Slab" ? new Vector4(.05f, 3.4f, 0, 0) : new Vector4(0, 6, 0, 0));
                 m.SetFloat("_LoopAfterEntrance", variant == "Slab" ? 1f : 0f);
                 EditorUtility.SetDirty(m);
                 AssetDatabase.SaveAssetIfDirty(m);
@@ -231,38 +238,6 @@ public static class SkyIslandGame
         AssetDatabase.CreateAsset(mesh, path);
         AssetDatabase.SaveAssetIfDirty(mesh);
         return mesh;
-    }
-
-    static Mesh Extract(Mesh src, int[] subs, string name)
-    {
-        var v = new List<Vector3>(); src.GetVertices(v);
-        var n = new List<Vector3>(); src.GetNormals(n);
-        var uv = new List<Vector2>(); src.GetUVs(0, uv);
-        var c = new List<Color>(); src.GetColors(c);
-        var map = new Dictionary<int, int>();
-        var ov = new List<Vector3>(); var on = new List<Vector3>(); var ouv = new List<Vector2>(); var oc = new List<Color>();
-        var outSubs = new List<int[]>();
-        foreach (int s in subs)
-        {
-            var idx = src.GetIndices(s);
-            var o = new int[idx.Length];
-            for (int k = 0; k < idx.Length; k++)
-            {
-                if (!map.TryGetValue(idx[k], out int nu))
-                {
-                    nu = ov.Count; map[idx[k]] = nu;
-                    ov.Add(v[idx[k]]); if (n.Count > 0) on.Add(n[idx[k]]); if (uv.Count > 0) ouv.Add(uv[idx[k]]); if (c.Count > 0) oc.Add(c[idx[k]]);
-                }
-                o[k] = nu;
-            }
-            outSubs.Add(o);
-        }
-        var mesh = new Mesh { name = name, indexFormat = ov.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
-        mesh.SetVertices(ov); if (on.Count > 0) mesh.SetNormals(on); if (ouv.Count > 0) mesh.SetUVs(0, ouv); if (oc.Count > 0) mesh.SetColors(oc);
-        mesh.subMeshCount = outSubs.Count;
-        for (int s = 0; s < outSubs.Count; s++) mesh.SetTriangles(outSubs[s], s);
-        mesh.RecalculateBounds();
-        return SaveMesh(mesh);
     }
 
     static void Setup(GameObject go, Dictionary<string, Material> mats, string variant, bool cast)
@@ -306,6 +281,14 @@ public static class SkyIslandGame
         world.SetParent(root.transform, false);
         world.localPosition = BoardCenter + Vector3.up * GroundY;
         world.localRotation = Quaternion.Euler(0, 180, 0);
+        // the scene's lights and post (ThemeSceneBuilder: key, rim, Volume; SkyIslandBuilder sets the key's shadows hard)
+        var t = SkyIslandBuilder.Theme;
+        ThemeStageKit.Sun(world, t.KeyLightName, Quaternion.LookRotation(t.KeyDirection.normalized, Vector3.up), t.KeyColor, t.KeyIntensity, LightShadows.Hard);
+        if (t.Rim)
+            ThemeStageKit.Sun(world, "Rim Light", Quaternion.LookRotation(t.RimDirection.normalized, Vector3.up), t.RimColor, t.RimIntensity, LightShadows.None);
+        var sceneVolume = AssetDatabase.LoadAssetAtPath<VolumeProfile>($"{Art}/{t.VolumeAsset}.asset")
+                          ?? throw new InvalidOperationException("missing the scene's volume profile " + t.VolumeAsset);
+        ThemeStageKit.Post(world, t.PostName, $"{Game}/SkyIslandPost.asset", p => ThemeStageKit.PostFrom(p, ThemeStageKit.AuthoringPipelinePost, sceneVolume));
         var groups = new Dictionary<string, Transform>();
         Transform Group(string z)
         {
@@ -321,44 +304,16 @@ public static class SkyIslandGame
             var model = AssetDatabase.LoadAssetAtPath<GameObject>($"{Meshes}/{e.prefab}.fbx")
                         ?? throw new InvalidOperationException("missing game mesh " + e.prefab);
             var pos = new Vector3(e.position[0], e.position[1], e.position[2]);
-            if (e.name == "TER_Island_Main")
-            {
-                var holder = new GameObject(e.name).transform;
-                holder.SetParent(Group(e.zone), false);
-                holder.localPosition = pos; holder.localRotation = Quaternion.Euler(0, e.yaw, 0); holder.localScale = Vector3.one * e.scale;
-                foreach (var mf in model.GetComponentsInChildren<MeshFilter>(true))
-                {
-                    var src = mf.GetComponent<MeshRenderer>().sharedMaterials;
-                    var top = new List<int>(); var cliff = new List<int>();
-                    for (int s = 0; s < mf.sharedMesh.subMeshCount; s++) (src[s] && src[s].name == "M_SI_Cliff" ? cliff : top).Add(s);
-                    foreach (var (suffix, subs, far) in new[] { ("_Top", top, false), ("_Cliff", cliff, true) })
-                    {
-                        if (subs.Count == 0) continue;
-                        var mesh = Extract(mf.sharedMesh, subs.ToArray(), e.name + suffix);
-                        var go = new GameObject(e.name + suffix, typeof(MeshFilter), typeof(MeshRenderer));
-                        go.transform.SetParent(holder, false);
-                        go.transform.localPosition = model.transform.InverseTransformPoint(mf.transform.position);
-                        go.transform.localRotation = Quaternion.Inverse(model.transform.rotation) * mf.transform.rotation;
-                        go.transform.localScale = mf.transform.lossyScale;
-                        go.GetComponent<MeshFilter>().sharedMesh = mesh;
-                        go.GetComponent<MeshRenderer>().sharedMaterials = subs.Select(s => src[s]).ToArray();
-                        Setup(go, mats, far ? "Far" : "", false);   // the ground receives; casting it would only widen the height range
-                    }
-                }
-                continue;
-            }
             var inst = (GameObject)PrefabUtility.InstantiatePrefab(model, scene);
             inst.transform.SetParent(Group(e.zone), false);
             inst.name = e.name;
             inst.transform.localPosition = pos;
             inst.transform.localRotation = Quaternion.Euler(0, e.yaw, 0);
             inst.transform.localScale = Vector3.one * e.scale;
-            bool islet = e.name == "TER_Island_Neighbour" || e.name.StartsWith("PRP_Islet");
             bool rock = e.name.StartsWith("SKY_FloatRock_");
             bool slab = e.name.StartsWith("HERO_BridgeSlab_");
-            string variant = rock ? "FarBob" : islet ? "Far" : slab ? "Slab" : "";
-            // moving parts (the entrance's slabs) and far parts cast nothing into the static ground shadows
-            Setup(inst, mats, variant, !(rock || islet || slab || NoShadow.Contains(e.prefab)));
+            string variant = rock ? "Bob" : slab ? "Slab" : "";
+            Setup(inst, mats, variant, !NoShadow.Contains(e.prefab));   // cast as in the BGMaster scene (SkyIslandBuilder.Theme.NoShadow)
             if (Plants.Contains(e.prefab))
             {
                 foreach (var mf in inst.GetComponentsInChildren<MeshFilter>(true))
@@ -375,6 +330,20 @@ public static class SkyIslandGame
         plants.GetComponent<MeshRenderer>().sharedMaterial = mats["M_SI_Foliage"];
         Setup(plants, mats, "", false);
         Sky(root, mats);
+        // the glow cores' point lights, as in the scene (SkyIslandBuilder.GlowLights; the pulse is the material's)
+        foreach (var (orb, range, intensity) in SkyIslandBuilder.GlowLightSpecs)
+        {
+            var at = world.GetComponentsInChildren<Transform>(true).FirstOrDefault(x => x.name == orb)
+                     ?? throw new InvalidOperationException("missing glow core " + orb);
+            var go = new GameObject("Glow light");
+            go.transform.SetParent(at, false);
+            var light = go.AddComponent<Light>();
+            light.type = LightType.Point;
+            light.color = SkyIslandBuilder.GlowColor;
+            light.range = range;
+            light.intensity = intensity;
+            light.shadows = LightShadows.None;
+        }
         return root;
     }
 
@@ -430,7 +399,7 @@ public static class SkyIslandGame
     // The game's shots frame the board tightly, so the island's countdown happens where both countdown shots (placement
     // 90 deg, battle 55 deg) see it and never over the board the players place on (user 2026-12-03: "알아서넣어"):
     //  * the old stones around the plaza come down from the sky one after another around the board, land with a small
-    //    bounce and settle (their static ground shadow marks the landing spot first, as a drop shadow);
+    //    bounce and settle (their shadow on the ground marks the landing spot as they come down);
     //  * the stone bridge assembles as before (SkyIslandEntrance): six slabs fly in from off screen and settle; only the
     //    landing is in frame now. Their bob (shader, _LoopAfterEntrance) starts once the entrance has settled;
     //  * the sculptures' glow cores start pulsing once it has settled.
@@ -547,6 +516,7 @@ public static class SkyIslandGame
     public static void Capture()
     {
         string stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
+        using var gameRendering = ThemeStageKit.GameRendering();   // the game's URP settings, the theme's sun and post
         var scene = EditorSceneManager.NewPreviewScene();
         try
         {

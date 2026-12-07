@@ -27,7 +27,9 @@ public static class SkyIslandBuilder
 
     // materials outside the cel set: made here and remapped on the FBX before the shared build
     const string BackdropMat = "M_SI_SkyBackdrop", GlowMat = "M_SI_Glow";
-    static readonly Color GlowColor = new(.45f, 1f, .92f);
+    public static readonly Color GlowColor = new(.45f, 1f, .92f);
+    // the glow cores' point lights: object, range, intensity (also in the game theme, SkyIslandGame)
+    public static readonly (string orb, float range, float intensity)[] GlowLightSpecs = { ("FX_GlowOrb_A", 3.6f, 1.4f), ("FX_GlowSeed_B", 2.8f, 1.0f) };
 
     public static readonly ThemeSceneBuilder.Theme Theme = new()
     {
@@ -212,7 +214,7 @@ public static class SkyIslandBuilder
 
     static void GlowLights()
     {
-        foreach (var name in new[] { "FX_GlowOrb_A", "FX_GlowSeed_B" })
+        foreach (var (name, range, intensity) in GlowLightSpecs)
         {
             var orb = Find(name);
             SkyIslandEntrance.ClearBatchingFlags(orb.gameObject);
@@ -223,8 +225,8 @@ public static class SkyIslandBuilder
             var light = go.AddComponent<Light>();
             light.type = LightType.Point;
             light.color = GlowColor;
-            light.range = name.EndsWith("A") ? 3.6f : 2.8f;
-            light.intensity = name.EndsWith("A") ? 1.4f : 1.0f;
+            light.range = range;
+            light.intensity = intensity;
             light.shadows = LightShadows.None;
             light.renderMode = LightRenderMode.ForcePixel;
             var m = orb.gameObject.AddComponent<SkyIslandMotion>();

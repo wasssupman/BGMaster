@@ -32,8 +32,30 @@ namespace Somnia.Features.Map.ThemeContent
             if (root.GetComponent<Animator>() != null)
                 issues.Add(new Issue(Severity.Error, root.name, "Animator on the theme root (the game owns the root transform)"));
 
+            // The theme brings its sun: Theme Cel takes its bands and cast shadows from the main light, and the map has
+            // no light of its own (user 2026-12-07). The brightest Directional Light is the main light.
+            int suns = 0, shadowing = 0;
             foreach (var light in root.GetComponentsInChildren<Light>(true))
-                issues.Add(new Issue(Severity.Error, PathOf(light.transform, root), "3D Light (does nothing on the map's 2D Renderer)"));
+                if (light.enabled && ActiveUnder(light.transform, root.transform) && light.type == LightType.Directional)
+                {
+                    suns++;
+                    if (light.shadows != LightShadows.None) shadowing++;
+                }
+            bool cel = false;
+            var outlineOff = new HashSet<Material>();
+            foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+                foreach (var m in r.sharedMaterials)
+                {
+                    if (m == null || m.shader == null || m.shader.name != "BGMaster/Theme Cel") continue;
+                    cel = true;
+                    // the outline pass runs for every renderer unless the material turns it off
+                    if (m.GetFloat("_InkWidth") <= 0 && m.GetShaderPassEnabled("SRPDefaultUnlit") && outlineOff.Add(m))
+                        issues.Add(new Issue(Severity.Warning, m.name, "no outline (_InkWidth 0) but its pass is on: an empty draw per renderer; disable SRPDefaultUnlit"));
+                }
+            if (cel && suns == 0)
+                issues.Add(new Issue(Severity.Error, root.name, "Theme Cel without a Directional Light (the theme brings its sun; the map has none)"));
+            if (shadowing > 1)
+                issues.Add(new Issue(Severity.Warning, root.name, $"{shadowing} Directional Lights cast shadows: only the main light's (the brightest) are drawn"));
             foreach (var c in root.GetComponentsInChildren<Component>(true))
             {
                 if (c == null) { issues.Add(new Issue(Severity.Error, root.name, "missing script")); continue; }
@@ -58,6 +80,13 @@ namespace Somnia.Features.Map.ThemeContent
             if (stage != null && stage.PreviewEntranceOnStart)
                 issues.Add(new Issue(Severity.Error, root.name, "ThemeStage plays its entrance on Start (authoring preview only; the game plays it)"));
             return issues;
+        }
+
+        private static bool ActiveUnder(Transform t, Transform root)
+        {
+            for (; t != null; t = t == root ? null : t.parent)
+                if (!t.gameObject.activeSelf) return false;
+            return true;
         }
 
         private static void CheckTimeline(PlayableDirector director, GameObject root, string at, List<Issue> issues)

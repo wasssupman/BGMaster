@@ -1,6 +1,6 @@
 ---
 name: theme-deploy
-description: Use when a BGMaster theme goes to the game project (dreamsquad), and when the shared ThemeContent platform (MapTheme, ThemeStage, ThemeMotion, ThemeContentRules, the shared 2D shaders) changes. Triggers include 배포, 게임에 넣기/올리기/반영, a 내보내기/익스포트 or 들여오기/임포트 that targets the game or dreamsquad, "export_game_theme", "sync_theme_content", "find_game", and the user answering yes to "게임에 배포할까요?" after a theme is done. Not for Blender FBX export or Unity imports inside BGMaster.
+description: Use when a BGMaster theme goes to the game project (dreamsquad), and when the shared ThemeContent platform (MapTheme, ThemeStage, ThemeMotion, ThemeContentRules, the shared Theme Cel and Theme Unlit shaders) changes. Triggers include 배포, 게임에 넣기/올리기/반영, a 내보내기/익스포트 or 들여오기/임포트 that targets the game or dreamsquad, "export_game_theme", "sync_theme_content", "find_game", and the user answering yes to "게임에 배포할까요?" after a theme is done. Not for Blender FBX export or Unity imports inside BGMaster.
 metadata:
   domain: unity
   role: orchestrator
@@ -81,7 +81,7 @@ metadata:
    - **변경:** 바뀐 것이 파일에 있는지 본다(`git status`, `git diff`, 해시). 없으면 `theme-revision`으로 먼저 고친다.
    - **게임 빌더는 자기 모습 값을 따로 가진다.**
      - `<테마>Game.cs`가 재질 값을 직접 정한다.
-     - BGMaster 장면의 조명, 후처리, Volume은 게임(2D 렌더러)에 없다.
+     - 해와 후처리는 테마가 가진다. 맵에는 자기 라이트와 후처리가 없다. 빌더가 BGMaster 장면의 라이트(해 `ThemeStageKit.Sun`, 보조광, 점광)와 후처리를 테마 프리팹에 넣어야 게임에 간다. 후처리는 BGMaster 파이프라인 후처리 위에 장면 Volume을 얹는다(`ThemeStageKit.Post`, `PostFrom`).
      - 그래서 BGMaster 장면 쪽에서 바꾼 모습은 게임 빌더로 옮겨야 게임에 간다.
 2. **게임 루트:** 0번에서 찾았거나 기억해 둔 경로다. 도구에 `--game <루트>`를 주거나 빼면 기억해 둔 경로를 쓴다.
 3. **공통 틀:** `python3 Tools/ThemeContent/sync_theme_content.py check`를 돌리고 버전 줄을 읽는다.
@@ -120,7 +120,10 @@ metadata:
    - **모든 빌더가 지킬 것:**
      - **게임 좌표:** 원점은 보드 칸 (0,0)의 중심이다. 1칸 = 1 m, X+ 오른쪽, Z+ 화면 위쪽.
      - **MapTheme:** 테마 키, 보드 크기, `groundY`(−0.19)를 넣는다.
-     - **셰이더:** 공용 셰이더만 쓴다(`BGMaster/Theme Cel 2D`, `BGMaster/Theme Cel 2D Far`, `BGMaster/Theme Unlit 2D`). 테마 전체의 `_SunDir`은 하나로 맞춘다.
+     - **셰이더:** 공용 셰이더만 쓴다(`BGMaster/Theme Cel`, `BGMaster/Theme Unlit`, 둘 다 `ThemeContent/Shaders`).
+     - **해:** 그림자를 드리우는 Directional Light 하나(`ThemeStageKit.Sun`)가 메인 라이트다. 보조광은 그림자 없이 둘 수 있다. 그림자 바이어스를 해가 직접 가진다. `Theme Cel`을 쓰는데 해가 없으면 검사가 막는다.
+     - **외곽선:** 외곽선이 없는 재질은 `SetShaderPassEnabled("SRPDefaultUnlit", false)`로 외곽선 단계를 끈다. 켜 두면 검사가 경고한다.
+     - **그림자:** 실시간이다. BGMaster 장면에서처럼 드리운다. 움직이는 물체도 그림자가 따라간다.
      - **모바일 메시:** 게임 카메라에서 안 보이는 만큼만 줄인다.
        - 기준: 전투 샷, 세로 1440줄 화면에서 1 m = 112 px.
        - 기준값은 `ArtSource/SkyIsland/Source/sky_mobile.py`에 있다.
@@ -129,7 +132,6 @@ metadata:
        - 등장 Timeline은 5초이고 카운트다운 동안 돈다.
        - 반복 Timeline은 없어도 된다.
        - 등장은 반복되는 물체 위의 앵커를 움직인다(`ThemeStageKit.Anchor`).
-       - 크게 움직이는 물체는 그림자 드리우기(Cast Shadows)를 끈다.
      - **카메라 샷:** 테마를 만든 기준 샷을 빌더의 샷 배열에 고정한다. `ThemeStageKit.MapShots`는 게임 현재 카메라를 손으로 옮겨 둔 사본이고 확인용이다.
      - **검사:** `ThemeStageKit.Validate`를 돌린다. 공통 규칙과 끝 자세를 본다.
      - **저장:** `ThemeStageKit.SavePrefabStable`로 저장한다.
@@ -146,7 +148,8 @@ metadata:
      - 열린 에디터에서는 메뉴 `BGMaster/<테마>/Build Game Theme`로 돌린다. 열린 장면을 먼저 저장한다. 빌더가 자기 장면을 Single로 열 수 있다(`ApricotHarborPlazaGame`이 그렇다).
 2. **캡처:** 빌더의 `Capture`가 고정한 샷으로 `<Renders>/game_*_<시각>.png`를 찍는다.
    - 찍는 것: 배치·전투·결과 × 4:3·16:9·21:9, 그리고 빌더가 정한 등장 프레임.
-   - 배경은 자홍색(1,0,1)이다. 자홍 화소가 곧 빈 곳이고, 0이어야 한다.
+   - 게임의 URP 설정 사본(`Assets/Settings/GameMirror`)으로, 후처리를 켜고 찍는다(`ThemeStageKit.GameRendering`). 게임이 그 설정을 바꿨으면 먼저 `python3 Tools/ThemeExport/mirror_game_render.py`를 돌린다.
+   - 배경은 자홍색(1,0,1)이다. 자홍 화소가 곧 빈 곳이고, 0이어야 한다. 후처리(톤매핑, 비네트)로 자홍이 조금 바래므로, 빨강과 파랑이 높고 초록이 낮은 화소로 센다.
    - **보여 주기 전에 비교한다.**
      - 새 테마: BGMaster 초안, 컨셉과 비교한다.
      - 변경: 같은 샷으로 전후를 비교한다.
