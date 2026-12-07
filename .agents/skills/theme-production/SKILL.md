@@ -22,6 +22,8 @@ The user judges by looking. Build the draft, show it, then polish on the user's 
 2. **Assets.** Load `environment-artist`, `prop-artist` (and `vehicle-artist`, `vegetation-artist` where they fit),
    `uv-workflow`, `texture-workflow`.
    - Model every kind in the place inventory that the cameras see, with strong, chunky silhouettes.
+   - Split the place inventory into Tripo and Blender with references/tripo-props.md ("나누는 순서"), and make each
+     Tripo prop's shape there ("형태 만들기"). The calls in that file are yours to make; log them, don't ask.
    - 정밀도는 게임 샷 안에 씁니다(2026-12-04 사용자 동의).
      - 대상 맵의 배치·전투·결과 샷(`ThemeStageKit.MapShots`, 맵이 없으면 21×12 기본 샷)이 보는 곳은 정밀하게 만듭니다.
      - 그 밖은 실루엣과 색 덩어리로만 둡니다. 땅은 끊김 없이 이어집니다.
@@ -29,7 +31,8 @@ The user judges by looking. Build the draft, show it, then polish on the user's 
      pivots where they move (hanging things at their hanging point).
    - UV-unwrap each asset and paint its own texture, up to 2048 px (one texture or a small atlas per asset or
      asset family). Have Codex paint them (prompt file, the style guide images attached); scripts only fit, tile
-     and pack Codex's paintings. Avoid palette-cell texturing.
+     and pack Codex's paintings. Avoid palette-cell texturing. Tripo props are the exception: Codex paints their
+     reference image and Tripo paints the texture (references/tripo-props.md).
    - The ground is the world's own ground: big painted textures following the world plan, continuous through the
      battle area.
 3. **Dressing, light, motion.** Load `set-dressing`, `lighting`, `lookdev`, `animation`.
@@ -43,12 +46,17 @@ The user judges by looking. Build the draft, show it, then polish on the user's 
      between the three.
    - Compare your battle-camera capture with the concept image and the style guide images side by side and close
      the gaps you see.
+   - After placement, check each Tripo prop's position and shape in the battle camera against the concept, then
+     finish it ("위치·모양 확인", "마무리" in references/tripo-props.md). The first theme that uses Tripo runs
+     "첫 시험" there first.
 4. **Unity.** Export (FBX per asset + layout JSON), build with the shared builder
    (`Assets/Art/Themes/Editor/ThemeSceneBuilder.cs` + a `<Theme>Builder.cs` config with `ArenaSize`), make the
    countdown entrance (a 5 s Timeline that plays on start in the battle view and holds its end state; no camera
    cuts) and the looping props, and capture: the battle view and frames of the entrance, time-stamped, plus a short
-   video.
-5. **Show the draft to the user**: the captures and what is still rough. The user decides what to polish.
+   video. Measure the mobile budget (CLAUDE.md §2) and look at the Tripo props' cel bands in the battle view.
+5. **Show the draft to the user**: the captures, what is still rough, the budget numbers next to the budget, Tripo
+   credits used, and the list of calls you made (from the PRODUCTION.md Tripo table). The user decides what to
+   polish.
 6. **Polish** what the user asks, recapture, show again. Repeat until the user says it is done.
 7. **Offer the deploy.** When the user says it is done, ask: "게임(dreamsquad)에 배포할까요? 대상 맵: <map or 미정>".
    - On yes, follow `theme-deploy`.
