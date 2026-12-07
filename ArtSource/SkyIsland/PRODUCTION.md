@@ -397,3 +397,7 @@ docx 7단계를 순서대로 따릅니다. CLAUDE.md와 부딪히는 곳은 docx
   - 결정 전에 커밋한 카메라 맞춤(`cf8d2d6`: 하늘 맞춤, 돌 경로)을 되돌림. `Assets/Art/SkyIsland`의 빌드 결과물과 빌드 코드는 93134fa 내용으로.
   - `SkyIslandGame.Shots`를 map_005의 원래 값으로 고정. 다시 빌드하니 `Game/`가 52925f9와 바이트가 같았다.
   - `ThemeStageKit.MapShots`(게임 카메라 사본)는 새 값으로 두고 확인용으로만 쓴다. export는 하지 않음.
+- 2026-12-07 Revision (game post): "skyisland는 좀 조정해봐" after the game theme took BGMaster's pipeline post (neutral tonemapping, bloom, vignette) under the scene's Volume.
+  - Cause: the neutral tonemapping curve took the plaza from saturation .41 to .30 and value .81 to .74 (battle shot) against the look approved in the game.
+  - Changes: `SkyIslandGame` turns tonemapping off in the game theme's Volume (`Game/SkyIslandPost.asset`); bloom, vignette and the scene's contrast stay. Plaza now .38 / .85. The BGMaster scene is unchanged.
+  - Captures: `ArtSource/SkyIsland/Renders/game_*_20261207-203735.png` (before: `_195045`).

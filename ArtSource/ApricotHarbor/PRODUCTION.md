@@ -173,3 +173,6 @@ realistic-imagine 텍스트 모드 1라운드 합의(2026-11-27). 이미 지어�
   - Removed: `Assets/Scenes/ApricotHarbor.unity`, `Assets/Scenes/ApricotHarborPlaza.unity` (29 x 12), `Assets/Art/ApricotHarbor/Editor/HarborSquare21.cs` (it built the 21 x 12 scene from the 29 x 12 one). The 21 x 12 scene is now the original and is edited directly.
   - Tools pointed at the 21 x 12 scene: `HarborMeshTools` (scene list, snapshot), `FrameStatsProbe`, `FestivalEditorBridge` (battle scene list, floor A/B, harbor snapshot, fishmonger removal).
   - Kept: every asset under `Assets/Art/ApricotHarbor/` the 21 x 12 scene and the game theme use. `ApricotHarbor.prefab` was used only by the removed harbour-view scene; removed too (user: "프리팹도 지우고").
+- 2026-12-07 Revision (sun height): "해 65도로 바꿔" (the scene's Morning Sun stood 47 deg; the game used to draw with a fixed 51 deg sun, and with real-time shadows the bunting and buildings threw long shadows over the board).
+  - Changes: `Assets/Scenes/ApricotHarborPlaza21x12.unity` Morning Sun rotation only: elevation 47.4 -> 65 deg, same compass direction (azimuth -129.8 deg). The game theme copies the scene's sun (`ApricotHarborPlazaGame`).
+  - Captures: game shots `ArtSource/ApricotHarbor/Renders/game_plaza_*_20261207-203747.png` (before: `_195100`).

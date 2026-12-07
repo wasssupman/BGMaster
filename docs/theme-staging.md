@@ -132,8 +132,8 @@ BGMaster에서 만든 맵(테마)의 모든 콘텐츠를 게임(dreamsquad)으�
 - **게임 쪽(조율 세션):** MapTheme 이동, 카운트다운 연결(`IMapThemeStaging`), 고정 그림자 행렬 기억을 마쳤다.
 - **플랫폼 0.2.0(2026-12-07, BGMaster에만, 게임에 보내지 않음):** 2D 렌더러 잔재를 걷어냈다.
   - 공용 셰이더는 `Theme Cel`(BGMaster 장면 셰이더를 옮김)과 `Theme Unlit`이다. `Theme Cel 2D`, `Theme Cel 2D Far`, `Theme Unlit 2D`는 없다.
-  - 하늘섬: 장면의 해, 보조광, 수정 점광 2개, 후처리(파이프라인 + 장면 Volume)를 프리팹에 넣었다.
-  - 항구 광장: 장면의 해와 BGMaster 파이프라인 후처리를 넣었다. 장면에 자기 Volume은 없다.
+  - 하늘섬: 장면의 해, 보조광, 수정 점광 2개, 후처리(파이프라인 + 장면 Volume)를 프리팹에 넣었다. 게임에서는 톤매핑을 끈다(BGMaster의 Neutral 곡선이 광장을 흐리게 만들었다. 사용자 "skyisland는 좀 조정해봐").
+  - 항구 광장: 장면의 해와 BGMaster 파이프라인 후처리를 넣었다. 장면에 자기 Volume은 없다. 해는 장면에서 65°로 올렸다(사용자 "해 65도로 바꿔"). 보드 위 그림자가 약 절반이 된다.
   - **게임이 맞출 것**(조명 작업과 함께):
     - 0.2.0을 받으면서 두 테마를 다시 받는다. 재질이 가리키는 셰이더가 바뀐다.
     - `MapGroundShadowMap`과 그 검사를 걷어낸다(`MapThemeFillTests`의 바닥 그림자 검사). `MapThemeFillTests`가 `Shader.Find("BGMaster/Theme Cel 2D")`로 찾는 두 곳은 `BGMaster/Theme Cel`로 바꾼다(지금 그대로면 null로 재질을 만들다 실패한다).

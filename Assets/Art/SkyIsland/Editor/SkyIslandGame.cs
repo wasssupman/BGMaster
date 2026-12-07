@@ -288,7 +288,13 @@ public static class SkyIslandGame
             ThemeStageKit.Sun(world, "Rim Light", Quaternion.LookRotation(t.RimDirection.normalized, Vector3.up), t.RimColor, t.RimIntensity, LightShadows.None);
         var sceneVolume = AssetDatabase.LoadAssetAtPath<VolumeProfile>($"{Art}/{t.VolumeAsset}.asset")
                           ?? throw new InvalidOperationException("missing the scene's volume profile " + t.VolumeAsset);
-        ThemeStageKit.Post(world, t.PostName, $"{Game}/SkyIslandPost.asset", p => ThemeStageKit.PostFrom(p, ThemeStageKit.AuthoringPipelinePost, sceneVolume));
+        ThemeStageKit.Post(world, t.PostName, $"{Game}/SkyIslandPost.asset", p =>
+        {
+            ThemeStageKit.PostFrom(p, ThemeStageKit.AuthoringPipelinePost, sceneVolume);
+            // no tonemapping in the game (user 2026-12-07 "skyisland는 좀 조정해봐"): BGMaster's neutral curve took the
+            // plaza from saturation .41 to .30 and value .81 to .74 against the look approved in the game
+            (p.TryGet(out Tonemapping tm) ? tm : p.Add<Tonemapping>()).mode.Override(TonemappingMode.None);
+        });
         var groups = new Dictionary<string, Transform>();
         Transform Group(string z)
         {
