@@ -1,6 +1,6 @@
 ---
 name: theme-revision
-description: Use for ANY change to an existing BGMaster theme (StreetFestival, CityFestival, Steampunk, ApricotHarbor, Maeum, UnderworldArchive, ...). Before capture, change in the source scripts or builder, after capture, show the user, log it.
+description: Use for ANY change to an existing BGMaster theme (StreetFestival, CityFestival, Steampunk, ApricotHarborPlaza (the 21x12 harbor scene), Maeum, UnderworldArchive, ...). Before capture, change in the source scripts or builder, after capture, show the user, log it.
 metadata:
   domain: blender
   role: orchestrator

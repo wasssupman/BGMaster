@@ -12,8 +12,7 @@ public static class FrameStatsProbe
 {
     static readonly string[] Scenes =
     {
-        "Assets/Scenes/ApricotHarbor.unity",
-        "Assets/Scenes/ApricotHarborPlaza.unity",
+        "Assets/Scenes/ApricotHarborPlaza21x12.unity",
         "Assets/Scenes/StreetFestival.unity",
         "Assets/Scenes/CityFestival.unity",
     };

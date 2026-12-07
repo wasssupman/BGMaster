@@ -36,7 +36,7 @@ public static class HarborMeshTools
     };
     const string PaletteMaterial = "Assets/Art/ApricotHarbor/HarborColors.mat";
     const string SharedMaterial = "Assets/Art/ApricotHarbor/HarborColorsShared.mat";
-    static readonly string[] Scenes = { "Assets/Scenes/ApricotHarbor.unity", "Assets/Scenes/ApricotHarborPlaza.unity" };
+    static readonly string[] Scenes = { "Assets/Scenes/ApricotHarborPlaza21x12.unity" };   // the harbor theme is the 21 x 12 scene (user 2026-12-07)
     const string Out = "ArtSource/ApricotHarbor/Renders";
 
     [MenuItem("BGMaster/Apricot Harbor/Apply Shared-Vertex Import Settings")]
@@ -92,12 +92,11 @@ public static class HarborMeshTools
         Debug.Log("[HarborMeshTools] shared-vertex settings applied");
     }
 
-    // Default view + the orbit camera's tightest zoom of both harbor scenes, plus their mesh totals.
+    // Default view + the orbit camera's tightest zoom of the harbor scene, plus its mesh totals.
     public static void Snapshot(string tag, System.Action done = null)
     {
         AssetDatabase.Refresh();
-        Shoot("Assets/Scenes/ApricotHarbor.unity", $"harbor_{tag}");
-        Shoot("Assets/Scenes/ApricotHarborPlaza.unity", $"plaza_{tag}");
+        Shoot("Assets/Scenes/ApricotHarborPlaza21x12.unity", $"plaza21x12_{tag}");
         if (done != null) steps.Enqueue(done);
     }
 

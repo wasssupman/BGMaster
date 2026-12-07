@@ -12,8 +12,9 @@
 ## Current state (2026-11-27, Revision 2 이후)
 
 - **장면:** 맑은 아침의 운하 항구 광장. 사람 없음(Revision 2에서 생선 장수 형체 3개를 지움).
-- **씬:** 전투 씬은 `Assets/Scenes/ApricotHarborPlaza.unity`입니다. `Assets/Scenes/ApricotHarbor.unity`는 광장이 없는 항구 전경 씬입니다.
-- **21 × 12 변형 (2026-12-02):** `Assets/Scenes/ApricotHarborPlaza21x12.unity`. 테두리 없는 한 광장, 전투영역 21 × 12, 양옆 가구를 안쪽으로 3 m. `Assets/Art/ApricotHarbor/Editor/HarborSquare21.cs`의 `Build`가 원본 씬을 복사해 만듭니다(원본은 그대로). 아래 `## Log` 참고.
+- **씬 (2026-12-07 사용자: "21x12가 메인임 다른 항구는 지워도 무방"):** 항구 테마의 원본 장면은 `Assets/Scenes/ApricotHarborPlaza21x12.unity` 하나입니다. 테두리 없는 한 광장, 전투영역 21 × 12, 양옆 가구를 안쪽으로 3 m. 고칠 때는 이 장면을 직접 고칩니다.
+  - 예전 장면 `ApricotHarborPlaza.unity`(29 × 12 광장)와 `ApricotHarbor.unity`(광장 없는 항구 전경), 29 × 12에서 21 × 12를 만들던 `HarborSquare21.cs`는 지웠습니다. 필요하면 git 기록에 있습니다.
+  - 게임용 테마(`ApricotHarborPlaza`)는 `ApricotHarborPlazaGame`이 이 장면에서 만듭니다.
 - **전투영역:** 직사각형 돌 포장 광장. 바닥은 차가운 회청색 돌이고 문양이 없습니다(Revision 1에서 크림색 석회암과 가운데 벚꽃 문양을 바꿈, Revision 2에서 좌우 가운데의 작은 마름모 점 3개씩을 지움). 청록 테두리선이 광장을 두릅니다.
   - 텍스처는 `Assets/Art/ApricotHarbor/Plaza/BlossomPaving.png`이고, `Source/plaza_floor.py`가 원본 `Source/BlossomPaving_original.png`에서 만듭니다.
   - 재질은 `Plaza/BlossomLimestone.mat`(URP SimpleLit)입니다.
@@ -168,4 +169,7 @@ realistic-imagine 텍스트 모드 1라운드 합의(2026-11-27). 이미 지어�
 - 2026-12-03 Check: the user changed map_004's battle camera in Dreamsquad (FOV 22 -> 23, position offset (0, -0.340, -0.482) -> (0, 0.0879, 0.2184)). Through it the tram, its stop and the crossing lamps show almost whole at the top, but the canal shrinks to about 4 % of the bottom: the lateen-sail boat's arrival at its mooring is out of a 16:9 / 21:9 frame (a sail tip in the 4:3 corner) and the gulls are not seen. Captures: `Renders/game_plaza_entrance_*_20261203-120533.png`, `Renders/game_plaza_entrance_40-50-55-60deg_20261203-120533.mp4` (the video is in git, the frames are not); Game/ unchanged.
   - User: "그대로 둠" (keep the boat at its mooring). Rule via the dreamsquad coordinator: map cameras are adjusted only in the game project; a camera change alone does not rebuild or re-export the theme.
   - The builder pins the shots the theme was built and approved with (map_004 before the change: battle 55 deg, FOV 22, offset (0, -0.340, -0.482)); `ThemeStageKit.MapShots["map_004"]` follows the game's camera and is only for checking it. Nothing in Game/ depends on the camera (captures only); a rebuild with the pinned shots writes the same Game/ bytes as 353c627.
-
+- 2026-12-07 Cleanup: "21x12가 메인임 다른 항구는 지워도 무방" → "ㄱㄱ".
+  - Removed: `Assets/Scenes/ApricotHarbor.unity`, `Assets/Scenes/ApricotHarborPlaza.unity` (29 x 12), `Assets/Art/ApricotHarbor/Editor/HarborSquare21.cs` (it built the 21 x 12 scene from the 29 x 12 one). The 21 x 12 scene is now the original and is edited directly.
+  - Tools pointed at the 21 x 12 scene: `HarborMeshTools` (scene list, snapshot), `FrameStatsProbe`, `FestivalEditorBridge` (battle scene list, floor A/B, harbor snapshot, fishmonger removal).
+  - Kept: every asset under `Assets/Art/ApricotHarbor/` the 21 x 12 scene and the game theme use. `ApricotHarbor.prefab` was used only by the removed harbour-view scene and is left for the user to decide.

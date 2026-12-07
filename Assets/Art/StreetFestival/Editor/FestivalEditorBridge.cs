@@ -53,7 +53,7 @@ static class FestivalEditorBridge
     {
         ("Assets/Scenes/StreetFestival.unity", "ArtSource/StreetFestival/Renders"),
         ("Assets/Scenes/CityFestival.unity", "ArtSource/CityFestival/Renders"),
-        ("Assets/Scenes/ApricotHarborPlaza.unity", "ArtSource/ApricotHarbor/Renders"),
+        ("Assets/Scenes/ApricotHarborPlaza21x12.unity", "ArtSource/ApricotHarbor/Renders"),
     };
 
     static readonly (string scene, string renders)[] CelScenes =
@@ -295,7 +295,7 @@ static class FestivalEditorBridge
     // is put back. Nothing is saved.
     static void CaptureFloorAB()
     {
-        const string plaza = "Assets/Scenes/ApricotHarborPlaza.unity";
+        const string plaza = "Assets/Scenes/ApricotHarborPlaza21x12.unity";
         var mat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/ApricotHarbor/Plaza/BlossomLimestone.mat");
         string dir = Path.Combine(Dir, "floor");
         if (SceneManager.GetActiveScene().path != plaza || !mat || !Directory.Exists(dir) || !Camera.main)
@@ -426,7 +426,7 @@ static class FestivalEditorBridge
             if (tag == "after") HarborMeshTools.ApplySettings();
             HarborMeshTools.Snapshot(tag, () =>
             {
-                UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/ApricotHarbor.unity");
+                UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/ApricotHarborPlaza21x12.unity");
                 Debug.Log($"[FestivalBridge] harbor {tag} done");
             });
         }
@@ -530,7 +530,7 @@ static class FestivalEditorBridge
                     break;
                 case "harbor-removefishmongers":   // Apricot Harbor Revision 2: delete the person figures, save the plaza scene
                 {
-                    const string plaza = "Assets/Scenes/ApricotHarborPlaza.unity";
+                    const string plaza = "Assets/Scenes/ApricotHarborPlaza21x12.unity";
                     if (EditorApplication.isPlaying || SceneManager.GetActiveScene().path != plaza)
                     { Debug.LogWarning("[FestivalBridge] harbor-removefishmongers refused: open the harbor plaza scene, not in Play mode"); break; }
                     int removed = 0;
