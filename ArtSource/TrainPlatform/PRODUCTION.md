@@ -444,6 +444,9 @@
   - 검사: THEME_MANIFEST 해시 90개 일치, Unity 가져오기 오류 없음, EditMode MapVisualRegistrationTests·MapThemeFillTests·ThemeContentManifestTests 33/33 통과.
   - 사용자가 커밋과 master 푸시를 승인. 푸시는 gitlab SSH 시간 초과(VPN 꺼짐)로 아직. 다시 연결되면 게임 세션이 푸시하고, rebase로 해시가 바뀌면 알려 주기로 함.
 
+- 2026-12-08 게임 master 반영 (dreamsquad-48): master 3e9521a4 위로 rebase해 fast-forward 푸시, **dreamsquad master 882294ca**(5b2c3ec4는 무효, 내용은 바이트 단위로 같음). rebase 뒤 검사 통과.
+  - 게임 체크아웃에 map_005 Presentation의 themeKey SkyIsland → TrainPlatform 미커밋 변경이 있음. 이 세션과 게임 세션이 한 것이 아님(사용자에게 알림). 커밋에는 없음.
+
 ## Tripo
 
 | 항목 | 갈래 | 이유 | Tripo 작업/모델 ID | 마무리 | 목표·결과 면 수 | 참고 크레딧 | 누적 |
