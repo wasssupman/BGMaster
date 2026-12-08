@@ -603,6 +603,13 @@ public static class ThemeSceneBuilder
 
     static void Render(Theme t, Camera cam, string path, int W, int H)
     {
+        // Captures run in the same editor frame in which Build re-made the volume profile's components, and the
+        // camera's volume stack still held the previous values: refresh it first (TrainPlatform 2026-12-08, captures
+        // 111011-111153 showed the old post although the profile had new values)
+        var camData = cam.GetComponent<UniversalAdditionalCameraData>();
+        LayerMask volumeMask = camData ? camData.volumeLayerMask : (LayerMask)~0;
+        if (camData && camData.volumeStack != null) VolumeManager.instance.Update(camData.volumeStack, cam.transform, volumeMask);
+        else VolumeManager.instance.Update(cam.transform, volumeMask);
         var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 1 };
         var prev = cam.targetTexture;
         cam.targetTexture = rt;

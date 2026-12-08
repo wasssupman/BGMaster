@@ -67,6 +67,8 @@
 `theme-production` 3단계 끝, Unity로 넘기기 전에 합니다. 면 수가 목표보다 많고 위치·모양이 확인된 소품만 마무리합니다.
 
 - **Tripo 마무리 (참고값 70, 부위 정보가 이미 있으면 30):** 확인한 그 모델을 줄이고, 텍스처를 새 면에 굽습니다.
+  결과는 부위마다 텍스처가 따로 오고, 부위 나누기 뒤에도 `parts_known`이 false로 남을 수 있습니다. 그때 부위 이름은
+  부위 나누기 결과 GLB의 노드 이름(`tripo_part_N`)을 씁니다(TrainPlatform 2026-12-08).
   1. `parts_known`이 false이면 `tripo_segment_model`(`segmentation_granularity: simple`, 40)로 부위를 나눕니다.
   2. `tripo_get_model_asset`(`parts_known=true`)으로 부위 이름을 전부 받습니다.
   3. `tripo_smart_low_poly_model`(`face_limit` = 목표 면 수, `quad: false`, `do_bake: true`, `part_names` = 전부, 30)을 돌립니다.
@@ -138,4 +140,6 @@ Pro 플랜은 월 3,000크레딧, 동시 작업 10개이고, 결과물은 비공
 
 | 소품 크기·종류 | 생성 갈래 | 마무리 | 근거 (테마, 날짜) |
 |---|---|---|---|
-| | | | |
+| 화면 높이 5–15%의 혼자 선 덩어리(함, 기계, 벤치, 공중전화) | 낮은 면 수(HD v3.1 쿼드) | 없음. 텍스처 보정(대비 1.3, 채도 1.2, 선명하게 0.8)만 | TrainPlatform 2026-12-08: 같은 면 수에서 높은 면 수 + Blender 줄이기와 구별되지 않음. Tripo 마무리는 목표를 넘기고(3,440 → 4,212) 부위마다 텍스처가 따로 와서 다시 구워야 함 |
+| 단순한 상자(신문 묶음 등) | Blender | – | TrainPlatform 2026-12-08: Tripo 것은 회색 덩어리로 읽힘. 칠한 Blender 상자가 더 또렷하고 정점도 적음 |
+| 속이 비치는 격자(철망 통, 울타리망) | Blender | – | TrainPlatform 2026-12-08: Tripo가 격자를 막힌 면으로 채움 |

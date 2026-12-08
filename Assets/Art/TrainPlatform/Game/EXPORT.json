@@ -1,0 +1,560 @@
+{
+    "theme": "TrainPlatform",
+    "files": [
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Ballast.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Ballast.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Bench.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Bench.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Brick.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Brick.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_CarBody.mat",
+            "role": "art",
+            "path": "Materials/M_TP_CarBody.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_CarRoof.mat",
+            "role": "art",
+            "path": "Materials/M_TP_CarRoof.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_CarRoofShade.mat",
+            "role": "art",
+            "path": "Materials/M_TP_CarRoofShade.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Column.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Column.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Concrete.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Concrete.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_FireCabinet.mat",
+            "role": "art",
+            "path": "Materials/M_TP_FireCabinet.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Foliage.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Foliage.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Ground.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Ground.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_HoseWindow.mat",
+            "role": "art",
+            "path": "Materials/M_TP_HoseWindow.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Lantern.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Lantern.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_LanternLit.mat",
+            "role": "art",
+            "path": "Materials/M_TP_LanternLit.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Metal.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Metal.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_NewsboxB.mat",
+            "role": "art",
+            "path": "Materials/M_TP_NewsboxB.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_NewsboxY.mat",
+            "role": "art",
+            "path": "Materials/M_TP_NewsboxY.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_NYCSheet.mat",
+            "role": "art",
+            "path": "Materials/M_TP_NYCSheet.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Payphone.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Payphone.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_PropSheetLit.mat",
+            "role": "art",
+            "path": "Materials/M_TP_PropSheetLit.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Sheet2.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Sheet2.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Slabs.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Slabs.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Tactile.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Tactile.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Ties.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Ties.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Town.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Town.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_TrainGraffiti.mat",
+            "role": "art",
+            "path": "Materials/M_TP_TrainGraffiti.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_TrainSheet.mat",
+            "role": "art",
+            "path": "Materials/M_TP_TrainSheet.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Materials/M_TP_Wood.mat",
+            "role": "art",
+            "path": "Materials/M_TP_Wood.mat"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Barrier.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Barrier.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Basket.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Basket.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Bench.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Bench.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_BrickRow.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_BrickRow.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Bundle.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Bundle.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_CabL.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_CabL.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_CabR.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_CabR.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_CarA.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_CarA.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_CarB.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_CarB.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Column.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Column.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_DoorLeafL.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_DoorLeafL.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_DoorLeafR.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_DoorLeafR.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Fence_N.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Fence_N.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Fence_S.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Fence_S.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_FireCabinet.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_FireCabinet.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Gangway.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Gangway.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_GraffitiWalls.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_GraffitiWalls.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Lamp.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Lamp.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Lantern.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Lantern.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Massing.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Massing.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_NewsboxB.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_NewsboxB.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_NewsboxY.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_NewsboxY.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Payphone.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Payphone.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Platform.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Platform.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_SignPost.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_SignPost.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Slabs.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Slabs.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Stair.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Stair.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_StationSign.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_StationSign.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Track_N.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Track_N.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Track_S.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Track_S.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Trees_N.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Trees_N.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/SM_TP_Weeds.fbx",
+            "role": "art",
+            "path": "Meshes/SM_TP_Weeds.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Meshes/TER_TP_Ground.fbx",
+            "role": "art",
+            "path": "Meshes/TER_TP_Ground.fbx"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Ballast.png",
+            "role": "art",
+            "path": "Textures/T_TP_Ballast.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Bench.png",
+            "role": "art",
+            "path": "Textures/T_TP_Bench.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Brick.png",
+            "role": "art",
+            "path": "Textures/T_TP_Brick.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_CarBody.png",
+            "role": "art",
+            "path": "Textures/T_TP_CarBody.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_CarRoof.png",
+            "role": "art",
+            "path": "Textures/T_TP_CarRoof.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Column.png",
+            "role": "art",
+            "path": "Textures/T_TP_Column.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Concrete.png",
+            "role": "art",
+            "path": "Textures/T_TP_Concrete.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_FireCabinet.png",
+            "role": "art",
+            "path": "Textures/T_TP_FireCabinet.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Foliage.png",
+            "role": "art",
+            "path": "Textures/T_TP_Foliage.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Ground.png",
+            "role": "art",
+            "path": "Textures/T_TP_Ground.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_HoseWindow.png",
+            "role": "art",
+            "path": "Textures/T_TP_HoseWindow.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Lantern.png",
+            "role": "art",
+            "path": "Textures/T_TP_Lantern.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Metal.png",
+            "role": "art",
+            "path": "Textures/T_TP_Metal.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_NewsboxB.png",
+            "role": "art",
+            "path": "Textures/T_TP_NewsboxB.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_NewsboxY.png",
+            "role": "art",
+            "path": "Textures/T_TP_NewsboxY.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_NYCSheet.png",
+            "role": "art",
+            "path": "Textures/T_TP_NYCSheet.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_NYCSheet2.png",
+            "role": "art",
+            "path": "Textures/T_TP_NYCSheet2.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Payphone.png",
+            "role": "art",
+            "path": "Textures/T_TP_Payphone.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_PropSheet.png",
+            "role": "art",
+            "path": "Textures/T_TP_PropSheet.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Slabs.png",
+            "role": "art",
+            "path": "Textures/T_TP_Slabs.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Tactile.png",
+            "role": "art",
+            "path": "Textures/T_TP_Tactile.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Ties.png",
+            "role": "art",
+            "path": "Textures/T_TP_Ties.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Town.png",
+            "role": "art",
+            "path": "Textures/T_TP_Town.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_TrainGraffiti.png",
+            "role": "art",
+            "path": "Textures/T_TP_TrainGraffiti.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_TrainSheet.png",
+            "role": "art",
+            "path": "Textures/T_TP_TrainSheet.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/Textures/T_TP_Wood.png",
+            "role": "art",
+            "path": "Textures/T_TP_Wood.png"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/TrainPlatform.prefab",
+            "role": "prefab",
+            "path": "TrainPlatform.prefab"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/TrainPlatformEntrance.playable",
+            "role": "art",
+            "path": "TrainPlatformEntrance.playable"
+        },
+        {
+            "source": "Assets/Art/TrainPlatform/Game/TrainPlatformPost.asset",
+            "role": "art",
+            "path": "TrainPlatformPost.asset"
+        }
+    ],
+    "platform": [
+        "Assets/Art/Themes/ThemeContent/Runtime/MapTheme.cs",
+        "Assets/Art/Themes/ThemeContent/Runtime/ThemeMotion.cs",
+        "Assets/Art/Themes/ThemeContent/Runtime/ThemeStage.cs",
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeCel.shader",
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeUnlit.shader"
+    ],
+    "inputs": [
+        "ArtSource/TrainPlatform/Source/tp_export.py",
+        "ArtSource/TrainPlatform/Source/tp_scene.py",
+        "ArtSource/TrainPlatform/Source/tp_textures.py",
+        "ArtSource/TrainPlatform/Source/tp_tripo_post.py",
+        "ArtSource/TrainPlatform/TrainPlatform.blend",
+        "Assets/Art/TrainPlatform/Editor/TrainPlatformBuilder.cs",
+        "Assets/Art/TrainPlatform/Editor/TrainPlatformEntrance.cs",
+        "Assets/Art/TrainPlatform/M_TP_Ballast.mat",
+        "Assets/Art/TrainPlatform/M_TP_Bench.mat",
+        "Assets/Art/TrainPlatform/M_TP_Brick.mat",
+        "Assets/Art/TrainPlatform/M_TP_CarBody.mat",
+        "Assets/Art/TrainPlatform/M_TP_CarRoof.mat",
+        "Assets/Art/TrainPlatform/M_TP_CarRoofShade.mat",
+        "Assets/Art/TrainPlatform/M_TP_Column.mat",
+        "Assets/Art/TrainPlatform/M_TP_Concrete.mat",
+        "Assets/Art/TrainPlatform/M_TP_FireCabinet.mat",
+        "Assets/Art/TrainPlatform/M_TP_Foliage.mat",
+        "Assets/Art/TrainPlatform/M_TP_Ground.mat",
+        "Assets/Art/TrainPlatform/M_TP_HoseWindow.mat",
+        "Assets/Art/TrainPlatform/M_TP_Lantern.mat",
+        "Assets/Art/TrainPlatform/M_TP_LanternLit.mat",
+        "Assets/Art/TrainPlatform/M_TP_Metal.mat",
+        "Assets/Art/TrainPlatform/M_TP_NewsboxB.mat",
+        "Assets/Art/TrainPlatform/M_TP_NewsboxY.mat",
+        "Assets/Art/TrainPlatform/M_TP_NYCSheet.mat",
+        "Assets/Art/TrainPlatform/M_TP_Payphone.mat",
+        "Assets/Art/TrainPlatform/M_TP_PropSheetLit.mat",
+        "Assets/Art/TrainPlatform/M_TP_Sheet2.mat",
+        "Assets/Art/TrainPlatform/M_TP_Slabs.mat",
+        "Assets/Art/TrainPlatform/M_TP_Tactile.mat",
+        "Assets/Art/TrainPlatform/M_TP_Ties.mat",
+        "Assets/Art/TrainPlatform/M_TP_Town.mat",
+        "Assets/Art/TrainPlatform/M_TP_TrainGraffiti.mat",
+        "Assets/Art/TrainPlatform/M_TP_TrainSheet.mat",
+        "Assets/Art/TrainPlatform/M_TP_Wood.mat",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Barrier.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Basket.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Bench.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_BrickRow.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Bundle.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_CabL.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_CabR.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_CarA.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_CarB.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Column.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_DoorLeafL.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_DoorLeafR.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Fence_N.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Fence_S.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_FireCabinet.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Gangway.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_GraffitiWalls.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Lamp.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Lantern.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Massing.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_NewsboxB.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_NewsboxY.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Payphone.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Platform.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_SignPost.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Slabs.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Stair.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_StationSign.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Track_N.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Track_S.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Trees_N.fbx",
+        "Assets/Art/TrainPlatform/Props/SM_TP_Weeds.fbx",
+        "Assets/Art/TrainPlatform/Props/TER_TP_Ground.fbx",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Ballast.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Bench.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Brick.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_CarBody.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_CarRoof.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Column.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Concrete.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_FireCabinet.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Foliage.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Ground.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_HoseWindow.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Lantern.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Metal.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_NewsboxB.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_NewsboxY.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_NYCSheet.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_NYCSheet2.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Payphone.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_PropSheet.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Slabs.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Tactile.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Ties.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Town.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_TrainGraffiti.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_TrainSheet.png",
+        "Assets/Art/TrainPlatform/Textures/T_TP_Wood.png",
+        "Assets/Art/TrainPlatform/TrainPlatformVolume.asset",
+        "Assets/Scenes/TrainPlatform.unity"
+    ]
+}

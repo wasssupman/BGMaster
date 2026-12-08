@@ -1,0 +1,291 @@
+fileFormatVersion: 2
+guid: 5327ff1311a244b6b86bf44274eae07c
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Ballast
+    second: {fileID: 2100000, guid: 87527ba7b2c294ec0a8d03f19a25ea6f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Bench
+    second: {fileID: 2100000, guid: 0fd2de7b631994919b265e796b42d49e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Brick
+    second: {fileID: 2100000, guid: 66afbeadfe696418789a7ec8a191a21a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Bundle
+    second: {fileID: 2100000, guid: 1638a425c71a54a6b918f1978e3dcf00, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_CarBody
+    second: {fileID: 2100000, guid: 2b2d91c9a0e5746dd8a53c0221b84617, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_CarRoof
+    second: {fileID: 2100000, guid: 022b83c6a49474d389ce20e7963204a8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_CarRoofShade
+    second: {fileID: 2100000, guid: 1c3ddf571fc8f42ada0abe59163d820a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Column
+    second: {fileID: 2100000, guid: 55459d6b6b1cc4173bef1b40943eb92b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Concrete
+    second: {fileID: 2100000, guid: e12f8d03170c54e9eb846758e39ea43a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_FireCabinet
+    second: {fileID: 2100000, guid: 6ddc9bd64695a452aaf54f45752b87f5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Foliage
+    second: {fileID: 2100000, guid: d146e2c3666bb4e65abcc067f5889971, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Ground
+    second: {fileID: 2100000, guid: 9b1932a84c65848399bec0b45c1d49e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_HoseWindow
+    second: {fileID: 2100000, guid: 89424339113364a5d8d1274d57dda8fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Lantern
+    second: {fileID: 2100000, guid: 7afc977e1089344c2996abac8d62048e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_LanternLit
+    second: {fileID: 2100000, guid: 14055dcdf5da04267986e351752303f6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Metal
+    second: {fileID: 2100000, guid: 00f4dfa65adcb42beb6cb0a95574fd2e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_NYCSheet
+    second: {fileID: 2100000, guid: 40d769d6c34894871a0ec0efc16a7fec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_NewsboxB
+    second: {fileID: 2100000, guid: b8a1192791ece4c0ca4733b6bee7a2cd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_NewsboxY
+    second: {fileID: 2100000, guid: 9fe0623d58f454bb287d0adbbb681890, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Payphone
+    second: {fileID: 2100000, guid: 182d8df301f46447f93e39c1b4bfa228, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Platform
+    second: {fileID: 2100000, guid: c4825d754c3a24270a4d55bbd96fe620, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_PropSheet
+    second: {fileID: 2100000, guid: a154daccc0dfc4cbb8c7ff5b0dd29eb0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_PropSheetLit
+    second: {fileID: 2100000, guid: 71febc8cf578c44ab898f6ad1639903c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Shaft
+    second: {fileID: 2100000, guid: 57ce11c83a29744b9a9c1afdb5a3fd9e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Sheet2
+    second: {fileID: 2100000, guid: 2cb01818ef8b9401f8b6871dec2487a7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Sheet2Lit
+    second: {fileID: 2100000, guid: 33b5af6604c8c4b3b95fdbf0290d9d86, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Slabs
+    second: {fileID: 2100000, guid: 7e59773363a624457b5f7cc1aaad1f2c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Tactile
+    second: {fileID: 2100000, guid: 661b3ae359bc44a38bab43f01228d321, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Ties
+    second: {fileID: 2100000, guid: 2e82eb19b2c2d4ba8ad9dc6b0d503a73, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Town
+    second: {fileID: 2100000, guid: d38f60609d4264b7d8fee52656621a92, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_TrainGraffiti
+    second: {fileID: 2100000, guid: 9367b0e40053241a6825eb6a9f14dd39, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_TrainSheet
+    second: {fileID: 2100000, guid: b3d2bdb9bc3df492d88bdf14912b0f83, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Unused
+    second: {fileID: 2100000, guid: b9da2be95e60d4ef7a03d70cc7cac0ec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_UnusedGlow
+    second: {fileID: 2100000, guid: bd1978d364a3e412f8e1ae1dc2af28eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TP_Wood
+    second: {fileID: 2100000, guid: 1d45b4b0aed46442a810b1aee6fbaa71, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 2
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

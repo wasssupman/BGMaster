@@ -1,0 +1,954 @@
+{
+ "arena": {
+  "width": 21.0,
+  "depth": 12.0
+ },
+ "camera": {
+  "position": [
+   -0.0,
+   26.0,
+   23.2
+  ],
+  "pitch": 48,
+  "fov": 27,
+  "projection": "perspective"
+ },
+ "props": [
+  {
+   "name": "TER_TP_Ground",
+   "prefab": "TER_TP_Ground",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_TP_Platform",
+   "prefab": "SM_TP_Platform",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_TP_Slabs",
+   "prefab": "SM_TP_Slabs",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_TP_Track_N",
+   "prefab": "SM_TP_Track_N",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_TP_Track_S",
+   "prefab": "SM_TP_Track_S",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_TP_Weeds",
+   "prefab": "SM_TP_Weeds",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_TP_Fence_N",
+   "prefab": "SM_TP_Fence_N",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_TP_Fence_S",
+   "prefab": "SM_TP_Fence_S",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_TP_Stair",
+   "prefab": "SM_TP_Stair",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_TP_Massing",
+   "prefab": "SM_TP_Massing",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_TP_Trees_N",
+   "prefab": "SM_TP_Trees_N",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_TP_BrickRow",
+   "prefab": "SM_TP_BrickRow",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "SM_TP_GraffitiWalls",
+   "prefab": "SM_TP_GraffitiWalls",
+   "zone": "Main",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car0",
+   "prefab": "SM_TP_CarA",
+   "zone": "Hero",
+   "position": [
+    30.0,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car0_Cab",
+   "prefab": "SM_TP_CabL",
+   "zone": "Hero",
+   "position": [
+    30.0,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car0_Door0_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    37.85,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car0_Door0_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    36.55,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car0_Door1_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    33.05,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car0_Door1_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    31.75,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car0_Door2_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    28.25,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car0_Door2_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    26.95,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car0_Door3_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    23.45,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car0_Door3_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    22.15,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car1",
+   "prefab": "SM_TP_CarB",
+   "zone": "Hero",
+   "position": [
+    10.0,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car1_Door0_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    17.85,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car1_Door0_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    16.55,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car1_Door1_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    13.05,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car1_Door1_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    11.75,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car1_Door2_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    8.25,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car1_Door2_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    6.95,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car1_Door3_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    3.45,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car1_Door3_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    2.15,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car2",
+   "prefab": "SM_TP_CarA",
+   "zone": "Hero",
+   "position": [
+    -10.0,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car2_Door0_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    -2.15,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car2_Door0_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    -3.45,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car2_Door1_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    -6.95,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car2_Door1_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    -8.25,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car2_Door2_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    -11.75,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car2_Door2_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    -13.05,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car2_Door3_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    -16.55,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car2_Door3_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    -17.85,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car3",
+   "prefab": "SM_TP_CarB",
+   "zone": "Hero",
+   "position": [
+    -30.0,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car3_Cab",
+   "prefab": "SM_TP_CabR",
+   "zone": "Hero",
+   "position": [
+    -30.0,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car3_Door0_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    -22.15,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car3_Door0_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    -23.45,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car3_Door1_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    -26.95,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car3_Door1_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    -28.25,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car3_Door2_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    -31.75,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car3_Door2_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    -33.05,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car3_Door3_L",
+   "prefab": "SM_TP_DoorLeafL",
+   "zone": "Hero",
+   "position": [
+    -36.55,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Car3_Door3_R",
+   "prefab": "SM_TP_DoorLeafR",
+   "zone": "Hero",
+   "position": [
+    -37.85,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Gangway0",
+   "prefab": "SM_TP_Gangway",
+   "zone": "Hero",
+   "position": [
+    20.0,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Gangway1",
+   "prefab": "SM_TP_Gangway",
+   "zone": "Hero",
+   "position": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "TRN_Gangway2",
+   "prefab": "SM_TP_Gangway",
+   "zone": "Hero",
+   "position": [
+    -20.0,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_BarrierL",
+   "prefab": "SM_TP_Barrier",
+   "zone": "Dressing",
+   "position": [
+    11.15,
+    0.0,
+    3.75
+   ],
+   "yaw": -75.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_BarrierR",
+   "prefab": "SM_TP_Barrier",
+   "zone": "Dressing",
+   "position": [
+    -12.6,
+    0.0,
+    4.3
+   ],
+   "yaw": -17.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Basket",
+   "prefab": "SM_TP_Basket",
+   "zone": "Dressing",
+   "position": [
+    11.7,
+    0.0,
+    5.3
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Basket2",
+   "prefab": "SM_TP_Basket",
+   "zone": "Dressing",
+   "position": [
+    -14.3,
+    0.0,
+    1.2
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Bench",
+   "prefab": "SM_TP_Bench",
+   "zone": "Dressing",
+   "position": [
+    -12.7,
+    0.0,
+    2.325
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Bench2",
+   "prefab": "SM_TP_Bench",
+   "zone": "Dressing",
+   "position": [
+    13.0,
+    0.0,
+    2.45
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Bundle0",
+   "prefab": "SM_TP_Bundle",
+   "zone": "Dressing",
+   "position": [
+    12.3,
+    0.0,
+    3.35
+   ],
+   "yaw": -17.189,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Bundle1",
+   "prefab": "SM_TP_Bundle",
+   "zone": "Dressing",
+   "position": [
+    12.25,
+    0.436,
+    3.3
+   ],
+   "yaw": 11.459,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Bundle2",
+   "prefab": "SM_TP_Bundle",
+   "zone": "Dressing",
+   "position": [
+    12.95,
+    0.0,
+    3.55
+   ],
+   "yaw": -68.755,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Bundle3",
+   "prefab": "SM_TP_Bundle",
+   "zone": "Dressing",
+   "position": [
+    -11.45,
+    0.0,
+    3.6
+   ],
+   "yaw": -22.918,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Bundle4",
+   "prefab": "SM_TP_Bundle",
+   "zone": "Dressing",
+   "position": [
+    -11.5,
+    0.436,
+    3.55
+   ],
+   "yaw": 5.73,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_ColumnL",
+   "prefab": "SM_TP_Column",
+   "zone": "Dressing",
+   "position": [
+    14.4,
+    0.0,
+    -4.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_ColumnR",
+   "prefab": "SM_TP_Column",
+   "zone": "Dressing",
+   "position": [
+    -14.9,
+    0.0,
+    -1.7
+   ],
+   "yaw": 180.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_FireCabinet",
+   "prefab": "SM_TP_FireCabinet",
+   "zone": "Dressing",
+   "position": [
+    13.2,
+    0.0,
+    -4.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Lamp",
+   "prefab": "SM_TP_Lamp",
+   "zone": "Dressing",
+   "position": [
+    -12.71,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_LanternL",
+   "prefab": "SM_TP_Lantern",
+   "zone": "Dressing",
+   "position": [
+    12.7212,
+    4.9721,
+    -4.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_LanternR",
+   "prefab": "SM_TP_Lantern",
+   "zone": "Dressing",
+   "position": [
+    -13.2212,
+    4.9721,
+    -1.7
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_NewsboxB",
+   "prefab": "SM_TP_NewsboxB",
+   "zone": "Dressing",
+   "position": [
+    -12.72,
+    0.0,
+    -3.45
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_NewsboxY",
+   "prefab": "SM_TP_NewsboxY",
+   "zone": "Dressing",
+   "position": [
+    -11.55,
+    0.0,
+    -3.45
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_Payphone",
+   "prefab": "SM_TP_Payphone",
+   "zone": "Dressing",
+   "position": [
+    -13.85,
+    0.0,
+    -3.45
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_ShaftA",
+   "prefab": "SM_TP_LightShaft",
+   "zone": "Dressing",
+   "position": [
+    12.6,
+    0.0,
+    -3.2
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_ShaftB",
+   "prefab": "SM_TP_LightShaft",
+   "zone": "Dressing",
+   "position": [
+    10.7,
+    0.0,
+    -2.4
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_SignPost",
+   "prefab": "SM_TP_SignPost",
+   "zone": "Dressing",
+   "position": [
+    -12.71,
+    0.0,
+    -0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  },
+  {
+   "name": "PRP_StationSign",
+   "prefab": "SM_TP_StationSign",
+   "zone": "Dressing",
+   "position": [
+    13.1,
+    0.0,
+    4.52
+   ],
+   "yaw": -0.0,
+   "scale": 1.0
+  }
+ ]
+}
