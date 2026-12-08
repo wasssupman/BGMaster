@@ -401,3 +401,15 @@ docx 7단계를 순서대로 따릅니다. CLAUDE.md와 부딪히는 곳은 docx
   - Cause: the neutral tonemapping curve took the plaza from saturation .41 to .30 and value .81 to .74 (battle shot) against the look approved in the game.
   - Changes: `SkyIslandGame` turns tonemapping off in the game theme's Volume (`Game/SkyIslandPost.asset`); bloom, vignette and the scene's contrast stay. Plaza now .38 / .85. The BGMaster scene is unchanged.
   - Captures: `ArtSource/SkyIsland/Renders/game_*_20261207-203735.png` (before: `_195045`).
+- 2026-12-07 Deploy (theme content 0.2.0): theme-owned sun, shadows and post, no 2D-renderer workarounds ("더이상 urp2d에서 잘보이기 위한 내용이 없어야함").
+  - Game theme: 16 changed, 5 new (SkyIslandPost, three Bob materials, TER_Island_Main.fbx), 9 removed (Far materials, the split island meshes).
+  - Captures: `game_*_20261207-203735.png`.
+  - Method 1 (game repo on this computer; coordinator dreamsquad-48). BGMaster origin/uber-theme-cel b8f062c; THEME_MANIFEST bgmaster 465bac2, themeContent 0.2.0.
+  - Dry run: no refusals; the pre-rewrite hashes in the game's records were mapped to their new hashes; .meta hashes recorded for the first time.
+  - Game side: dreamsquad origin/master 23c01d4c (2026-12-08, fast-forward; rebased onto 730406a1 iOS CI, no shared files):
+    - f97f825b: platform 0.2.0, both themes, heart base on Theme Cel, MapGroundShadowMap removed, ground-shadow test on the real sun
+    - 4fe6f950: map camera post on while a theme is shown (MapVisualSession restores the old value)
+    - d0ec7d47, 35951b62: Rooty, battle and deploy effects cast no shadow
+    - 725cb402, 3161c582, 23c01d4c: map guides, ADR-0004 fields, follow-up 49 (mobile cost of real-time shadows, extra lights and post; no low-tier fallback yet)
+    - After the rebase: governance passed, Unity compiled clean, editor tests 251 passed / 0 failed / 5 skipped (build-target only). BGMaster check: game copy equals 0.2.0, both THEME_MANIFEST bgmaster 465bac2.
+  - User decisions on the way: post on everywhere ("ㄱㄱ"), Rooty's shadow off ("ㄱㄱ"), BGMaster push ("ㄱㄱ").

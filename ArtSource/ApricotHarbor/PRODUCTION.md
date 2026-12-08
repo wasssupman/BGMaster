@@ -176,3 +176,15 @@ realistic-imagine 텍스트 모드 1라운드 합의(2026-11-27). 이미 지어�
 - 2026-12-07 Revision (sun height): "해 65도로 바꿔" (the scene's Morning Sun stood 47 deg; the game used to draw with a fixed 51 deg sun, and with real-time shadows the bunting and buildings threw long shadows over the board).
   - Changes: `Assets/Scenes/ApricotHarborPlaza21x12.unity` Morning Sun rotation only: elevation 47.4 -> 65 deg, same compass direction (azimuth -129.8 deg). The game theme copies the scene's sun (`ApricotHarborPlazaGame`).
   - Captures: game shots `ArtSource/ApricotHarbor/Renders/game_plaza_*_20261207-203747.png` (before: `_195100`).
+- 2026-12-07 Deploy (theme content 0.2.0): theme-owned sun (65 deg), shadows and post, no 2D-renderer workarounds.
+  - Game theme: 6 changed, 1 new (ApricotHarborPlazaPost).
+  - Captures: `game_plaza_*_20261207-203747.png`.
+  - Method 1 (game repo on this computer; coordinator dreamsquad-48). BGMaster origin/uber-theme-cel b8f062c; THEME_MANIFEST bgmaster 465bac2, themeContent 0.2.0.
+  - Dry run: no refusals; the pre-rewrite hashes in the game's records were mapped to their new hashes; .meta hashes recorded for the first time.
+  - Game side: dreamsquad origin/master 23c01d4c (2026-12-08, fast-forward; rebased onto 730406a1 iOS CI, no shared files):
+    - f97f825b: platform 0.2.0, both themes, heart base on Theme Cel, MapGroundShadowMap removed, ground-shadow test on the real sun
+    - 4fe6f950: map camera post on while a theme is shown (MapVisualSession restores the old value)
+    - d0ec7d47, 35951b62: Rooty, battle and deploy effects cast no shadow
+    - 725cb402, 3161c582, 23c01d4c: map guides, ADR-0004 fields, follow-up 49 (mobile cost of real-time shadows, extra lights and post; no low-tier fallback yet)
+    - After the rebase: governance passed, Unity compiled clean, editor tests 251 passed / 0 failed / 5 skipped (build-target only). BGMaster check: game copy equals 0.2.0, both THEME_MANIFEST bgmaster 465bac2.
+  - User decisions on the way: post on everywhere ("ㄱㄱ"), Rooty's shadow off ("ㄱㄱ"), BGMaster push ("ㄱㄱ").
