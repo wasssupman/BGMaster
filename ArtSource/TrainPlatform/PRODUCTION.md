@@ -428,6 +428,22 @@
   - 브리지에 `game.cmd`(게임 빌드)와 `save.cmd`(사용자가 저장하라고 할 때만) 추가.
   - 게임 카메라 캡처 `Renders/game_train_*_20261208-115549.png`(배치·전투·결과 × 4:3·16:9·21:9, 등장 0–5 s), 모아 보기 `Renders/game_train_sheet_20261208-115549.png`. 빈 곳(자홍) 0 %. 샷은 SkyIsland와 같은 map_005 승인 샷.
 
+- 2026-12-08 BGMaster 커밋·푸시 (사용자: "게임프로젝트에도 올라갔냐" → 아직이라고 답함, 이어서 "커밋·푸시해"):
+  - 커밋 71350ae(uber-theme-cel, 612 파일: 테마 원본, 게임 빌드, 공용 빌더 캡처 수정, Tripo 지침). 다른 작업의 미커밋 파일은 넣지 않음.
+  - 푸시: 처음 HTTP 400(큰 묶음) → `http.postBuffer`를 키워 성공(7f03837..71350ae).
+  - 미리보기: 파일 90개 새로, 바뀜·지워짐 0, 공통 틀 0.2.0 같음, 경고 없음, THEME_MANIFEST bgmaster None → 71350ae.
+  - dreamsquad-48에 "진행" 요청(맵 연결 없음, Addressables 항목·검사·커밋은 게임 세션).
+
+- 2026-12-08 export (dreamsquad-48 "진행"):
+  - `export_game_theme.py TrainPlatform`: 커밋 71350ae의 파일 90개와 .meta, 하위 폴더 .meta 3개 → dreamsquad `Assets/_Project/Runtime/Features/Map/Theme/TrainPlatform/`. THEME_MANIFEST bgmaster 71350ae. git은 돌리지 않음.
+  - 게임 세션에 넘김: Addressables `features/map/themes/TrainPlatform`, 검사 3종, 사용자 승인 뒤 커밋. 맵 연결 없음. 게임 쪽 커밋 해시는 받으면 적음.
+
+- 2026-12-08 게임 쪽 커밋 (dreamsquad-48):
+  - dreamsquad 5b2c3ec4 "Add the Train Platform theme", 브랜치 feature/train-platform-theme(master 23c01d4c 위 한 커밋), 187 파일: 테마 폴더 91 + .meta 94, 폴더 .meta, Addressables `features/map/themes/TrainPlatform`(Map Runtime Visuals Local).
+  - 맵 연결 없음(Presentations, OfficialMaps 그대로).
+  - 검사: THEME_MANIFEST 해시 90개 일치, Unity 가져오기 오류 없음, EditMode MapVisualRegistrationTests·MapThemeFillTests·ThemeContentManifestTests 33/33 통과.
+  - 사용자가 커밋과 master 푸시를 승인. 푸시는 gitlab SSH 시간 초과(VPN 꺼짐)로 아직. 다시 연결되면 게임 세션이 푸시하고, rebase로 해시가 바뀌면 알려 주기로 함.
+
 ## Tripo
 
 | 항목 | 갈래 | 이유 | Tripo 작업/모델 ID | 마무리 | 목표·결과 면 수 | 참고 크레딧 | 누적 |
