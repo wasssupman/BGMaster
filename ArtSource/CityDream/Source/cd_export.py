@@ -20,7 +20,10 @@ THEME = Path(bpy.data.filepath).resolve().parent
 ROOT = THEME.parents[1]
 ART = ROOT / "Assets" / "Art" / "CityDream"
 PROPS = ART / "Props"
-ARENA = (21.0, 12.0)
+# the battle area from the pinned composition (29 x 12 since 2026-12-11, its centre 4 m toward +x: CityDreamBuilder
+# moves the helper there; the shared builder centres it)
+_COMP = json.loads((THEME / "Source" / "composition.json").read_text())
+ARENA = tuple(float(v) for v in _COMP["board"])
 ZONES = {"SCN_Hero": "Hero", "SCN_Props": "Dressing"}
 
 

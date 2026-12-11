@@ -739,8 +739,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 134a19b86a81b44a68cb87ed243e29b7, type: 2}
-  - {fileID: 2100000, guid: 9d155efc5dd6e4ca586d9c2837f99561, type: 2}
-  - {fileID: 2100000, guid: 250729d989db7469fb27c6a2868c78cd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4152,7 +4150,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Somnia.Features.Map.ThemeContent::Somnia.Features.Map.MapTheme
   themeKey: CityDream
-  boardWidth: 21
+  boardWidth: 29
   boardHeight: 12
   compactBoardWidth: 0
   groundY: -0.19

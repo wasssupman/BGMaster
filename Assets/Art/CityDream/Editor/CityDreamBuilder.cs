@@ -15,7 +15,8 @@ using UnityEngine.SceneManagement;
 // (user 2026-12-10): the battle camera is turned 30 degrees so the avenue runs diagonally across the screen. Since
 // 2026-12-11 the camera is the iso composition (Tools/Composition): the theme's pinned copy
 // ArtSource/CityDream/Source/composition.json, framed by ThemeStageKit.FrameBoard like the game frames a board.
-// Blender side: ArtSource/CityDream/Source (cd_scene.py, cd_export.py). Battle area 21 x 12 m.
+// Blender side: ArtSource/CityDream/Source (cd_scene.py, cd_export.py). Battle area 21 x 12 m, grown to 29 x 12 toward
+// the upper right on 2026-12-11 ("맞아 29칸으로 늘려 진행해"): the board's size and centre come from the composition.
 public static class CityDreamBuilder
 {
     internal const string Root = "Assets/Art/CityDream";
@@ -28,6 +29,7 @@ public static class CityDreamBuilder
     static ThemeStageKit.Composition? composition;
     static ThemeStageKit.Composition Composition => composition ??= ThemeStageKit.LoadComposition(CompositionPath);
     public static float LensFov => Composition["battle"].Fov;
+    static Vector2 Arena { get { var c = ThemeStageKit.LoadComposition(CompositionPath); return new Vector2(c.BoardWidth, c.BoardHeight); } }
 
     static ThemeSceneBuilder.ExtraMaterial X(string name, string tex = null, bool repeat = false) =>
         new() { mat = "M_CD_" + name, tex = "T_CD_" + (tex ?? name), wrap = repeat ? TextureWrapMode.Repeat : TextureWrapMode.Clamp };
@@ -65,7 +67,7 @@ public static class CityDreamBuilder
             ["Lamp"] = new() { color = new Color(1f, .72f, .42f), range = 6f, intensity = 1.5f },
         },
         DefaultLight = "Lamp",
-        ArenaSize = new Vector2(21f, 12f),
+        ArenaSize = Arena,
         // dusk (concept_20261210-143214): lilac ambient, a low warm sun from the south (Blender TO_SUN C_south, 38 deg up)
         // lighting the building fronts gold, blue-violet shade
         Ambient = new Color(.64f, .55f, .74f), Background = new Color(.40f, .34f, .54f),   // polish 2: lighter lilac dusk (concept)
@@ -139,9 +141,14 @@ public static class CityDreamBuilder
         composition = null;                                    // re-read the pinned composition on every build
         ThemeStageKit.LogProfileDifference(CompositionPath);
         Theme.ExtraMaterials = Extras();
+        Theme.ArenaSize = Arena;
         ThemeSceneBuilder.Build(Theme);
         var scene = SceneManager.GetActiveScene();
         if (scene.path != ScenePath) throw new InvalidOperationException("The CityDream layout did not build.");
+        // the shared builder centres the battle area helper; this board's centre lies BoardCenter from the origin
+        // (Blender x -> Unity -x)
+        var helper = GameObject.Find(Title).transform.Cast<Transform>().FirstOrDefault(t => t.name.StartsWith("Battle Area"));
+        if (helper) helper.localPosition = new Vector3(-Composition.BoardCenter.x, helper.localPosition.y, -Composition.BoardCenter.y);
         foreach (var n in new[] { "Falling Confetti", Theme.MotesName })
         {
             var go = GameObject.Find(n);
@@ -203,14 +210,14 @@ public static class CityDreamBuilder
 
     // ------------------------------------------------------------------ the iso camera
     /// <summary>The composition's battle shot framed like the game (ThemeStageKit.FrameBoard, game coordinates, cell (0,0)
-    /// at the origin), mapped into this scene: the board centred on the origin, the content turned 180 about y.</summary>
+    /// at the origin), mapped into this scene: the scene's origin at the composition's OriginCell (the board centre
+    /// until 2026-12-11; 4 m off it since the board grew to 29 x 12), the content turned 180 about y.</summary>
     public static (Vector3 pos, Quaternion rot) IsoFrame(float aspect)
     {
         var c = Composition;
         var f = ThemeStageKit.FrameBoard(c.BoardWidth, c.BoardHeight, aspect, c["battle"]);
-        var center = new Vector3((c.BoardWidth - 1) * .5f, 0f, (c.BoardHeight - 1) * .5f);
         var back = Quaternion.Euler(0f, -180f, 0f);
-        return (back * (f.Position - center), back * f.Rotation);
+        return (back * (f.Position - c.OriginCell), back * f.Rotation);
     }
 
     public static void ApplyIso(Camera cam, float aspect)

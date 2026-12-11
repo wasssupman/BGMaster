@@ -38,17 +38,24 @@ public static class ThemeStageKit
     // Blender side reads it with Tools/Composition/composition.py. Shots are a named array so JsonUtility can read them.
     [Serializable] class CompositionShotJson { public string name; public float pitch, yaw, fov, framingFov, margin, verticalMargin, screenY, screenX = .5f; }
     [Serializable] class ToleranceJson { public float pitch, yaw, zoneMargin; }
-    [Serializable] class CompositionJson { public string id; public int version; public int[] board; public CompositionShotJson[] shots; public ToleranceJson tolerance; }
+    [Serializable] class CompositionJson { public string id; public int version; public int[] board; public float[] boardCenter; public CompositionShotJson[] shots; public ToleranceJson tolerance; }
 
     public readonly struct Composition
     {
         public readonly string Id; public readonly int Version, BoardWidth, BoardHeight; public readonly Shot[] Shots;
         public readonly float PitchTolerance, YawTolerance;
-        public Composition(string id, int version, int w, int h, Shot[] shots, float pitchTolerance, float yawTolerance)
+        /// <summary>Where the board's centre lies in the theme's world, metres (x: game x, y: game z); zero unless the
+        /// board was grown to one side with the theme left in place (CityDream 29 x 12).</summary>
+        public readonly Vector2 BoardCenter;
+        public Composition(string id, int version, int w, int h, Shot[] shots, float pitchTolerance, float yawTolerance,
+                           Vector2 boardCenter = default)
         {
             Id = id; Version = version; BoardWidth = w; BoardHeight = h; Shots = shots;
-            PitchTolerance = pitchTolerance; YawTolerance = yawTolerance;
+            PitchTolerance = pitchTolerance; YawTolerance = yawTolerance; BoardCenter = boardCenter;
         }
+        /// <summary>The game cell coordinates of the theme's world origin (the BGMaster scene's origin): the board's
+        /// centre ((w - 1) / 2, (h - 1) / 2) less BoardCenter. A theme builder places its content there.</summary>
+        public Vector3 OriginCell => new((BoardWidth - 1) * .5f - BoardCenter.x, 0f, (BoardHeight - 1) * .5f - BoardCenter.y);
         public Shot this[string name]
         {
             get
@@ -65,7 +72,8 @@ public static class ThemeStageKit
         var shots = j.shots.Select(s => new Shot(s.name, s.pitch, s.fov, s.framingFov, s.margin, s.verticalMargin, s.screenY,
                                                  screenX: s.screenX, yaw: s.yaw)).ToArray();
         if (j.tolerance == null) throw new InvalidOperationException("composition without tolerance: " + path);
-        return new Composition(j.id, j.version, j.board[0], j.board[1], shots, j.tolerance.pitch, j.tolerance.yaw);
+        var center = j.boardCenter is { Length: 2 } c ? new Vector2(c[0], c[1]) : Vector2.zero;
+        return new Composition(j.id, j.version, j.board[0], j.board[1], shots, j.tolerance.pitch, j.tolerance.yaw, center);
     }
 
     // The composition as the game's map tool reads it from THEME_MANIFEST.json (dreamsquad MapThemeComposition, agreed

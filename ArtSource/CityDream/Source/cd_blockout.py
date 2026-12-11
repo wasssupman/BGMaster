@@ -33,8 +33,8 @@ def _load(name, path):
 sys.dont_write_bytecode = True          # fest_kit's __pycache__ is tracked in git; do not rewrite it
 fest_kit = _load("fest_kit", ROOT / "ArtSource/StreetFestival/Source/fest_kit.py")
 
-ARENA = (21.0, 12.0)                     # recommended default, user "니가 권장한대로" (2026-12-10)
-fest_kit.set_arena(*ARENA)
+# the battle area: 21 x 12 (user "니가 권장한대로", 2026-12-10), grown to 29 x 12 toward the upper right on 2026-12-11
+# ("맞아 29칸으로 늘려 진행해"); the size and where its centre lies come from the pinned composition below
 
 # ---------------------------------------------------------------- iso camera (shared composition, 2026-12-11)
 # The theme's pinned composition, Source/composition.json (a copy of Tools/Composition/iso.json), framed by the shared
@@ -42,7 +42,9 @@ fest_kit.set_arena(*ARENA)
 composition = _load("composition", ROOT / "Tools/Composition/composition.py")
 COMP = composition.load(theme="CityDream")
 _SHOT = composition.shot(COMP, "battle")
-assert tuple(composition.board(COMP)) == ARENA, "composition board and ARENA differ"
+ARENA = composition.board(COMP)
+ARENA_CENTER = composition.board_center(COMP)       # (4, 0) since 2026-12-11: the board is not centred on the origin
+fest_kit.set_arena(*ARENA)
 ISO_PITCH, ISO_YAW = float(_SHOT["pitch"]), float(_SHOT["yaw"])
 FRAMING_FOV, LENS_FOV = float(_SHOT["framingFov"]), float(_SHOT["fov"])
 MARGIN, V_MARGIN, SCREEN_Y, SCREEN_X = _SHOT["margin"], _SHOT["verticalMargin"], _SHOT["screenY"], _SHOT["screenX"]
@@ -52,7 +54,8 @@ def iso_camera(pitch, yaw, aspect, width=ARENA[0], depth=ARENA[1]):
     """Blender location and rotation of the battle camera (yaw > 0 stands it south-west of the board). Pitch and yaw
     other than the composition's are the angle test's alternatives."""
     loc, _, _ = composition.frame(dict(_SHOT, pitch=pitch, yaw=yaw), aspect, width, depth)
-    return Vector(loc), Euler((math.radians(90.0 - pitch), 0.0, math.radians(-yaw)), "XYZ")
+    loc = Vector(loc) + Vector((ARENA_CENTER[0], ARENA_CENTER[1], 0.0))
+    return loc, Euler((math.radians(90.0 - pitch), 0.0, math.radians(-yaw)), "XYZ")
 
 
 # ---------------------------------------------------------------- world plan values
@@ -329,7 +332,7 @@ def build(sc):
     bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5)
     bmesh.ops.scale(bm, vec=(ARENA[0], ARENA[1], 1), verts=bm.verts)
     area = mesh_obj(c_help, "HLP_BattleArea", bm, [])
-    area.location.z = Z_ROAD + 0.03
+    area.location = (ARENA_CENTER[0], ARENA_CENTER[1], Z_ROAD + 0.03)
     area.display_type = "WIRE"
     area.hide_render = True
 
@@ -371,9 +374,10 @@ def area_frame(sc):
     bsdf.inputs["Emission Strength"].default_value = 1.5
     w, d, t = ARENA[0] / 2, ARENA[1] / 2, 0.06
     z0, z1 = Z_ROAD + 0.02, Z_ROAD + 0.08
+    cx, cy = ARENA_CENTER
     for name, lo, hi in (("S", (-w, -d - t, z0), (w, -d + t, z1)), ("N", (-w, d - t, z0), (w, d + t, z1)),
                          ("W", (-w - t, -d, z0), (-w + t, d, z1)), ("E", (w - t, -d, z0), (w + t, d, z1))):
-        box(c, f"TMP_Frame_{name}", lo, hi, mat)
+        box(c, f"TMP_Frame_{name}", (lo[0] + cx, lo[1] + cy, lo[2]), (hi[0] + cx, hi[1] + cy, hi[2]), mat)
     return c
 
 

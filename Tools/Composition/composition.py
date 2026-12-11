@@ -48,6 +48,13 @@ def board(comp):
     return float(w), float(d)
 
 
+def board_center(comp):
+    """Where the board's centre lies in the theme's world (Blender x, y = game x, z, metres). (0, 0) unless the board
+    was grown to one side with the theme left in place (CityDream 29 x 12, 2026-12-11: "boardCenter": [4, 0])."""
+    cx, cy = comp.get("boardCenter", (0.0, 0.0))
+    return float(cx), float(cy)
+
+
 # ------------------------------------------------------------------------------------------------ maths
 def _rot(pitch, yaw):
     """Camera axes (right, up, forward) for Blender Euler((90 - pitch), 0, -yaw)."""
@@ -65,7 +72,8 @@ def _dot(a, b):
 
 
 def frame(s, aspect, width, depth):
-    """Camera location and axes framing the width x depth board the way the game does."""
+    """Camera location and axes framing the width x depth board the way the game does, relative to the board's centre
+    (add board_center for the theme's world)."""
     right, up, fwd = _rot(s["pitch"], s.get("yaw", 0.0))
     tan_y = math.tan(math.radians(s.get("framingFov") or s["fov"]) / 2)
     tan_x = tan_y * aspect
@@ -90,6 +98,8 @@ def blender_camera(comp, aspect=16 / 9, name="battle"):
     """(location, rotation_euler XYZ in radians, vertical lens angle in radians) for a Blender camera."""
     s = shot(comp, name)
     loc, _, _ = frame(s, aspect, *board(comp))
+    cx, cy = board_center(comp)
+    loc = (loc[0] + cx, loc[1] + cy, loc[2])
     euler = (math.radians(90.0 - s["pitch"]), 0.0, math.radians(-s.get("yaw", 0.0)))
     return loc, euler, math.radians(s["fov"])
 
@@ -117,11 +127,13 @@ def card_tilt(comp, name="battle"):
 # ------------------------------------------------------------------------------------------------ precision zone
 def _cameras(comp, shots, aspects):
     w, d = board(comp)
+    cx, cy = board_center(comp)
     out = []
     for name in shots:
         s = shot(comp, name)
         for a in aspects:
             loc, axes, _ = frame(s, a, w, d)
+            loc = (loc[0] + cx, loc[1] + cy, loc[2])
             ty = math.tan(math.radians(s["fov"]) / 2)
             out.append((loc, axes, ty, ty * a))       # lens half-angle tangents
     return out

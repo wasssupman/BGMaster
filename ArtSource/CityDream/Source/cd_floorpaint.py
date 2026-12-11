@@ -252,6 +252,97 @@ def soften(k, source=None):
     print("FLOOR SOFTEN", k, "from", source or "T_CD_FloorPaint.png", "copy", stamp)
 
 
+def extend(old_albedo, old_rect):
+    """Grow the painted floor to the current FLOOR_RECT without repainting (2026-12-11, the board grew to 29 x 12 and
+    the wider view sees past the old rectangle). The painting is the tiled floor times a smooth light gain; inside the
+    old rectangle the gain is recovered exactly (T_CD_FloorPaint over the old albedo, `old_albedo`, at `old_rect`
+    "r0,r1,f0,f1"), and beyond it each texel takes the gain of the nearest painted floor of its kind (lawn, road,
+    sidewalk), as compose already does past the 16:9 frame. Run after `base` has rendered the new rectangle's albedo."""
+    import numpy as np
+    from PIL import Image
+
+    def load(path):
+        return np.asarray(Image.open(path).convert("RGB")).astype(np.float64) / 255.0
+
+    def lin(a):
+        return np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
+
+    def srgb(a):
+        a = np.clip(a, 0, 1)
+        return np.where(a <= 0.0031308, a * 12.92, 1.055 * a ** (1 / 2.4) - 0.055)
+
+    def box(x, r):
+        for ax in (0, 1):
+            pad = [(0, 0)] * x.ndim
+            pad[ax] = (r + 1, r)
+            c = np.cumsum(np.pad(x, pad, mode="edge"), axis=ax)
+            x = (np.take(c, np.arange(2 * r + 1, c.shape[ax]), axis=ax)
+                 - np.take(c, np.arange(0, c.shape[ax] - 2 * r - 1), axis=ax)) / (2 * r + 1)
+        return x
+
+    def blur(x, sigma):
+        r = max(1, int(round((math.sqrt(4 * sigma * sigma + 1) - 1) / 2)))
+        for _ in range(3):
+            x = box(x, r)
+        return x
+
+    def quarter(a):                                                   # 4 x 4 mean
+        h, w = a.shape[0] // 4, a.shape[1] // 4
+        return a[:h * 4, :w * 4].reshape(h, 4, w, 4, -1).mean(axis=(1, 3))
+
+    o0, o1, g0, g1 = (float(v) for v in old_rect.split(","))
+    t_old, b_old, b_new = load(TEX / "T_CD_FloorPaint.png"), load(old_albedo), load(BASE)
+    lg_old = np.log(np.maximum(quarter(lin(t_old)), 1e-5) / np.maximum(quarter(lin(b_old)), 1e-5))
+    oh, ow = lg_old.shape[:2]
+    cam = json.loads(CAMERA.read_text())
+    r0, r1, f0, f1 = cam["rect"]
+    small = quarter(b_new)
+    sh, sw = small.shape[:2]
+    rg, fg = np.meshgrid(r0 + (np.arange(sw) + 0.5) / sw * (r1 - r0), f1 - (np.arange(sh) + 0.5) / sh * (f1 - f0))
+    u = (rg - o0) / (o1 - o0) * ow - 0.5                              # old quarter texel coordinates
+    v = (g1 - fg) / (g1 - g0) * oh - 0.5
+    inside = (u >= 1) & (u <= ow - 2) & (v >= 1) & (v <= oh - 2)
+    uc, vc = np.clip(u, 0, ow - 1.001), np.clip(v, 0, oh - 1.001)
+    x0, y0 = np.floor(uc).astype(int), np.floor(vc).astype(int)
+    dx, dy = (uc - x0)[..., None], (vc - y0)[..., None]
+    lg = (lg_old[y0, x0] * (1 - dx) * (1 - dy) + lg_old[y0, x0 + 1] * dx * (1 - dy)
+          + lg_old[y0 + 1, x0] * (1 - dx) * dy + lg_old[y0 + 1, x0 + 1] * dx * dy)
+    # surface kinds from the tiled floor's own colours, as compose
+    lum = small @ np.array([0.2126, 0.7152, 0.0722])
+    green = (small[..., 1] > small[..., 0] * 1.08) & (small[..., 1] > small[..., 2] * 1.15)
+    paint = (lum > 0.55) | ((small[..., 0] > 0.55) & (small[..., 2] < small[..., 0] * 0.6))
+    road = (lum < 0.40) & ~green
+    road = road | (paint & (blur(road.astype(np.float64), 6) > 0.35))
+    out = np.where(inside[..., None], lg, 0.0)
+    for kind in (green, road, ~green & ~road):
+        known = (inside & kind).astype(np.float64)
+        done = inside & kind
+        for sigma in (3, 6, 12, 24, 48, 96, 192):
+            if done[kind].all():
+                break
+            wk = blur(known, sigma)
+            val = blur(lg * known[..., None], sigma) / np.maximum(wk, 1e-6)[..., None]
+            ok = kind & ~done & (wk > 0.02)
+            out[ok] = val[ok]
+            done |= ok
+        rest = kind & ~done
+        if rest.any() and known.any():
+            out[rest] = np.median(lg[known > 0], axis=0)
+    # soften only the new part's seam: inside stays exactly the old gain
+    soft = blur(out, 1.5)
+    out = np.where(inside[..., None], out, soft)
+    th, tw = b_new.shape[:2]
+    gain = np.stack([np.asarray(Image.fromarray(np.exp(out[..., c]).astype(np.float32)).resize((tw, th), Image.BILINEAR))
+                     for c in range(3)], -1)
+    result = srgb(lin(b_new) * gain)
+    img = Image.fromarray((result * 255 + 0.5).astype(np.uint8))
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    img.save(TEX / "T_CD_FloorPaint.png")
+    img.save(TEX / "src" / f"floorpaint_{stamp}.png")
+    print("FLOOR EXTEND", f"old rect {old_rect} -> {cam['rect']}, texels from the old painting {inside.mean() * 100:.0f} %",
+          "copy", stamp)
+
+
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     if args and args[0] == "base":
@@ -260,5 +351,7 @@ if __name__ == "__main__":
         compose(*args[1:])
     elif args and args[0] == "soften":
         soften(*args[1:])
+    elif args and args[0] == "extend":
+        extend(*args[1:])
     else:
         raise SystemExit(__doc__)

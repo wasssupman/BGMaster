@@ -13,7 +13,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-// CityDream (someone's dream of an empty New York avenue at dusk, ArtSource/CityDream/PRODUCTION.md; 21 x 12) as the
+// CityDream (someone's dream of an empty New York avenue at dusk, ArtSource/CityDream/PRODUCTION.md; 29 x 12 since
+// 2026-12-11, grown from 21 x 12 toward the upper right with the city left in place) as the
 // game's map theme, the first theme in the iso composition (Tools/Composition/iso.json; the theme's pinned copy
 // ArtSource/CityDream/Source/composition.json). After TrainPlatformGame: the BGMaster scene (Assets/Scenes/CityDream.unity,
 // built by CityDreamBuilder) is carried over whole.
@@ -49,8 +50,9 @@ public static class CityDreamGame
     const string GamePrefabGuid = "20780d0c0fd949248ea5ff8f24631148";     // new theme (uuidgen 2026-12-11)
     const float GroundY = -.19f;
     const float Lift = 0f;                                                  // the avenue is the scene's y 0
-    static readonly Vector3 BoardCenter = new(10f, 0f, 5.5f);
-    internal static Vector3 ContentOffset => BoardCenter + Vector3.up * (GroundY - Lift);
+    // the board and where the city sits on it: the pinned composition (29 x 12, the city's origin on cell (10, 5.5))
+    static ThemeStageKit.Composition Composition => ThemeStageKit.LoadComposition(CityDreamBuilder.CompositionPath);
+    internal static Vector3 ContentOffset => Composition.OriginCell + Vector3.up * (GroundY - Lift);
     static readonly string[] Groups = { "World", "Dressing", "Hero", "Ambience", "Light Sockets" };   // below "City Dream"
     // additive unlit cards (CityDreamBuilder.LitMaterials): no additive shader in ThemeContent
     static readonly HashSet<string> DroppedMats = new() { "M_CD_Steam", "M_CD_Haze", "M_CD_Halo" };
@@ -226,14 +228,15 @@ public static class CityDreamGame
         var theme = root.AddComponent<MapTheme>();
         var so = new SerializedObject(theme);
         so.FindProperty("themeKey").stringValue = Theme;
-        so.FindProperty("boardWidth").intValue = 21;
-        so.FindProperty("boardHeight").intValue = 12;
+        var comp = Composition;
+        so.FindProperty("boardWidth").intValue = comp.BoardWidth;
+        so.FindProperty("boardHeight").intValue = comp.BoardHeight;
         so.FindProperty("compactBoardWidth").intValue = 0;
         so.FindProperty("groundY").floatValue = GroundY;
         so.ApplyModifiedPropertiesWithoutUndo();
 
-        // BGMaster's frame (battle area centred on the origin, the iso camera at the board's lower left after the turn)
-        // turned 180 deg onto the board centre, the avenue at groundY
+        // BGMaster's frame (the city's origin, the iso camera at the board's lower left after the turn) turned 180 deg onto
+        // the composition's OriginCell, the avenue at groundY
         content = new GameObject("City dream (BGMaster CityDream)").transform;
         content.SetParent(root.transform, false);
         content.localPosition = ContentOffset;
@@ -431,14 +434,16 @@ public static class CityDreamGame
     // ------------------------------------------------------------------ captures
     // The iso composition's one shot: the game's map tool puts it into the map's placement, battle and result shots
     // (user 2026-12-11), so one set covers all three. Drawn with the game's render settings (GameMirror) at the shadow
-    // distance the iso map gets (MapCameraSettings.shadowDistance, about 80 m for 21 x 12; the mirror's 50 m would leave
-    // the whole visible floor without cast shadows). The mirror asset is changed in memory only and put back.
-    const float MapShadowDistance = 80f;
+    // distance the iso map gets (MapCameraSettings.shadowDistance: about 80 m for 21 x 12, 100 m for 29 x 12; the mirror's
+    // 50 m would leave the whole visible floor without cast shadows). The mirror asset is changed in memory only.
+    const float MapShadowDistance = 100f;
 
     public static void Capture()
     {
         string stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
-        var shot = ThemeStageKit.LoadComposition(CityDreamBuilder.CompositionPath)["battle"];
+        var comp = Composition;
+        var shot = comp["battle"];
+        int W = comp.BoardWidth, D = comp.BoardHeight;
         using var gameRendering = ThemeStageKit.GameRendering();
         var urp = (UniversalRenderPipelineAsset)QualitySettings.renderPipeline;
         float shadowDistance = urp.shadowDistance;
@@ -456,18 +461,18 @@ public static class CityDreamGame
             Shader.SetGlobalFloat(ThemeStage.SettledTimeId, -1e4f);
             foreach (var (aspect, w) in new[] { ("4x3", 1440), ("16x9", 1920), ("21x9", 2520) })
             {
-                ThemeStageKit.Apply(cam, ThemeStageKit.FrameBoard(21, 12, w / 1080f, shot));
+                ThemeStageKit.Apply(cam, ThemeStageKit.FrameBoard(W, D, w / 1080f, shot));
                 ThemeStageKit.Render(cam, $"{Renders}/game_citydream_iso_{aspect}_{stamp}.png", w, 1080, magenta);
             }
             // the game's fill test sizes without MSAA (2026-12-11: MSAA 4 hid one-pixel gaps the game test found):
             // count the magenta in these before showing anything
             foreach (var (aspect, w, h) in new[] { ("4x3", 1200, 900), ("16x9", 1600, 900), ("21x9", 2100, 900) })
             {
-                ThemeStageKit.Apply(cam, ThemeStageKit.FrameBoard(21, 12, (float)w / h, shot));
+                ThemeStageKit.Apply(cam, ThemeStageKit.FrameBoard(W, D, (float)w / h, shot));
                 ThemeStageKit.Render(cam, $"{Renders}/game_citydream_fill_{aspect}_{stamp}.png", w, h, magenta, msaa: 1);
             }
             Shader.SetGlobalFloat(ThemeStage.SettledTimeId, ThemeStage.NotSettled);
-            ThemeStageKit.Apply(cam, ThemeStageKit.FrameBoard(21, 12, 16f / 9f, shot));
+            ThemeStageKit.Apply(cam, ThemeStageKit.FrameBoard(W, D, 16f / 9f, shot));
             foreach (double t in new[] { 0.0, 1.0, 2.0, 3.0, 3.6, 4.5, 5.0 })
             {
                 stage.PoseEntrance(t);

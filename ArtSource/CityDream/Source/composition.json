@@ -2,7 +2,9 @@
   "id": "iso",
   "version": 1,
   "about": "Iso composition (CityDream, user 2026-12-11: keep 45/30/22 on a 21x12 board, units look about 70 % size). Shots as the game's map camera shots plus yaw: game MapCameraShot yawDegrees (planned); framingFov = game framingFieldOfView; screenX has no map-shot field in the game (default .5). Placement and result shots: the game has not decided (a 90 deg top-down placement shot is outside the pitch tolerance and needs its own rule). Copy this file to ArtSource/<Theme>/Source/composition.json when a theme starts; never edit the copy to follow later profile changes.",
-  "board": [21, 12],
+  "board": [29, 12],
+  "boardCenter": [4, 0],
+  "boardNote": "2026-12-11 user \"맞아 29칸으로 늘려 진행해\": the board grows from 21 x 12 toward the screen's upper right (game +x, Blender +x) by 8 cells; the theme stays where it was built, so the board's centre lies 4 m from the world origin (boardCenter: Blender x, y = game x, z). The game's heart sits on the board's first column, (0, 5.5).",
   "shots": [
     { "name": "battle", "pitch": 45, "yaw": 30, "fov": 22, "framingFov": 24, "margin": 0.96, "verticalMargin": 0.64, "screenY": 0.54, "screenX": 0.5 }
   ],

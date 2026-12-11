@@ -1,13 +1,13 @@
 {
  "arena": {
-  "width": 21.0,
+  "width": 29.0,
   "depth": 12.0
  },
  "camera": {
   "position": [
-   21.8696,
-   42.2766,
-   37.8793
+   22.0567,
+   50.3708,
+   45.1316
   ],
   "note": "theme-local iso camera, cd_blockout.iso_camera"
  },
@@ -336,9 +336,9 @@
    "prefab": "SM_CD_Haze",
    "zone": "Dressing",
    "position": [
-    -23.7663,
-    4.3496,
-    1.2059
+    -32.4752,
+    4.402,
+    1.629
    ],
    "yaw": 30.0
   },
@@ -347,9 +347,9 @@
    "prefab": "SM_CD_Haze",
    "zone": "Dressing",
    "position": [
-    -31.2086,
-    4.159,
-    4.628
+    -38.5065,
+    4.3362,
+    7.3654
    ],
    "yaw": 30.0
   },
@@ -358,9 +358,9 @@
    "prefab": "SM_CD_Haze",
    "zone": "Dressing",
    "position": [
-    -17.0185,
-    4.8006,
-    6.5174
+    -24.9329,
+    4.928,
+    10.9406
    ],
    "yaw": 30.0
   },
@@ -369,9 +369,9 @@
    "prefab": "SM_CD_Haze",
    "zone": "Dressing",
    "position": [
-    -15.133,
-    4.4627,
-    -4.4986
+    -20.9661,
+    4.482,
+    -7.3294
    ],
    "yaw": 30.0
   },

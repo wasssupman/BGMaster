@@ -47,6 +47,16 @@ def seen(points, margin=0.04):
     return BO.composition.seen(points, BO.COMP, margin_m=0.0, screen_margin=margin)
 
 
+def frame_ground(aspect, u, v):
+    """The ground point (x, y) the battle camera sees at screen fraction (u, v) from the top left."""
+    loc, rot = BO.iso_camera(BO.ISO_PITCH, BO.ISO_YAW, aspect)
+    ty = math.tan(math.radians(BO.LENS_FOV) / 2)
+    m = rot.to_matrix()
+    d = m @ Vector(((2 * u - 1) * ty * aspect, (1 - 2 * v) * ty, -1.0))
+    t = -loc.z / d.z
+    return loc.x + t * d.x, loc.y + t * d.y
+
+
 # ----------------------------------------------------------------------------------------------- materials
 # name: (placeholder colour, texture file or None, metres per UV unit for box-mapped tiles)
 MATS = {
@@ -538,9 +548,11 @@ def build_paint(c):
 # variation, the far corner's air. cd_floorpaint.py makes it: the tiled floor rendered from above, lit by Codex's
 # painting of the battle view. The rectangle is aligned to the iso screen (yaw 30) and covers the 21:9 frame's floor
 # (67.3 x 34.2 m) with a margin: 70 x 35 m on 4096 x 2048 (58.5 px/m).
+# 2026-12-11, board 29 x 12: the wider view sees r -36.6..43.6, f -16.1..24.6; 85 x 42.5 m (48.2 px/m, the screen is
+# ~38 px/m at 1080p). The painting was grown, not repainted: cd_floorpaint.py extend (old rect -35, 35, -16.5, 18.5).
 FLOOR_R = (math.cos(math.radians(BO.ISO_YAW)), -math.sin(math.radians(BO.ISO_YAW)))   # screen right, on the ground
 FLOOR_F = (-FLOOR_R[1], FLOOR_R[0])                                                   # away from the camera
-FLOOR_RECT = (-35.0, 35.0, -16.5, 18.5)                                               # r0, r1, f0, f1 (m)
+FLOOR_RECT = (-38.0, 47.0, -16.6, 25.9)                                               # r0, r1, f0, f1 (m)
 FLOOR_TEX = TEX / "T_CD_FloorPaint.png"
 
 
@@ -1427,8 +1439,12 @@ def build(sc):
     # 2026-12-11: camera-facing cards over the ground points the frame's upper-right corner sees (16:9 corner
     # (31.7, 3.6), 21:9 corner (38.6, -0.4), right edge 30 % down (22.2, -6.3), top edge 70 % across (18.4, 11.3)),
     # each lifted 8 m toward the camera along its sight line so the card's lower half clears the ground
+    # 2026-12-11 (board 29 x 12): the points come from the frame itself (screen fractions from the top left), so the
+    # cards follow the camera: the 16:9 and 21:9 corners, the right edge 30 % down, the top edge 70 % across
     cam_loc, _ = BO.iso_camera(BO.ISO_PITCH, BO.ISO_YAW, 16 / 9)
-    for i, (x, y) in enumerate(((29.0, 3.0), (37.0, -1.0), (22.0, -2.5), (19.5, 9.5))):
+    haze_points = [frame_ground(16 / 9, .97, .06), frame_ground(21 / 9, .98, .10), frame_ground(16 / 9, .99, .30),
+                   frame_ground(16 / 9, .70, .02)]
+    for i, (x, y) in enumerate(haze_points):
         g = Vector((x, y, 0.0))
         place(c_props, haze, g + (cam_loc - g).normalized() * 8.0, math.radians(-BO.ISO_YAW), name=f"PRP_Haze{i}")
     # north sidewalk cluster west of the shelter (the concept's lamp, hydrant, news boxes, basket)
@@ -1481,7 +1497,7 @@ def build(sc):
     bm.free()
     area = bpy.data.objects.new("HLP_BattleArea", me)
     c_help.objects.link(area)
-    area.location.z = 0.03
+    area.location = (BO.ARENA_CENTER[0], BO.ARENA_CENTER[1], 0.03)
     area.display_type = "WIRE"
     area.hide_render = True
     cam = bpy.data.cameras.new("CAM_Battle")
