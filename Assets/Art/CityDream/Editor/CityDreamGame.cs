@@ -19,13 +19,14 @@ using UnityEngine.Rendering.Universal;
 // ArtSource/CityDream/Source/composition.json). After TrainPlatformGame: the BGMaster scene (Assets/Scenes/CityDream.unity,
 // built by CityDreamBuilder) is carried over whole.
 //  * meshes, textures and materials copied into Game/ with their own stable GUIDs;
-//  * materials on the shared shaders: Theme Cel with the scene's values; the URP Unlit glows (lit windows, shopfronts,
-//    the bus glass, lamp heads) on Theme Unlit. The game draws Theme Cel's inverted-hull outline, so every Theme Cel
-//    material gets _InkWidth / _InkColor (BGMaster width 2.6 x 0.81, as the other themes);
+//  * materials: Theme Cel with the scene's values; every other material (the URP Unlit glows: lit windows, shopfronts,
+//    the bus glass, lamp heads; the additive cards: steam, haze, lamp halos) as the scene has it, same shader, same
+//    values (user 2026-12-12: the game shows the scene as it is, reports/테마 내보내기 원칙 복원 개선안.md). The game
+//    draws Theme Cel's inverted-hull outline, so every Theme Cel material gets _InkWidth / _InkColor (BGMaster width
+//    2.6 x 0.81, as the other themes) until the screen outline goes to the game (pending the device measurement);
 //  * the scene's sun (its own shadow bias 1 / 1) and post (BGMaster's pipeline profile under the scene's Volume), the
 //    light sockets, the pedestrian signals' blink (ThemeMotion);
-//  * left out: the additive cards (steam, haze, lamp halos: ThemeContent has no additive shader), the dust motes
-//    (particles), the battle area helper;
+//  * left out: the battle area helper (BGMaster only);
 //  * the prefab: MapTheme (21 x 12, ground -0.19), the scene turned 180 deg onto the board centre, ThemeStage with the
 //    countdown entrance (the empty bus pulls in, kneels and opens its doors, 5 s, as CityDreamEntrance), saved in the
 //    end pose;
@@ -54,8 +55,6 @@ public static class CityDreamGame
     static ThemeStageKit.Composition Composition => ThemeStageKit.LoadComposition(CityDreamBuilder.CompositionPath);
     internal static Vector3 ContentOffset => Composition.OriginCell + Vector3.up * (GroundY - Lift);
     static readonly string[] Groups = { "World", "Dressing", "Hero", "Ambience", "Light Sockets" };   // below "City Dream"
-    // additive unlit cards (CityDreamBuilder.LitMaterials): no additive shader in ThemeContent
-    static readonly HashSet<string> DroppedMats = new() { "M_CD_Steam", "M_CD_Haze", "M_CD_Halo" };
     const float InkWidth = 2.1f;                                            // BGMaster Harbor Ink 2.6 x 0.81
     static readonly Color InkColor = new(.20f, .15f, .25f, 1f);
     // no outline: the ground layers and the painted floor over them (a hull would trace their far edges), the road
@@ -178,8 +177,7 @@ public static class CityDreamGame
     {
         if (materials.TryGetValue(src, out var m)) return m;
         var cel = AssetDatabase.LoadAssetAtPath<Shader>($"{Shaders}/ThemeCel.shader");
-        var unlit = AssetDatabase.LoadAssetAtPath<Shader>($"{Shaders}/ThemeUnlit.shader");
-        if (!cel || !unlit) throw new InvalidOperationException("ThemeContent shaders missing");
+        if (!cel) throw new InvalidOperationException("ThemeContent shaders missing");
         inputs.Add(AssetDatabase.GetAssetPath(src));
         if (src.shader == cel)
         {
@@ -197,20 +195,29 @@ public static class CityDreamGame
             m.SetFloat("_InkWidth", ink ? InkWidth : 0f);
             m.SetShaderPassEnabled("SRPDefaultUnlit", ink);
         }
-        else if (src.shader && src.shader.name == "Universal Render Pipeline/Unlit")
+        else if (src.shader && src.shader.isSupported)
         {
-            // the glows (lit windows, shopfronts, the bus glass, lamp heads): the same colour, unlit, over 1 for the bloom;
-            // the flat ones (no painting) take Theme Unlit's white
-            m = Mat(src.name, unlit);
-            m.SetTexture("_BaseMap", GameTexture(src.GetTexture("_BaseMap"), inputs));
-            m.SetTextureScale("_BaseMap", src.GetTextureScale("_BaseMap"));
-            m.SetTextureOffset("_BaseMap", src.GetTextureOffset("_BaseMap"));
-            // URP Unlit's colour is an sRGB colour (Unity linearises it for the GPU); Theme Unlit's is [HDR], passed as
-            // it is: carry the linear value, or the orange glass draws pale yellow (first game capture, 2026-12-11)
-            var c = src.GetColor("_BaseColor");
-            m.SetColor("_BaseColor", new Color(Mathf.GammaToLinearSpace(c.r), Mathf.GammaToLinearSpace(c.g), Mathf.GammaToLinearSpace(c.b), c.a));
+            // everything else goes as the scene has it (the URP Unlit glows, the additive cards): same shader, keywords,
+            // queue, passes and values; only its textures move into Game/
+            var shader = src.shader;
+            m = Mat(src.name, shader);
+            m.CopyPropertiesFromMaterial(src);
+            ThemeStageKit.OnlyShaderProperties(m);
+            m.shaderKeywords = src.shaderKeywords;
+            m.renderQueue = src.renderQueue;
+            for (int i = 0; i < shader.passCount; i++)
+            {
+                string tag = shader.FindPassTagValue(i, new ShaderTagId("LightMode")).name;
+                if (!string.IsNullOrEmpty(tag)) m.SetShaderPassEnabled(tag, src.GetShaderPassEnabled(tag));
+            }
+            for (int i = 0; i < ShaderUtil.GetPropertyCount(shader); i++)
+            {
+                if (ShaderUtil.GetPropertyType(shader, i) != ShaderUtil.ShaderPropertyType.TexEnv) continue;
+                string prop = ShaderUtil.GetPropertyName(shader, i);
+                m.SetTexture(prop, GameTexture(src.GetTexture(prop), inputs));
+            }
         }
-        else throw new InvalidOperationException($"no game shader for {src.name} ({src.shader?.name})");
+        else throw new InvalidOperationException($"{src.name}: shader {src.shader?.name} is missing or unsupported");
         EditorUtility.SetDirty(m);
         AssetDatabase.SaveAssetIfDirty(m);
         materials[src] = m;
@@ -248,20 +255,6 @@ public static class CityDreamGame
             var copy = UnityEngine.Object.Instantiate(src.gameObject, content);
             copy.name = name;
         }
-        // the additive cards go with their objects (and a loop left with nothing to move)
-        int dropped = 0;
-        foreach (var mr in content.GetComponentsInChildren<MeshRenderer>(true).ToList())
-        {
-            var names = mr.sharedMaterials.Where(x => x).Select(x => x.name).ToArray();
-            if (!names.Any(DroppedMats.Contains)) continue;
-            if (!names.All(DroppedMats.Contains)) throw new InvalidOperationException($"{PathOf(mr.transform)} mixes an additive card with other materials");
-            UnityEngine.Object.DestroyImmediate(mr.gameObject);
-            dropped++;
-        }
-        foreach (var motion in content.GetComponentsInChildren<ThemeMotion>(true).ToList())
-            if (motion.GetComponentsInChildren<Renderer>(true).Length == 0 && motion.GetComponentsInChildren<Light>(true).Length == 0)
-                UnityEngine.Object.DestroyImmediate(motion.gameObject);
-        Debug.Log($"[CityDreamGame] dropped {dropped} additive cards");
         // meshes, renderers, the point lights and the loops stay; nothing else (the bus's Animator goes: the entrance
         // below binds its own anchor)
         for (int pass = 0; pass < 4; pass++)
@@ -433,10 +426,11 @@ public static class CityDreamGame
 
     // ------------------------------------------------------------------ captures
     // The iso composition's one shot: the game's map tool puts it into the map's placement, battle and result shots
-    // (user 2026-12-11), so one set covers all three. Drawn with the game's render settings (GameMirror) at the shadow
-    // distance the iso map gets (MapCameraSettings.shadowDistance: about 80 m for 21 x 12, 100 m for 29 x 12; the mirror's
-    // 50 m would leave the whole visible floor without cast shadows). The mirror asset is changed in memory only.
-    const float MapShadowDistance = 100f;
+    // (user 2026-12-11), so one set covers all three. Drawn with the game's render settings (GameMirror) at the map's
+    // shadow distance (the mirror asset is changed in memory only).
+    // 2026-12-12 (user "ㄱㄱ 줄여서 진행해"): back to the approved look: map_007 returns to 0, the pipeline's 50 m, which
+    // the approved BGMaster view has (no cast shadow on screen); 100 m was the biggest single difference (parity 5.56/255)
+    const float MapShadowDistance = 50f;
 
     public static void Capture()
     {

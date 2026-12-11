@@ -77,6 +77,16 @@
             "path": "Materials/M_CD_GlassDark.mat"
         },
         {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Halo.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Halo.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Haze.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Haze.mat"
+        },
+        {
             "source": "Assets/Art/CityDream/Game/Materials/M_CD_Hydrant.mat",
             "role": "art",
             "path": "Materials/M_CD_Hydrant.mat"
@@ -147,6 +157,11 @@
             "path": "Materials/M_CD_Sidewalk.mat"
         },
         {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Steam.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Steam.mat"
+        },
+        {
             "source": "Assets/Art/CityDream/Game/Materials/M_CD_Stone.mat",
             "role": "art",
             "path": "Materials/M_CD_Stone.mat"
@@ -202,6 +217,16 @@
             "path": "Meshes/SM_CD_Ground.fbx"
         },
         {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_Halo.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_Halo.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_Haze.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_Haze.fbx"
+        },
+        {
             "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_Hydrant.fbx",
             "role": "art",
             "path": "Meshes/SM_CD_Hydrant.fbx"
@@ -250,6 +275,11 @@
             "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_SignalPole.fbx",
             "role": "art",
             "path": "Meshes/SM_CD_SignalPole.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_Steam.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_Steam.fbx"
         },
         {
             "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_SteamStack.fbx",
@@ -391,8 +421,7 @@
         "Assets/Art/Themes/ThemeContent/Runtime/MapTheme.cs",
         "Assets/Art/Themes/ThemeContent/Runtime/ThemeMotion.cs",
         "Assets/Art/Themes/ThemeContent/Runtime/ThemeStage.cs",
-        "Assets/Art/Themes/ThemeContent/Shaders/ThemeCel.shader",
-        "Assets/Art/Themes/ThemeContent/Shaders/ThemeUnlit.shader"
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeCel.shader"
     ],
     "inputs": [
         "ArtSource/CityDream/CityDream.blend",
@@ -418,6 +447,8 @@
         "Assets/Art/CityDream/M_CD_FloorPaint.mat",
         "Assets/Art/CityDream/M_CD_Foliage.mat",
         "Assets/Art/CityDream/M_CD_GlassDark.mat",
+        "Assets/Art/CityDream/M_CD_Halo.mat",
+        "Assets/Art/CityDream/M_CD_Haze.mat",
         "Assets/Art/CityDream/M_CD_Hydrant.mat",
         "Assets/Art/CityDream/M_CD_IronBlack.mat",
         "Assets/Art/CityDream/M_CD_IronGreen.mat",
@@ -432,6 +463,7 @@
         "Assets/Art/CityDream/M_CD_PropsLit.mat",
         "Assets/Art/CityDream/M_CD_ShopsLit.mat",
         "Assets/Art/CityDream/M_CD_Sidewalk.mat",
+        "Assets/Art/CityDream/M_CD_Steam.mat",
         "Assets/Art/CityDream/M_CD_Stone.mat",
         "Assets/Art/CityDream/M_CD_TileWhite.mat",
         "Assets/Art/CityDream/M_CD_TreeTripo.mat",
@@ -443,6 +475,8 @@
         "Assets/Art/CityDream/Props/SM_CD_BusDoor.fbx",
         "Assets/Art/CityDream/Props/SM_CD_Cone.fbx",
         "Assets/Art/CityDream/Props/SM_CD_Ground.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_Halo.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_Haze.fbx",
         "Assets/Art/CityDream/Props/SM_CD_Hydrant.fbx",
         "Assets/Art/CityDream/Props/SM_CD_LampTripo.fbx",
         "Assets/Art/CityDream/Props/SM_CD_Manholes.fbx",
@@ -453,6 +487,7 @@
         "Assets/Art/CityDream/Props/SM_CD_RoadPaint.fbx",
         "Assets/Art/CityDream/Props/SM_CD_Shelter.fbx",
         "Assets/Art/CityDream/Props/SM_CD_SignalPole.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_Steam.fbx",
         "Assets/Art/CityDream/Props/SM_CD_SteamStack.fbx",
         "Assets/Art/CityDream/Props/SM_CD_SubwayEntrance.fbx",
         "Assets/Art/CityDream/Props/SM_CD_Trees.fbx",
