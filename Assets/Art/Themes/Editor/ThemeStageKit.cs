@@ -18,7 +18,7 @@ public static class ThemeStageKit
     // ------------------------------------------------------------------ the game's camera shots
     // A map camera shot (dreamsquad MapCameraShot / MapCameraStance). Values come from the map's camera settings.
     // Yaw turns the camera about the vertical before the fit (compositions, Tools/Composition; 2026-12-11). 0 is every
-    // standard shot; the game's planned field is MapCameraShot yawDegrees (dreamsquad session, 2026-12-11).
+    // standard shot; the game's field is MapCameraShot yawDegrees (dreamsquad master 7d41a3f20, 2026-12-11).
     public readonly struct Shot
     {
         public readonly string Name;
@@ -61,7 +61,6 @@ public static class ThemeStageKit
         return new Composition(j.id, j.version, j.board[0], j.board[1], shots);
     }
 
-    public static Shot[] LoadShots(string path) => LoadComposition(path).Shots;
 
     /// <summary>Logs (never fixes) a theme's pinned composition that differs in id or version from its profile.</summary>
     public static void LogProfileDifference(string pinnedPath)
@@ -98,8 +97,8 @@ public static class ThemeStageKit
 
     // MIRRORED GAME CODE - keep in step with its source, or the authoring previews drift silently from the game:
     //   dreamsquad Assets/_Project/Runtime/Features/Map/Visuals/Scripts/RuntimeMapVisualCameraFraming.cs
-    //   (CalculateGridFrame + the offsets in Calculate) at master 15ec34af (2026-11-30), plus Shot.Yaw (2026-12-11,
-    //   ahead of the game; checked by the dreamsquad session against 7bd842f1f with Euler(pitch, yaw, 0)); BoardCenter from
+    //   (CalculateGridFrame + the offsets in Calculate) at master 15ec34af (2026-11-30), plus Shot.Yaw = the game's
+    //   yawDegrees, Euler(pitch, yaw, 0), at master 7d41a3f20 (2026-12-11); BoardCenter from
     //   MapVisualRules.FootprintCenter. Shot values: MapShots below. The game's own fill test and renders are the
     //   reference when they disagree.
     /// <summary>

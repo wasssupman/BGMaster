@@ -188,5 +188,6 @@ THEME_MANIFEST의 BGMaster 커밋 기록은 해시 목록과 따로 본다. 게�
   - 연출 위치를 바꾸라는 요청이 따로 오면 그때 고친다.
 - 각 테마 빌더는 그 테마를 만들 때 기준으로 삼은 샷을 자기 코드에 고정한다. 하늘 맞춤, 연출 경로 선택, 캡처에 이 값을 쓴다.
   - 하늘섬: `SkyIslandGame.Shots`(map_005의 원래 값)
+- 아이소 테마(`Source/composition.json`이 있는 테마)의 기준 샷은 그 구도 파일의 샷이다(수평 회전 포함). 게임 맵툴은 THEME_MANIFEST의 `composition`을 읽어 배치·전투·결과 세 샷에 넣고, 샷 각도가 허용 범위를 벗어나면 맵 배포를 막는다(게임 master `7d41a3f20`, 2026-12-11). 규칙: `theme-production/references/composition-iso.md`.
 - `ThemeStageKit.MapShots["map_00x"]`는 게임 카메라 값을 손으로 옮겨 둔 사본이다. 지금 게임 카메라에서 어떻게 보이는지 확인하는 데만 쓴다.
   - 이 사본이 바뀌었다고 테마를 다시 빌드하거나 export하지 않는다.

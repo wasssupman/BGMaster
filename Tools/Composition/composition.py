@@ -158,7 +158,7 @@ def seen(points, comp, margin_m=None, shots=None, aspects=ASPECTS, screen_margin
 # ------------------------------------------------------------------------------------------------ self-check
 def _selfcheck():
     """The iso profile against CityDream's recorded numbers and the game convention (report: 맵 구도 타입별 파이프라인
-    재구성, 1 and 6 B-1)."""
+    재구성, sections 2 and 5)."""
     comp = load(HERE / "iso.json")
     s = shot(comp, "battle")
     w, d = board(comp)

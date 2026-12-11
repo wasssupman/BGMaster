@@ -19,8 +19,7 @@ Turn the user's words into an approved world before anything is modelled.
       1. battle-area size, width × depth in metres (the user decides; up to about 30 × 20)
       2. the map composition: **Standard** (the straight battle camera) or **Iso** (the camera turned 30°, the fight
          running diagonally across the screen). Recommend by `../theme-production/references/composition-iso.md`
-         ("추천 기준"); until the game's map shots can turn, recommend Standard and say an Iso theme cannot go to the
-         game yet. On Iso, copy `Tools/Composition/iso.json` to `ArtSource/<Theme>/Source/composition.json` and follow
+         ("추천 기준"). On Iso, copy `Tools/Composition/iso.json` to `ArtSource/<Theme>/Source/composition.json` and follow
          that file from here on.
       3. what this world is: the place, its story, what makes it special
       4. must-haves and exclusions
