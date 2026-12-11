@@ -279,6 +279,8 @@
   - Before: `Renders/game_citydream_iso_{4x3,16x9,21x9}_20261211-223612.png`(게임, 21 × 12), `Renders/citydream_battle_16x9_20261211-223556.png`(BGMaster)
   - After: `Renders/game_citydream_iso_{4x3,16x9,21x9}_20261211-225152.png`, 빈 곳 검사 `game_citydream_fill_*_20261211-225152.png`(0), BGMaster `Renders/citydream_battle_16x9_20261211-225136.png`
   - User: "ㄱㄱ" (전후를 보고; 커밋·푸시와 게임 재배포)
+  - 재배포: BGMaster c2c1d64 + 26f7543(바닥 원본 사본), 푸시. 게임 세션 "진행" 뒤 export: 바뀐 파일 7개(프리팹, 메시 4, 바닥 그림, THEME_MANIFEST bgmaster c2c1d64).
+  - **게임 세션의 답:** dreamsquad origin/master fbf91c0f5..c9e6bd905. 6e3cec18e 테마 29 × 12, c9e6bd905 map_007 가로 21 → 29, 하트 (10, 5.5) → (0, 5.5), 그림자 80 → 100 m(웨이브·카메라 샷은 그대로, STAGING 꺼짐). 맵 검사 문제 0, EditMode 133개 통과(MapThemeFillTests 29 × 12 빈 픽셀 0 포함). 서버·경쟁전은 그대로. 사용자가 "이 맵 플레이"로 볼 차례.
 
 ## Tripo
 
