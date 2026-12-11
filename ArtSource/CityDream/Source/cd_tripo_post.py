@@ -174,7 +174,14 @@ def tripo_prop(lib, key, helpers):
     me.name = cfg["name"]
     prop = cfg["name"][len("SM_CD_"):]
     tex_name = f"T_CD_{prop}.png"
-    if tex_img is not None:
+    # The graded texture is kept once made (2026-12-11): rebuilding regraded it through TrainPlatform's grade, which
+    # changed after these were approved and deployed (and did not reproduce them exactly), so a scene rebuild greyed
+    # five props. CD_REGRADE_TRIPO=1 grades them again on purpose.
+    if tex_img is not None and (TEX / tex_name).exists() and not os.environ.get("CD_REGRADE_TRIPO"):
+        tex_img_keep = None
+    else:
+        tex_img_keep = tex_img
+    if tex_img_keep is not None:
         img = tex_img.copy()
         img.scale(cfg["tex"], cfg["tex"])
         TPP._grade(img, cfg)
