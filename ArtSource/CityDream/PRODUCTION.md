@@ -289,6 +289,9 @@
   - **결과:** 승인 화면 대비 9.71 → 3.93/255, 밝기 −9.1 → −1.6 %. 빈 픽셀 0(4:3, 16:9, 21:9). 남은 차이: 외곽선 방식, AA(기기 측정 뒤 결정), 바닥 높이 5 px.
   - Before: `Renders/game_citydream_iso_16x9_20261211-225152.png`  After: `Renders/game_citydream_iso_16x9_20261212-013449.png`  승인: `Renders/parity_20261212-011652/A0_approved.png`
   - 사용자: "ㄱㄱㄱ"(배포)
+  - **배포(방법 1):** BGMaster 7c6e4e5 export(파일 83개: 새로 6, 바뀜 8, 그대로 69, 지워짐 0; THEME_MANIFEST c2c1d64 → 7c6e4e5).
+  - **게임 세션의 답:** 로컬 커밋 34b47e3bd(테마), 0c9f2211c(map_007 그림자 100 m → 0 = 파이프라인 50 m, 아이소 그림자 0 경고 제거; 게임 쪽 사용자 승인). 둘 다 푸시 전(게임 쪽 사용자 지시 대기). EditMode 47개 통과(MapVisualRegistrationTests 7, MapThemeFillTests 38: map_007 세 샷과 등장 0·0.5, ThemeContentManifestTests 2).
+  - **기기 측정:** 외곽선 패스(깊이·노멀 선행 패스), SMAA, 판 12장 덧그리기. 재료 `/Users/sy/orca/perf-handoff/citydream-20261212/`(HarborInkCamera, Harbor Ink, M_CD_Ink, README). 기기 연결 뒤 게임 세션이 측정.
 
 ## Tripo
 
