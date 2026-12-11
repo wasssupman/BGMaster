@@ -102,7 +102,8 @@ metadata:
    - 빈 맵이 없으면 사용자가 정한다: 어느 맵의 테마를 바꿀지, 게임에서 새 맵을 만들지.
    - **구도:** `ArtSource/<테마>/Source/composition.json`이 있는 테마(아이소)는 이렇게 간다(게임 master `7d41a3f20`부터).
      - 게임용 빌드의 `EXPORT.json`에 구도 객체를 넣고, `export_game_theme.py`가 THEME_MANIFEST로 옮겨 적는다. 모양: `"composition": {"id", "version", "shot": {pitch, yaw, fov, framingFov, margin, verticalMargin, screenY, screenX}, "pitchTolerance", "yawTolerance"}`(구도 파일의 `tolerance.pitch/yaw`; `board`와 `zoneMargin`은 넣지 않는다).
-     - **아직 만들지 않았다.** 첫 아이소 테마의 게임용 빌드 때 이 둘을 먼저 만든다. 없으면 게임 맵툴이 그 테마를 스탠다드(수평 회전 ±5°)로 보고, 30° 맵의 배포를 막는다.
+     - 빌더는 `ThemeStageKit.CompositionForExport(<구도 파일>)`을 자기 `EXPORT.json` 목록의 `composition`에 넣는다(본보기 `CityDreamGame.cs`). 미리보기 첫머리에 "구도: iso v1 …" 줄이 나와야 한다. 없으면 게임 맵툴이 그 테마를 스탠다드(수평 회전 ±5°)로 보고, 30° 맵의 배포를 막는다.
+     - 아이소 테마의 게임 캡처는 구도 샷 하나(배치·전투·결과 공통)를 맵의 그림자 거리(21 × 12는 80 m)로 찍는다(본보기 `CityDreamGame.Capture`).
      - 테마가 들어간 뒤 게임 세션이 대상 맵에서 "테마 구도로 맞추기"(배치·전투·결과 세 샷에 `shot`을 넣음)를 하고, 그 맵의 그림자 거리(약 80 m)를 넣는다. 샷 각도가 허용 범위를 벗어나면 게임이 맵 배포를 막는다.
      - 새 아이소 맵은 게임 세션과 메시지로 정한다(사용자, 2026-12-11).
 

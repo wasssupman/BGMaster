@@ -13,7 +13,7 @@
 - 전투영역은 21 × 12를 권합니다. 30 × 20이면 카메라가 약 94 m 떨어지고 화면 축척이 30 px/m로 떨어집니다.
 - 카메라는 사본의 `board`에 맞춥니다. 전투영역이 21 × 12가 아니면 복사할 때 한 번 `board`를 전투영역으로 고칩니다. 게임 보드는 지금 21 × 12라 배포 때 넓은 보드 설정이 필요합니다(`theme-deploy` 확인 4).
 - **게임 배포:** 게임은 맵 샷의 수평 회전(`MapCameraShot.yawDegrees`)과 맵별 그림자 거리(`MapCameraSettings.shadowDistance`)를 지원합니다(dreamsquad master `7d41a3f20`, 2026-12-11). 게임 맵툴은 샷의 최종 각도가 허용 범위를 벗어나면 맵 배포를 막고, `shot.screenX`는 .5만 받습니다.
-- **게임에 넘기는 구도:** 게임용 빌드의 `EXPORT.json`에 `"composition": {"id", "version", "shot": {pitch, yaw, fov, framingFov, margin, verticalMargin, screenY, screenX}, "pitchTolerance", "yawTolerance"}`를 넣고, `export_game_theme.py`가 THEME_MANIFEST로 옮겨 적습니다(첫 아이소 게임 빌드 때 구현, `theme-deploy` 확인 4). 없으면 게임은 그 테마를 스탠다드로 봅니다. 게임 맵툴은 이 `shot`을 배치·전투·결과 세 샷에 넣고, 허용 범위도 이 값으로 검사합니다.
+- **게임에 넘기는 구도:** 게임용 빌드의 `EXPORT.json`에 `"composition": {"id", "version", "shot": {pitch, yaw, fov, framingFov, margin, verticalMargin, screenY, screenX}, "pitchTolerance", "yawTolerance"}`를 넣고, `export_game_theme.py`가 THEME_MANIFEST로 옮겨 적습니다(`ThemeStageKit.CompositionForExport`, `theme-deploy` 확인 4; 본보기 `CityDreamGame.cs`). 없으면 게임은 그 테마를 스탠다드로 봅니다. 게임 맵툴은 이 `shot`을 배치·전투·결과 세 샷에 넣고, 허용 범위도 이 값으로 검사합니다.
 
 ## 2. 카메라 (테마 안에 식을 쓰지 않음)
 

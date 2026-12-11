@@ -1,0 +1,501 @@
+{
+    "theme": "CityDream",
+    "files": [
+        {
+            "source": "Assets/Art/CityDream/Game/CityDream.prefab",
+            "role": "prefab",
+            "path": "CityDream.prefab"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/CityDreamEntrance.playable",
+            "role": "art",
+            "path": "CityDreamEntrance.playable"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/CityDreamPost.asset",
+            "role": "art",
+            "path": "CityDreamPost.asset"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Asphalt.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Asphalt.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Bays.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Bays.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_BaysLit.mat",
+            "role": "art",
+            "path": "Materials/M_CD_BaysLit.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Bench.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Bench.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_BrickRed.mat",
+            "role": "art",
+            "path": "Materials/M_CD_BrickRed.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Bus.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Bus.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_BusFrontLit.mat",
+            "role": "art",
+            "path": "Materials/M_CD_BusFrontLit.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_BusLit.mat",
+            "role": "art",
+            "path": "Materials/M_CD_BusLit.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Curb.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Curb.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_FloorPaint.mat",
+            "role": "art",
+            "path": "Materials/M_CD_FloorPaint.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Foliage.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Foliage.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_GlassDark.mat",
+            "role": "art",
+            "path": "Materials/M_CD_GlassDark.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Hydrant.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Hydrant.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_IronBlack.mat",
+            "role": "art",
+            "path": "Materials/M_CD_IronBlack.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_IronGreen.mat",
+            "role": "art",
+            "path": "Materials/M_CD_IronGreen.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_LampTripo.mat",
+            "role": "art",
+            "path": "Materials/M_CD_LampTripo.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_LampTripoLit.mat",
+            "role": "art",
+            "path": "Materials/M_CD_LampTripoLit.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Lawn.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Lawn.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_NewsboxB.mat",
+            "role": "art",
+            "path": "Materials/M_CD_NewsboxB.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_NewsboxY.mat",
+            "role": "art",
+            "path": "Materials/M_CD_NewsboxY.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Paint.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Paint.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_PaintYellow.mat",
+            "role": "art",
+            "path": "Materials/M_CD_PaintYellow.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Props.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Props.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_PropsLit.mat",
+            "role": "art",
+            "path": "Materials/M_CD_PropsLit.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_ShopsLit.mat",
+            "role": "art",
+            "path": "Materials/M_CD_ShopsLit.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Sidewalk.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Sidewalk.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_Stone.mat",
+            "role": "art",
+            "path": "Materials/M_CD_Stone.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_TileWhite.mat",
+            "role": "art",
+            "path": "Materials/M_CD_TileWhite.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Materials/M_CD_TreeTripo.mat",
+            "role": "art",
+            "path": "Materials/M_CD_TreeTripo.mat"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_Basket.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_Basket.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_Bench.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_Bench.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_BuildingsFar.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_BuildingsFar.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_BuildingsN.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_BuildingsN.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_Bus.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_Bus.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_BusDoor.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_BusDoor.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_Cone.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_Cone.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_Ground.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_Ground.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_Hydrant.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_Hydrant.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_LampTripo.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_LampTripo.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_Manholes.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_Manholes.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_NewsboxB.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_NewsboxB.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_NewsboxY.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_NewsboxY.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_ParkFence.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_ParkFence.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_PedSignal.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_PedSignal.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_RoadPaint.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_RoadPaint.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_Shelter.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_Shelter.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_SignalPole.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_SignalPole.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_SteamStack.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_SteamStack.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_SubwayEntrance.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_SubwayEntrance.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_Trees.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_Trees.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Meshes/SM_CD_TreeTripo.fbx",
+            "role": "art",
+            "path": "Meshes/SM_CD_TreeTripo.fbx"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_Asphalt.png",
+            "role": "art",
+            "path": "Textures/T_CD_Asphalt.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_Bays.png",
+            "role": "art",
+            "path": "Textures/T_CD_Bays.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_Bench.png",
+            "role": "art",
+            "path": "Textures/T_CD_Bench.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_BrickRed.png",
+            "role": "art",
+            "path": "Textures/T_CD_BrickRed.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_Bus.png",
+            "role": "art",
+            "path": "Textures/T_CD_Bus.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_Curb.png",
+            "role": "art",
+            "path": "Textures/T_CD_Curb.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_FloorPaint.png",
+            "role": "art",
+            "path": "Textures/T_CD_FloorPaint.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_Foliage.png",
+            "role": "art",
+            "path": "Textures/T_CD_Foliage.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_Hydrant.png",
+            "role": "art",
+            "path": "Textures/T_CD_Hydrant.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_IronBlack.png",
+            "role": "art",
+            "path": "Textures/T_CD_IronBlack.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_IronGreen.png",
+            "role": "art",
+            "path": "Textures/T_CD_IronGreen.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_LampTripo.png",
+            "role": "art",
+            "path": "Textures/T_CD_LampTripo.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_Lawn.png",
+            "role": "art",
+            "path": "Textures/T_CD_Lawn.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_NewsboxB.png",
+            "role": "art",
+            "path": "Textures/T_CD_NewsboxB.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_NewsboxY.png",
+            "role": "art",
+            "path": "Textures/T_CD_NewsboxY.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_Paint.png",
+            "role": "art",
+            "path": "Textures/T_CD_Paint.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_PaintYellow.png",
+            "role": "art",
+            "path": "Textures/T_CD_PaintYellow.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_Props.png",
+            "role": "art",
+            "path": "Textures/T_CD_Props.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_Shops.png",
+            "role": "art",
+            "path": "Textures/T_CD_Shops.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_Sidewalk.png",
+            "role": "art",
+            "path": "Textures/T_CD_Sidewalk.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_Stone.png",
+            "role": "art",
+            "path": "Textures/T_CD_Stone.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_TileWhite.png",
+            "role": "art",
+            "path": "Textures/T_CD_TileWhite.png"
+        },
+        {
+            "source": "Assets/Art/CityDream/Game/Textures/T_CD_TreeTripo.png",
+            "role": "art",
+            "path": "Textures/T_CD_TreeTripo.png"
+        }
+    ],
+    "platform": [
+        "Assets/Art/Themes/ThemeContent/Runtime/MapTheme.cs",
+        "Assets/Art/Themes/ThemeContent/Runtime/ThemeMotion.cs",
+        "Assets/Art/Themes/ThemeContent/Runtime/ThemeStage.cs",
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeCel.shader",
+        "Assets/Art/Themes/ThemeContent/Shaders/ThemeUnlit.shader"
+    ],
+    "inputs": [
+        "ArtSource/CityDream/CityDream.blend",
+        "ArtSource/CityDream/Source/cd_blockout.py",
+        "ArtSource/CityDream/Source/cd_export.py",
+        "ArtSource/CityDream/Source/cd_floorpaint.py",
+        "ArtSource/CityDream/Source/cd_scene.py",
+        "ArtSource/CityDream/Source/cd_textures.py",
+        "ArtSource/CityDream/Source/cd_tripo_post.py",
+        "ArtSource/CityDream/Source/composition.json",
+        "Assets/Art/CityDream/CityDreamVolume.asset",
+        "Assets/Art/CityDream/Editor/CityDreamBuilder.cs",
+        "Assets/Art/CityDream/Editor/CityDreamEntrance.cs",
+        "Assets/Art/CityDream/M_CD_Asphalt.mat",
+        "Assets/Art/CityDream/M_CD_Bays.mat",
+        "Assets/Art/CityDream/M_CD_BaysLit.mat",
+        "Assets/Art/CityDream/M_CD_Bench.mat",
+        "Assets/Art/CityDream/M_CD_BrickRed.mat",
+        "Assets/Art/CityDream/M_CD_Bus.mat",
+        "Assets/Art/CityDream/M_CD_BusFrontLit.mat",
+        "Assets/Art/CityDream/M_CD_BusLit.mat",
+        "Assets/Art/CityDream/M_CD_Curb.mat",
+        "Assets/Art/CityDream/M_CD_FloorPaint.mat",
+        "Assets/Art/CityDream/M_CD_Foliage.mat",
+        "Assets/Art/CityDream/M_CD_GlassDark.mat",
+        "Assets/Art/CityDream/M_CD_Hydrant.mat",
+        "Assets/Art/CityDream/M_CD_IronBlack.mat",
+        "Assets/Art/CityDream/M_CD_IronGreen.mat",
+        "Assets/Art/CityDream/M_CD_LampTripo.mat",
+        "Assets/Art/CityDream/M_CD_LampTripoLit.mat",
+        "Assets/Art/CityDream/M_CD_Lawn.mat",
+        "Assets/Art/CityDream/M_CD_NewsboxB.mat",
+        "Assets/Art/CityDream/M_CD_NewsboxY.mat",
+        "Assets/Art/CityDream/M_CD_Paint.mat",
+        "Assets/Art/CityDream/M_CD_PaintYellow.mat",
+        "Assets/Art/CityDream/M_CD_Props.mat",
+        "Assets/Art/CityDream/M_CD_PropsLit.mat",
+        "Assets/Art/CityDream/M_CD_ShopsLit.mat",
+        "Assets/Art/CityDream/M_CD_Sidewalk.mat",
+        "Assets/Art/CityDream/M_CD_Stone.mat",
+        "Assets/Art/CityDream/M_CD_TileWhite.mat",
+        "Assets/Art/CityDream/M_CD_TreeTripo.mat",
+        "Assets/Art/CityDream/Props/SM_CD_Basket.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_Bench.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_BuildingsFar.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_BuildingsN.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_Bus.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_BusDoor.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_Cone.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_Ground.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_Hydrant.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_LampTripo.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_Manholes.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_NewsboxB.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_NewsboxY.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_ParkFence.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_PedSignal.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_RoadPaint.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_Shelter.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_SignalPole.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_SteamStack.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_SubwayEntrance.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_Trees.fbx",
+        "Assets/Art/CityDream/Props/SM_CD_TreeTripo.fbx",
+        "Assets/Art/CityDream/Textures/T_CD_Asphalt.png",
+        "Assets/Art/CityDream/Textures/T_CD_Bays.png",
+        "Assets/Art/CityDream/Textures/T_CD_Bench.png",
+        "Assets/Art/CityDream/Textures/T_CD_BrickRed.png",
+        "Assets/Art/CityDream/Textures/T_CD_Bus.png",
+        "Assets/Art/CityDream/Textures/T_CD_Curb.png",
+        "Assets/Art/CityDream/Textures/T_CD_FloorPaint.png",
+        "Assets/Art/CityDream/Textures/T_CD_Foliage.png",
+        "Assets/Art/CityDream/Textures/T_CD_Hydrant.png",
+        "Assets/Art/CityDream/Textures/T_CD_IronBlack.png",
+        "Assets/Art/CityDream/Textures/T_CD_IronGreen.png",
+        "Assets/Art/CityDream/Textures/T_CD_LampTripo.png",
+        "Assets/Art/CityDream/Textures/T_CD_Lawn.png",
+        "Assets/Art/CityDream/Textures/T_CD_NewsboxB.png",
+        "Assets/Art/CityDream/Textures/T_CD_NewsboxY.png",
+        "Assets/Art/CityDream/Textures/T_CD_Paint.png",
+        "Assets/Art/CityDream/Textures/T_CD_PaintYellow.png",
+        "Assets/Art/CityDream/Textures/T_CD_Props.png",
+        "Assets/Art/CityDream/Textures/T_CD_Shops.png",
+        "Assets/Art/CityDream/Textures/T_CD_Sidewalk.png",
+        "Assets/Art/CityDream/Textures/T_CD_Stone.png",
+        "Assets/Art/CityDream/Textures/T_CD_TileWhite.png",
+        "Assets/Art/CityDream/Textures/T_CD_TreeTripo.png",
+        "Assets/Scenes/CityDream.unity"
+    ],
+    "composition": {
+        "id": "iso",
+        "version": 1,
+        "shot": {
+            "pitch": 45.0,
+            "yaw": 30.0,
+            "fov": 22.0,
+            "framingFov": 24.0,
+            "margin": 0.9599999785423279,
+            "verticalMargin": 0.6399999856948853,
+            "screenY": 0.5400000214576721,
+            "screenX": 0.5
+        },
+        "pitchTolerance": 5.0,
+        "yawTolerance": 5.0
+    }
+}

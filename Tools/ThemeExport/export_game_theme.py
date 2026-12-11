@@ -30,6 +30,10 @@
     - bgmaster / bgmasterCommit: 보내는 파일을 마지막으로 바꾼 BGMaster 커밋. HEAD가 아니다. 그래서 내용이 같으면
       기록도 같고, 빈 게임 커밋이 생기지 않는다.
     - files(파일 해시), metaFiles(.meta 해시)
+    - composition: EXPORT.json에 구도 객체가 있는 테마(아이소)만. 게임 맵툴(dreamsquad MapThemeComposition)이 읽어
+      맵의 배치·전투·결과 샷을 맞추고 허용 범위를 검사한다. 없으면 게임은 스탠다드로 본다.
+      모양(게임 세션과 합의, 2026-12-11): {"id", "version", "shot": {pitch, yaw, fov, framingFov, margin,
+      verticalMargin, screenY, screenX}, "pitchTolerance", "yawTolerance"}. 보드 크기는 넣지 않는다(게임의 MapTheme).
   * 같은 입력이면 같은 바이트가 나온다.
 
 --dry-run은 쓰지 않고 다음을 보여 준다: 새로·바뀜·그대로·지워짐, THEME_MANIFEST 변화, 경고.
@@ -88,6 +92,33 @@ def sha(data):
 def guid(meta_bytes):
     m = re.search(rb"^guid: (\w+)", meta_bytes or b"", re.M)
     return m.group(1).decode() if m else None
+
+
+COMPOSITION_SHOT = ("pitch", "yaw", "fov", "framingFov", "margin", "verticalMargin", "screenY", "screenX")
+
+
+def composition_problem(c):
+    """EXPORT.json의 구도 객체가 합의한 모양인가. 값의 범위는 게임 맵툴이 다시 본다."""
+    if not isinstance(c, dict):
+        return "composition이 객체가 아닙니다"
+    extra = set(c) - {"id", "version", "shot", "pitchTolerance", "yawTolerance"}
+    if extra:
+        return f"composition에 합의하지 않은 키가 있습니다: {sorted(extra)}"
+    if not isinstance(c.get("id"), str) or not c["id"] or c["id"] == "standard":
+        return "composition.id가 비었거나 standard입니다"
+    if not isinstance(c.get("version"), int) or c["version"] < 1:
+        return "composition.version은 1 이상의 정수여야 합니다"
+    shot = c.get("shot")
+    if not isinstance(shot, dict) or set(shot) != set(COMPOSITION_SHOT):
+        return f"composition.shot의 키가 {list(COMPOSITION_SHOT)}가 아닙니다"
+    if not all(isinstance(shot[k], (int, float)) for k in COMPOSITION_SHOT):
+        return "composition.shot의 값이 숫자가 아닙니다"
+    if shot["screenX"] != 0.5:
+        return "composition.shot.screenX는 .5만 됩니다(게임 맵 샷은 화면 가로 가운데만 씀)"
+    for k in ("pitchTolerance", "yawTolerance"):
+        if not isinstance(c.get(k), (int, float)) or c[k] < 0:
+            return f"composition.{k}는 0 이상의 숫자여야 합니다"
+    return None
 
 
 def rewrite_map():
@@ -218,15 +249,33 @@ def main():
                 problems.append(f"게임에 있는 테마({found[:7]})가 보내려는 커밋({source[:7]})의 조상이 아닙니다. 더 새 커밋이거나 "
                                 f"다른 갈래입니다. BGMaster를 pull했는지 보세요. 되돌리기로 정했으면 --allow-older")
 
+    # 7. 구도(아이소 등): EXPORT.json의 구도 객체를 THEME_MANIFEST로 옮긴다. 없으면 적지 않는다(스탠다드)
+    composition = export.get("composition")
+    if composition is not None:
+        problem = composition_problem(composition)
+        if problem:
+            problems.append(f"{export_path}: {problem}")
+
     manifest = {"theme": a.theme, "bgmaster": source[:7], "bgmasterCommit": source,
                 "themeContent": src_platform["version"],
                 "files": {str(d.relative_to(game)): sha(data) for _, d, data, _ in plan},
                 "metaFiles": {**{str(d.relative_to(game)) + ".meta": sha(meta) for _, d, _, meta in plan},
                               **{str(p.relative_to(game)): sha(m) for p, (_, m) in sorted(folder_metas.items())}}}
+    if composition is not None:
+        # Unity의 JsonUtility는 float를 0.9599999785423279처럼 적는다. 같은 float로 읽히는 짧은 값(유효 숫자 6자리)으로
+        def short(v):
+            return {k: short(x) for k, x in v.items()} if isinstance(v, dict) else (
+                float(f"{v:.6g}") if isinstance(v, float) else v)
+        manifest["composition"] = short(composition)
     manifest_text = json.dumps(manifest, indent=1) + "\n"
 
     print(f"{a.theme}: 파일 {len(plan)}개 → {art.relative_to(game)}; 공통 틀 {src_platform['version']}; "
           f"읽는 커밋 {rev.sha[:7]}, 기록할 커밋 {source[:7]}")
+    if composition is not None and isinstance(composition, dict) and isinstance(composition.get("shot"), dict):
+        s = composition["shot"]
+        print(f"구도: {composition.get('id')} v{composition.get('version')} (내려다보는 각 {s.get('pitch')}°, "
+              f"수평 회전 {s.get('yaw')}°, 렌즈 {s.get('fov')}°; 허용 ±{composition.get('pitchTolerance')}° / "
+              f"±{composition.get('yawTolerance')}°) → {MANIFEST}")
     for w in warnings:
         print("경고: " + w)
     if game_dirty:
@@ -266,7 +315,7 @@ def main():
               "--overwrite-uncommitted를 주면 덮어씁니다.")
         sys.exit(1)
 
-    # 7. 테마 폴더를 통째로 바꾼다. 남는 하위 폴더의 .meta는 지우지 않는다(새로 생기면 GUID가 바뀐다)
+    # 8. 테마 폴더를 통째로 바꾼다. 남는 하위 폴더의 .meta는 지우지 않는다(새로 생기면 GUID가 바뀐다)
     keep_dirs = {d.parent for _, d, _, _ in plan}
     keep_dirs |= {p for d in list(keep_dirs) for p in d.parents}
     if art.exists():

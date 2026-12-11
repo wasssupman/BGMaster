@@ -249,6 +249,17 @@
   - 캡처: `Renders/citydream_units_16x9_20261211-192610.png`(게임 크기), `Renders/citydream_units_attack_x1.4_{16x9,21x9,4x3}_20261211-192926.png`, `Renders/citydream_units_attack_x1.7_16x9_20261211-192926.png`, 영상 `Renders/citydream_units_attack_16x9_20261211-192926.mp4`(x1.4)
   - BGMaster의 Fan 캐릭터는 아틀라스에 없는 조각(`B-bot-wear1`)을 찾아 읽히지 않음(발견, 고치지 않음).
 
+- 2026-12-11 게임 배포, 첫 아이소 테마. 사용자: "city dream사용하면된느거아냐?", 이어서 지금 상태로 완성 보고 배포할지 물은 데 "ㄱㄱ 배포 진행해"
+  - 방법 1(이 컴퓨터, 게임 세션 dreamsquad-9a). 공통 틀 0.2.0 원본과 같음.
+  - 게임용 빌더 `Assets/Art/CityDream/Editor/CityDreamGame.cs`(TrainPlatformGame 본보기, 장면 통째로). 테마 키 CityDream, 21 × 12, groundY −0.19, 새 프리팹 GUID.
+    - 삼각형 54,673, 정점 78,865, 조명 20(해 1 + 점광), 재질 29, 텍스처 23.
+    - 빠진 것: 더하기 혼합 판 12장(김, 안개, 가로등 후광; 공통 틀에 더하기 셰이더 없음), 먼지 입자.
+    - 발견 후 수정: 첫 게임 캡처에서 불 켜진 유리(버스 창 등)가 옅은 노랑. URP Unlit 색은 sRGB, Theme Unlit 색은 `[HDR]`이라 그대로 들어감. 선형 값으로 옮겨 BGMaster와 같은 주황.
+  - 구도: `EXPORT.json`에 `composition`(iso v1, 샷, 허용 ±5° / ±5°), `export_game_theme.py`가 THEME_MANIFEST로 옮김(첫 구현). 스탠다드 테마 셋의 THEME_MANIFEST는 그대로.
+  - 캡처(구도 샷 하나 = 배치·전투·결과, 게임 렌더 설정, 그림자 거리 80 m): `Renders/game_citydream_iso_{4x3,16x9,21x9}_20261211-221210.png`, 등장 `Renders/game_citydream_entrance_{0.0…5.0}s_20261211-221210.png`. 빈 곳(자홍) 0.
+  - 게임 세션: 빈 21 × 12 맵 없음(004·005·006 모두 경쟁전). 추천은 기존 21 × 12 맵을 복사한 새 맵(map_007), 경쟁전 넣기는 서버 작업이라 따로 승인.
+  - 사용자(캡처를 보고): "ㄱㄱ map_007로 새로 만들어". 캡처 승인, 커밋·푸시, 대상 맵은 새 map_007.
+
 ## Tripo
 
 | 항목 | 갈래 | 이유 | Tripo 작업/모델 ID | 마무리 | 목표·결과 면 수 | 참고 크레딧 | 누적 |

@@ -37,12 +37,18 @@ public static class ThemeStageKit
     // A theme built for a composition other than standard pins one at ArtSource/<Theme>/Source/composition.json; the
     // Blender side reads it with Tools/Composition/composition.py. Shots are a named array so JsonUtility can read them.
     [Serializable] class CompositionShotJson { public string name; public float pitch, yaw, fov, framingFov, margin, verticalMargin, screenY, screenX = .5f; }
-    [Serializable] class CompositionJson { public string id; public int version; public int[] board; public CompositionShotJson[] shots; }
+    [Serializable] class ToleranceJson { public float pitch, yaw, zoneMargin; }
+    [Serializable] class CompositionJson { public string id; public int version; public int[] board; public CompositionShotJson[] shots; public ToleranceJson tolerance; }
 
     public readonly struct Composition
     {
         public readonly string Id; public readonly int Version, BoardWidth, BoardHeight; public readonly Shot[] Shots;
-        public Composition(string id, int version, int w, int h, Shot[] shots) { Id = id; Version = version; BoardWidth = w; BoardHeight = h; Shots = shots; }
+        public readonly float PitchTolerance, YawTolerance;
+        public Composition(string id, int version, int w, int h, Shot[] shots, float pitchTolerance, float yawTolerance)
+        {
+            Id = id; Version = version; BoardWidth = w; BoardHeight = h; Shots = shots;
+            PitchTolerance = pitchTolerance; YawTolerance = yawTolerance;
+        }
         public Shot this[string name]
         {
             get
@@ -58,7 +64,28 @@ public static class ThemeStageKit
         var j = JsonUtility.FromJson<CompositionJson>(File.ReadAllText(path)) ?? throw new InvalidOperationException("no composition " + path);
         var shots = j.shots.Select(s => new Shot(s.name, s.pitch, s.fov, s.framingFov, s.margin, s.verticalMargin, s.screenY,
                                                  screenX: s.screenX, yaw: s.yaw)).ToArray();
-        return new Composition(j.id, j.version, j.board[0], j.board[1], shots);
+        if (j.tolerance == null) throw new InvalidOperationException("composition without tolerance: " + path);
+        return new Composition(j.id, j.version, j.board[0], j.board[1], shots, j.tolerance.pitch, j.tolerance.yaw);
+    }
+
+    // The composition as the game's map tool reads it from THEME_MANIFEST.json (dreamsquad MapThemeComposition, agreed
+    // with the game session 2026-12-11): id, version, the one shot the map's placement, battle and result shots take, and
+    // the pitch / yaw tolerances. No board: the game keeps the board size on MapTheme only. A game builder writes it into
+    // its EXPORT.json; Tools/ThemeExport/export_game_theme.py copies it into the manifest. Without it the game treats the
+    // theme as standard.
+    [Serializable] public class ExportShot { public float pitch, yaw, fov, framingFov, margin, verticalMargin, screenY, screenX; }
+    [Serializable] public class ExportComposition { public string id; public int version; public ExportShot shot; public float pitchTolerance, yawTolerance; }
+
+    public static ExportComposition CompositionForExport(string pinnedPath, string shotName = "battle")
+    {
+        var c = LoadComposition(pinnedPath);
+        var s = c[shotName];
+        return new ExportComposition
+        {
+            id = c.Id, version = c.Version, pitchTolerance = c.PitchTolerance, yawTolerance = c.YawTolerance,
+            shot = new ExportShot { pitch = s.Pitch, yaw = s.Yaw, fov = s.Fov, framingFov = s.FramingFov, margin = s.Margin,
+                                    verticalMargin = s.VerticalMargin, screenY = s.ScreenY, screenX = s.ScreenX },
+        };
     }
 
 
