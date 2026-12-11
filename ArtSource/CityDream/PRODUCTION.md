@@ -259,6 +259,10 @@
   - 캡처(구도 샷 하나 = 배치·전투·결과, 게임 렌더 설정, 그림자 거리 80 m): `Renders/game_citydream_iso_{4x3,16x9,21x9}_20261211-221210.png`, 등장 `Renders/game_citydream_entrance_{0.0…5.0}s_20261211-221210.png`. 빈 곳(자홍) 0.
   - 게임 세션: 빈 21 × 12 맵 없음(004·005·006 모두 경쟁전). 추천은 기존 21 × 12 맵을 복사한 새 맵(map_007), 경쟁전 넣기는 서버 작업이라 따로 승인.
   - 사용자(캡처를 보고): "ㄱㄱ map_007로 새로 만들어". 캡처 승인, 커밋·푸시, 대상 맵은 새 map_007.
+  - 원본 맵: map_006(사용자 선택). BGMaster 19c96c5 푸시, export(게임 세션 "진행"): 파일 77개, THEME_MANIFEST bgmaster 19c96c5, composition iso v1.
+  - 게임 세션: 테마 커밋 60cbf1ba1(로컬), 검사 MapVisualRegistration·ThemeContentManifest·MapThemeComposition 통과, map_007(map_006 복사, 새 ID, 테마 구도로 맞추기, 그림자 80 m) 만듦. MapThemeFillTests 4:3·21:9 실패(빈 픽셀 6·9개)로 맵 커밋 멈춤.
+  - 발견 후 수정: 북쪽 건물 줄 1층 벽기둥의 깎인 뒷모서리 틈으로 앞벽 없는 건물 상자 안이 보임(MSAA 없이만 보임; 제 캡처는 MSAA 4라 놓침). `cd_scene.py`에 기둥 뒤 막음판, 건물 줄 메시만 다시 내보냄(다른 FBX·텍스처는 바이트만 달라 되돌림). 게임 캡처에 MSAA 없는 빈 곳 검사 그림 추가(`ThemeStageKit.Render(..., msaa: 1)`, `game_citydream_fill_*`): 4:3·16:9·21:9 모두 0. 캡처 `Renders/game_citydream_{iso,fill}_*_20261211-223612.png`.
+  - 사용자: "city dream 맵이 21x12가 아닌 대각선 위쪽 영역을 더쓰도록하여 더 길게 해보려고한다 가능한가". 게임 세션: 가로 1–128 아무 정수, map_007은 Inspector 가로 한 칸, 테마가 먼저 새 가로 선언(compactBoardWidth는 가운데 맞춤이라 쓰지 않음), 그림자 29면 약 95–100 m, 하트(10, 5.5)를 둘지 옮길지는 맵 결정.
 
 ## Tripo
 

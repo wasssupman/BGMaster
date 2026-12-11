@@ -459,6 +459,13 @@ public static class CityDreamGame
                 ThemeStageKit.Apply(cam, ThemeStageKit.FrameBoard(21, 12, w / 1080f, shot));
                 ThemeStageKit.Render(cam, $"{Renders}/game_citydream_iso_{aspect}_{stamp}.png", w, 1080, magenta);
             }
+            // the game's fill test sizes without MSAA (2026-12-11: MSAA 4 hid one-pixel gaps the game test found):
+            // count the magenta in these before showing anything
+            foreach (var (aspect, w, h) in new[] { ("4x3", 1200, 900), ("16x9", 1600, 900), ("21x9", 2100, 900) })
+            {
+                ThemeStageKit.Apply(cam, ThemeStageKit.FrameBoard(21, 12, (float)w / h, shot));
+                ThemeStageKit.Render(cam, $"{Renders}/game_citydream_fill_{aspect}_{stamp}.png", w, h, magenta, msaa: 1);
+            }
             Shader.SetGlobalFloat(ThemeStage.SettledTimeId, ThemeStage.NotSettled);
             ThemeStageKit.Apply(cam, ThemeStageKit.FrameBoard(21, 12, 16f / 9f, shot));
             foreach (double t in new[] { 0.0, 1.0, 2.0, 3.0, 3.6, 4.5, 5.0 })

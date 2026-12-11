@@ -593,8 +593,9 @@ public static class ThemeStageKit
 
     static readonly HashSet<Camera> warmed = new();
 
-    // draws `cam` into a png, with its post (the theme's Volume) unless `post` is false
-    public static void Render(Camera cam, string path, int width, int height, Color background, bool post = true)
+    // draws `cam` into a png, with its post (the theme's Volume) unless `post` is false; `msaa` 1 draws as the game's
+    // fill test does (MSAA off), where a one-pixel gap between meshes shows the background
+    public static void Render(Camera cam, string path, int width, int height, Color background, bool post = true, int msaa = 4)
     {
         var data = cam.GetUniversalAdditionalCameraData();
         data.renderPostProcessing = post;
@@ -617,7 +618,7 @@ public static class ThemeStageKit
             VolumeManager.instance.ResetMainStack();
             VolumeManager.instance.Update(cam.transform, data.volumeLayerMask);
         }
-        var rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 4 };
+        var rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = msaa };
         Draw(cam, rt);
         var active = RenderTexture.active;
         RenderTexture.active = rt;

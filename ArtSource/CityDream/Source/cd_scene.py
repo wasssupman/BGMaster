@@ -706,6 +706,10 @@ def facade_building(b, x0, x1, y, h, brick, lit_ratio, seed, shop, awn, face=-1,
     zs = zb + SHOP_H - 0.25
     b.box((x0, y - 0.16, zb), (x0 + 0.38, y, zs + 0.25), "M_CD_BrickRed", bevel=0.03)
     b.box((x1 - 0.38, y - 0.16, zb), (x1, y, zs + 0.25), "M_CD_BrickRed", bevel=0.03)
+    # a plate behind each pier: the box has no front wall on the ground floor (the shop is set back), so a line of sight
+    # past a pier's bevelled back edge reached the open box (empty pixels in the game's fill test, 2026-12-11)
+    for px0, px1 in ((x0, x0 + 0.38), (x1 - 0.38, x1)):
+        b.rect_y(px0, px1, zb, zs + 0.3, y + 0.02, "M_CD_BrickRed", (px0 / 1.4, px1 / 1.4, zb / 1.4, (zs + 0.3) / 1.4))
     b.box((x0, y - 0.3, zs), (x1, y, zs + 0.3), "M_CD_IronBlack", bevel=0.04)
     sx0, sx1 = x0 + 0.38, x1 - 0.38
     sr = cell_rect("shops", shop)
