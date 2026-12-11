@@ -38,7 +38,7 @@ Material:
     - _LoopAfterEntrance: 0
     - _PaletteCells: 0
     - _PoolMerge: 0
-    - _Saturation: 1.06
+    - _Saturation: 0.85
     - _ShadowStep: 1
     - _SwayAmount: 0
     - _Water: 0

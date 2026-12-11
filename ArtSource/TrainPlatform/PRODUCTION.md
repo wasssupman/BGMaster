@@ -447,6 +447,83 @@
 - 2026-12-08 게임 master 반영 (dreamsquad-48): master 3e9521a4 위로 rebase해 fast-forward 푸시, **dreamsquad master 882294ca**(5b2c3ec4는 무효, 내용은 바이트 단위로 같음). rebase 뒤 검사 통과.
   - 게임 체크아웃에 map_005 Presentation의 themeKey SkyIsland → TrainPlatform 미커밋 변경이 있음. 이 세션과 게임 세션이 한 것이 아님(사용자에게 알림). 커밋에는 없음.
 
+- 2026-12-08 맵 연결 (dreamsquad-48, 사용자가 게임 세션에 직접 지시: map_005를 map_006으로 복사, TrainPlatform 적용, STAGING 켬, 배포·커밋·푸시. 사용자가 맵 도구의 "이 맵 플레이"로 확인).
+  - **map_006 → TrainPlatform.** map_005(Sky Island)의 사본, 맵 id `id-1c3053ca4de44f5996ce3c26a9ebf2c1`, 21×12 연속 경기장, map_005의 웨이브와 카메라. 표시 이름 "map_006", 버전 10, serverName map-006.
+  - 클라이언트 master bf08a5b1: map_006 정의와 Presentation(themeKey TrainPlatform), Addressables 주소, 해시 고정, OfficialMaps map-006 → TrainPlatform.
+  - 서버 master 49c4ecaf: maps/map-006.map.json, Ranked 목록(map-001/004/005/006), content 89 → 90, 검사 기대값 하나.
+  - 실제 Ranked 매치 풀은 그대로(dev-map-004, dev-map-005). map-006은 로비 Map Test 목록과 그 맵을 지정한 경기에만 나옴.
+  - map_005는 SkyIsland 그대로. 에디터에서 바뀌어 있던 TrainPlatform은 되돌림.
+  - 테마 폴더는 882294ca 이후 바뀌지 않음. 게임 카메라가 map_005와 같으므로 `TrainPlatformGame`의 고정 샷(map_005 승인 샷)과 일치, BGMaster 쪽 다시 빌드 없음.
+
+- 2026-12-11 Revision: 사용자 "ㄱㄱㄱ" (CityDream의 바닥 덧칠을 공용 도구로 만들고 TrainPlatform으로 검증. 이어서 "맵 방향이 어떻든 카메라가 어떻든 중요한게 아니고 배경 스타일을 어떻게 퀄업하냐의 문제로 접근하는게 맞나" → 퀄업 절차로 정리)
+  - 공용 절차와 도구 (사용자 결정):
+    - 절차: `.agents/skills/theme-production/references/painted-look.md`
+    - 바닥 칠 도구: `Tools/FloorPaint/`
+    - 같은 자리 측정: `Tools/LookCompare/compare.py`
+    - 엔진 쪽: `Assets/Art/Themes/Editor/FloorPaintKit.cs`, `FloorPaintID.shader`
+  - Changes:
+    - `Source/floorpaint.json`: 바닥 5개(땅, 승강장 몸체, 판석, 양쪽 선로), 범위 52 × 26 m, 4096 × 2048(79 px/m), 주인공 = Hero(열차).
+    - `tp_scene.py`: 바닥에 칠 좌표(둘째 UV)를 넣고, 범위 안 윗면은 `M_TP_FloorPaint`를 받음.
+    - `TrainPlatformBuilder.cs`:
+      - 칠 재질(텍스처가 있을 때만), 4096 가져오기, `_LanternGain` 0.
+      - `-trainPlatformFloorPaint`(칠 입력 캡처), `-trainPlatformGameShots`(게임 샷 9장).
+    - `TrainPlatformGame.cs`: 샷과 배치 위치를 도구에 내줌. 게임 외곽선 제외 목록에 칠 재질 추가(다음 배포 때 바닥에 선이 생기지 않게).
+    - Codex 그림: `Textures/src/floorpaint_screen.png`(요청문 `Source/codex_floorpaint_prompt.md`).
+      - 컨셉의 바닥 표현(판마다 다른 톤, 붓결, 얼룩, 소품 밑 접지 어둠)만 따름. 석양 톤은 따르지 않고 낮 톤을 유지함.
+      - 등 아래는 낮이라 옅은 온기만 넣음.
+    - 합성: 좌표 패스와 실제 화면 IoU 0.988. 보정 한 번. 칠 텍스처 `Textures/T_TP_FloorPaint.png`.
+  - 발견 후 수정(도구):
+    - 가려진 바닥을 소품 발밑의 접지 어둠으로 채우니, 위에서 내려다보는 배치 샷에서 파란 얼룩이 보였음.
+    - 소품 둘레 약 25 px를 채움의 출처에서 뺌.
+  - 수치(테마 카메라, 전투 바닥):
+    - 판석 명암 퍼짐 13.0 → 11.1(바둑판 톤이 차분해짐).
+    - Codex 그림과 엔진 화면의 차이 0.134 → 0.018.
+    - 잔결 분산 220 → 169: 칠 밀도 79 px/m가 판석 원본보다 조금 낮아서임.
+  - Before: `Renders/trainplatform_battle_20261211-155611.png`, `Renders/trainplatform_gameshot_{placement,battle,result}_{4x3,16x9,21x9}_20261211-155611.png`
+  - After: `Renders/trainplatform_battle_20261211-160451.png`, `Renders/trainplatform_gameshot_*_20261211-160451.png`
+  - 예산:
+    - 삼각형 67,385 → 68,013 / 80,000
+    - GPU 정점 94,395 → 95,267 / 100,000
+    - 텍스처 5.08 → 7.08 / 10장
+  - 게임(dreamsquad)에는 아직 반영하지 않음.
+  - User: (보여 드리기 전)
+
+- 2026-12-11 Revision: 사용자 "스타일과 톤이 통일감있다고 보이나" → 에이전트 진단(바닥만 그림이 되고 열차·소품은 매끈한 툰, 소품 채도가 바닥의 9배) → "ㄱㄱㄱㄱ" (바닥과 물체를 한 그림으로)
+  - Changes:
+    - 열차 지붕·옆면 타일:
+      - Codex가 바닥 그림과 같은 붓결로 다시 칠함: `Textures/src/carroof_b.png`, `carbody_b.png`(요청문 `Source/codex_train_brush_prompt.md`).
+      - `tp_textures.py`: 예전 색 맞춤(단색과 섞기, 붓결 대비를 45–55 % 깎았음)을 빼고 대비를 2.4 / 1.8배로 늘림.
+    - 소품 채도:
+      - Tripo 텍스처 보정 채도 1.2 → 0.85배, 소화전만 0.65배(`tp_tripo_post.py`).
+      - 그림 판 재질 Sheet2·PropSheet·NYCSheet `_Saturation` 1.06 → .85(`TrainPlatformBuilder.cs`).
+    - 빛:
+      - 바닥 칠의 색 변화를 절반으로(`floorpaint.py soften 0.5`). Codex가 바닥을 식혔었음.
+      - 색 필터 (.96,.99,1.04) → (.98,.995,1.02). 중립(1,1,1)은 바닥을 복숭아빛 쪽으로 데워서(R−B 38) 반만 되돌림.
+      - 밝은 쪽 색조 분리의 "살짝 차갑게"(사용자)는 그대로.
+    - 절차 문서 `painted-look.md`에 4절 "바닥과 물체를 한 그림으로"를 추가함. 측정 도구에 붓결 얼룩(blot)을 추가함.
+  - 수치(같은 자리, 컨셉 / 전 / 후):
+    - 지붕 blot 5.3 / 1.0 / 2.2
+    - 소화전 채도 44 / 75 / 50
+    - 바닥 채도 31 / 10.3 / 10.8
+    - 바닥 R−B — / 29 / 31(낮 톤 유지)
+  - 남은 차이: 지붕 붓결은 컨셉의 절반 정도임. 컨셉의 통일감 일부는 석양빛이 모두를 덮은 데서 왔는데, 낮으로 바꾼 지금은 그 몫을 붓결과 채도가 맡음.
+  - Before: `Renders/trainplatform_battle_20261211-155611.png`
+  - After: `Renders/trainplatform_battle_20261211-162050.png`, `Renders/trainplatform_gameshot_*_20261211-162050.png`
+  - 예산: 변화 없음(삼각형 68,013, GPU 정점 95,267, 텍스처 7.08장).
+  - User: (보여 드리기 전)
+
+- 2026-12-11 Revision: 사용자 "무슨지붕?" → (열차 지붕 전후 크롭) → "존나 지저분해 보이는데 지금버전이"
+  - 판정: 붓 얼룩을 더한 것이 때처럼 보임. 바닥은 판 안의 구름 얼룩, 지붕은 대비를 늘린 얼룩.
+  - Changes:
+    - 열차 지붕·옆면: 원래의 차분한 타일로 되돌림(`tp_textures.py` 원래대로, 텍스처가 바이트까지 같음). 다시 칠한 `src/carroof_b.png`, `carbody_b.png`는 쓰지 않음.
+    - 바닥: `floorpaint.py calm 0.5`(새 기능)를 적용함. 바닥 타일을 기준으로 경계를 지키는 필터라, 판 안 얼룩은 걷고 판끼리의 톤 차이, 줄눈, 접지 어둠, 등 아래 온기는 남음.
+    - 소품 채도(소화전 50)와 색 필터는 그대로 둠.
+    - 절차 `painted-look.md`에 반영: 통일은 깨끗한 쪽으로, 얼룩을 더하지 않음, `calm`. Codex 틀에 "면 안은 고르게".
+  - 비교: `Renders/trainplatform_floorcrop_before_dirty_clean_20261211-171108.png`, `Renders/trainplatform_roofcrop_before_dirty_clean_20261211-171108.png`(위부터 Before / 얼룩 / 지금)
+  - After: `Renders/trainplatform_battle_20261211-171108.png`, `Renders/trainplatform_gameshot_*_20261211-171108.png`
+  - 예산 변화 없음.
+  - User: (보여 드리기 전)
+
 ## Tripo
 
 | 항목 | 갈래 | 이유 | Tripo 작업/모델 ID | 마무리 | 목표·결과 면 수 | 참고 크레딧 | 누적 |

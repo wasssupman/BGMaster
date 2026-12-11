@@ -46,6 +46,9 @@ The user judges by looking. Build the draft, show it, then polish on the user's 
      between the three.
    - Compare your battle-camera capture with the concept image and the style guide images side by side and close
      the gaps you see.
+   - Then give the floor the painter's last pass (references/painted-look.md, user 2026-12-11): measure the same spots
+     against the concept, set the light values, and have Codex paint the pools, contact darkness, surface variation
+     and far air onto the floor texture (Tools/FloorPaint). Long cast shadows stay with the real-time sun.
    - After placement, check each Tripo prop's position and shape in the battle camera against the concept, then
      finish it ("위치·모양 확인", "마무리" in references/tripo-props.md). The first theme that uses Tripo runs
      "첫 시험" there first.

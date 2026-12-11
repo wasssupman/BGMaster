@@ -15,6 +15,8 @@ THEME = Path(__file__).resolve().parents[1]
 SRC = THEME / "Textures" / "src"
 OUT = THEME / "Textures"
 
+# 2026-12-11: a brushier repaint of the roof and side (src/carroof_b.png, carbody_b.png, stretched 2.4 / 1.8) read as
+# dirt (user "존나 지저분해 보이는데"): the calm first tiles stay
 # source -> (texture name, size (w, h), seamless tile?)
 PLAN = {
     "concrete": ("T_TP_Concrete", (1024, 1024), True),

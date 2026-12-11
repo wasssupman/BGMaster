@@ -1,0 +1,14 @@
+{
+ "theme": "TrainPlatform",
+ "build": "ArtSource/TrainPlatform/Source/tp_scene.py",
+ "texture": "ArtSource/TrainPlatform/Textures/T_TP_FloorPaint.png",
+ "material": "M_TP_FloorPaint",
+ "src": "ArtSource/TrainPlatform/Textures/src",
+ "size": [4096, 2048],
+ "rect": [-26.0, 26.0, -11.0, 15.0],
+ "yaw": 0.0,
+ "min_up": 0.5,
+ "floor": ["TER_TP_Ground", "SM_TP_Platform", "SM_TP_Slabs", "SM_TP_Track_N", "SM_TP_Track_S"],
+ "cut": [],
+ "hero": ["Hero"]
+}

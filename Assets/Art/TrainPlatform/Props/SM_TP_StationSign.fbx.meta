@@ -57,6 +57,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_TP_FloorPaint
+    second: {fileID: 2100000, guid: 143e59ef3fbe44c50a9d5212370f5d86, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_TP_Foliage
     second: {fileID: 2100000, guid: d146e2c3666bb4e65abcc067f5889971, type: 2}
   - first:

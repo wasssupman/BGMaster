@@ -51,7 +51,7 @@ public static class TrainPlatformBuilder
             X("Column"), X("Lantern"), X("LanternLit", "Lantern"), X("HoseWindow"),
             // the lower part of the roof's rounded shoulders: the roof texture, darkened in TuneMaterials
             X("CarRoofShade", "CarRoof", repeat: true),
-        },
+        }.Concat(FloorPaintMaterial()).ToArray(),
         Lights = new Dictionary<string, ThemeSceneBuilder.LightSpec>
         {
             ["Lamp"] = new() { color = new Color(1f, .70f, .35f), range = 2.2f, intensity = .7f },
@@ -98,6 +98,15 @@ public static class TrainPlatformBuilder
         KeyLightName = "Late Afternoon Sun", PostName = "Train Platform Post",
     };
 
+    // 2026-12-11 the painted floor (theme-production/references/floor-paint.md, user "ㄱㄱㄱ"): one unique texture over
+    // the floor the shots see (Tools/FloorPaint, ArtSource/TrainPlatform/Source/floorpaint.json); its material only
+    // once the texture exists (the floor meshes use it only then)
+    internal const string FloorPaintSpec = "ArtSource/TrainPlatform/Source/floorpaint.json";
+    static IEnumerable<ThemeSceneBuilder.ExtraMaterial> FloorPaintMaterial()
+    {
+        if (File.Exists($"{Root}/Textures/T_TP_FloorPaint.png")) yield return X("FloorPaint");
+    }
+
     [MenuItem("BGMaster/TrainPlatform/Rebuild Scene and Entrance")]
     public static void BuildMenu()
     {
@@ -112,7 +121,15 @@ public static class TrainPlatformBuilder
     {
         try
         {
-            BuildAll(Environment.GetCommandLineArgs().Contains("-trainPlatformVideo"));
+            var args = Environment.GetCommandLineArgs();
+            var stamp = BuildAll(args.Contains("-trainPlatformVideo"));
+            // the game's map shots seen in this scene (a check that the floor holds from another camera), and the
+            // floor-paint inputs through the theme's own battle camera
+            if (args.Contains("-trainPlatformGameShots"))
+                FloorPaintKit.CaptureGameShots(Camera.main, TrainPlatformGame.Shots, TrainPlatformGame.ContentOffset, 180f,
+                                               Renders, "trainplatform", stamp);
+            if (args.Contains("-trainPlatformFloorPaint"))
+                FloorPaintKit.CaptureInputs(Camera.main, FloorPaintKit.Load(FloorPaintSpec), Renders, "trainplatform", stamp);
             EditorApplication.Exit(0);
         }
         catch (Exception e)
@@ -127,6 +144,9 @@ public static class TrainPlatformBuilder
     {
         AssetDatabase.Refresh();
         ThemeSceneBuilder.Build(Theme);
+        // the shared builder imports extra textures at 1024: the painted floor keeps its 4096 x 2048 (79 px/m)
+        var fpi = (TextureImporter)AssetImporter.GetAtPath($"{Root}/Textures/T_TP_FloorPaint.png");
+        if (fpi && fpi.maxTextureSize != 4096) { fpi.maxTextureSize = 4096; fpi.SaveAndReimport(); }
         var scene = SceneManager.GetActiveScene();
         if (scene.path != ScenePath) throw new InvalidOperationException("The TrainPlatform layout did not build.");
         // HQ pass: the dust motes stay (the concept's sunbeams carry dust); the confetti goes
@@ -163,7 +183,10 @@ public static class TrainPlatformBuilder
         split.highlights.Override(new Color(.48f, .50f, .53f));   // a hair cool: daylight, not sunset (user)
         split.balance.Override(0f);
         // contrast lifted the warm-beige floor toward peach (capture 111315: R-B 36 -> 42): a faint cool filter keeps day
-        if (volume.sharedProfile.TryGet(out ColorAdjustments cadj)) cadj.colorFilter.Override(new Color(.96f, .99f, 1.04f));
+        // 2026-12-11 unity pass (user "스타일과 톤이 통일감있다고 보이나" -> "ㄱㄱㄱㄱ"): half as cool, so the floor, the train and
+        // the props sit under one sunlight. Neutral (1,1,1) warmed the floor past the daylight look (R-B 29 -> 38, the old
+        // "peach" mark is 42); the split's cool highlights stay (user's)
+        if (volume.sharedProfile.TryGet(out ColorAdjustments cadj)) cadj.colorFilter.Override(new Color(.98f, .995f, 1.02f));
 
         EditorUtility.SetDirty(volume.sharedProfile);
         AssetDatabase.SaveAssets();
@@ -192,6 +215,10 @@ public static class TrainPlatformBuilder
             if (x.mat == "M_TP_Foliage") continue;
             var m = AssetDatabase.LoadAssetAtPath<Material>($"{Root}/{x.mat}.mat");
             if (!m) continue;
+            if (x.mat == "M_TP_FloorPaint") m.SetFloat("_LanternGain", 0f);   // the painting carries the lantern pools
+            // 2026-12-11 (user "스타일과 톤이 통일감있다고 보이나" -> "ㄱㄱㄱㄱ"): the painted prop sheets (barricades, boards,
+            // signs) read as pure primaries on the painted floor: less saturated than the theme's 1.06
+            if (x.mat is "M_TP_Sheet2" or "M_TP_PropSheet" or "M_TP_NYCSheet") m.SetFloat("_Saturation", .85f);
             m.SetFloat("_SwayAmount", 0f);
             m.SetFloat("_FlutterAmount", 0f);
             EditorUtility.SetDirty(m);

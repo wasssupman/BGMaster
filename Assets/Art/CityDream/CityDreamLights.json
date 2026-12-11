@@ -1,0 +1,157 @@
+{
+ "lights": [
+  {
+   "name": "LGT_Shop_2",
+   "kind": "Shop",
+   "position": [
+    33.0,
+    2.4,
+    -12.6
+   ]
+  },
+  {
+   "name": "LGT_Shop_3",
+   "kind": "Shop",
+   "position": [
+    25.75,
+    2.4,
+    -12.6
+   ]
+  },
+  {
+   "name": "LGT_Shop_4",
+   "kind": "Shop",
+   "position": [
+    18.75,
+    2.4,
+    -12.6
+   ]
+  },
+  {
+   "name": "LGT_Shop_5",
+   "kind": "Shop",
+   "position": [
+    12.0,
+    2.4,
+    -12.6
+   ]
+  },
+  {
+   "name": "LGT_Shop_6",
+   "kind": "Shop",
+   "position": [
+    4.5,
+    2.4,
+    -12.6
+   ]
+  },
+  {
+   "name": "LGT_Shop_7",
+   "kind": "Shop",
+   "position": [
+    -3.5,
+    2.4,
+    -12.6
+   ]
+  },
+  {
+   "name": "LGT_Shop_8",
+   "kind": "Shop",
+   "position": [
+    -7.5,
+    2.4,
+    -12.6
+   ]
+  },
+  {
+   "name": "LGT_Shop_9",
+   "kind": "Shop",
+   "position": [
+    -30.0,
+    2.4,
+    -12.6
+   ]
+  },
+  {
+   "name": "LGT_Shop_10",
+   "kind": "Shop",
+   "position": [
+    -37.5,
+    2.4,
+    -12.6
+   ]
+  },
+  {
+   "name": "LGT_Lamp_0",
+   "kind": "Lamp",
+   "position": [
+    32.9314,
+    5.0037,
+    -10.0755
+   ]
+  },
+  {
+   "name": "LGT_Lamp_1",
+   "kind": "Lamp",
+   "position": [
+    15.7314,
+    5.0037,
+    -10.0755
+   ]
+  },
+  {
+   "name": "LGT_Lamp_2",
+   "kind": "Lamp",
+   "position": [
+    -6.2686,
+    5.0037,
+    -10.0755
+   ]
+  },
+  {
+   "name": "LGT_Lamp_3",
+   "kind": "Lamp",
+   "position": [
+    -30.0686,
+    5.0037,
+    -10.0755
+   ]
+  },
+  {
+   "name": "LGT_Lamp_4",
+   "kind": "Lamp",
+   "position": [
+    -44.0686,
+    5.0037,
+    -10.0755
+   ]
+  },
+  {
+   "name": "LGT_Globe_0",
+   "kind": "Globe",
+   "position": [
+    -5.95,
+    2.93,
+    10.6
+   ]
+  },
+  {
+   "name": "LGT_Globe_1",
+   "kind": "Globe",
+   "position": [
+    -5.95,
+    2.93,
+    8.8
+   ]
+  },
+  {
+   "name": "LGT_Stair_0",
+   "kind": "Stair",
+   "position": [
+    -2.7,
+    -2.2,
+    9.7
+   ]
+  }
+ ]
+}

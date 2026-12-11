@@ -34,6 +34,7 @@ Lost Castle 2(LC2)와 Windblown(WB)에서 가져올 특징입니다. 격리 리�
 - **컨셉 이미지:** Codex에 `style_guide_sheet.png`와, 테마에 가까운 쪽 그림(현대 테마면 `style_guide_modern.png`, 아니면 `style_guide_harbor.png`)을 첨부하고 "화풍과 마감은 맞추고 주제는 따라 하지 않는다"고 적습니다 (`scene-refine`).
 - **텍스처:** 에셋 텍스처를 Codex에 요청할 때도 같은 그림을 첨부합니다 (`theme-production`).
 - **작업 중 비교:** 전투 카메라 캡처를 컨셉 이미지, 기준 그림과 나란히 놓고 차이를 줄입니다.
+- **바닥의 마지막 덧칠 (사용자, 2026-12-11):** 소품과 빛을 놓은 뒤, 컨셉의 빛 웅덩이·접지 어둠·바닥 얼룩·먼 쪽 공기를 바닥 텍스처에 칠합니다. Codex가 엔진 화면 위에 칠하고 스크립트가 바닥으로 옮깁니다. 긴 투사 그림자는 실시간 해에 맡깁니다. 절차와 Theme Cel 빛 값의 함정은 `theme-production/references/painted-look.md`에 있습니다.
 - **판정:** 사용자가 화면을 보고 합니다.
 
 ## 기록으로 남긴 것

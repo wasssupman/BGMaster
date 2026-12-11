@@ -48,13 +48,16 @@ public static class TrainPlatformGame
     const float GroundY = -.19f;
     const float Lift = 0f;                                                  // the platform top is the scene's y 0
     static readonly Vector3 BoardCenter = new(10f, 0f, 5.5f);
+    // where Assemble puts the BGMaster content (turned 180 deg about y): FloorPaintKit.ApplyGameShot maps the shots back
+    internal static Vector3 ContentOffset => BoardCenter + Vector3.up * (GroundY - Lift);
     static readonly string[] Groups = { "Main", "Dressing", "Hero" };      // below "Train Platform"
     static readonly string[] Dropped = { "PRP_ShaftA", "PRP_ShaftB" };      // additive sunbeams
     const float InkWidth = 3.7f;                                           // BGMaster Harbor Ink 4.6 x 0.81
     static readonly Color InkColor = new(.07f, .05f, .12f, 1f);
     // no outline: the ground, the platform body, the slabs (their joints are painted and modelled), the foliage
+    // (2026-12-11: and the painted floor, which replaced the slabs, ballast and ground tops inside its rect)
     static readonly HashSet<string> NoInk = new() { "M_TP_Ground", "M_TP_Platform", "M_TP_Slabs", "M_TP_Foliage",
-                                                    "M_TP_Ballast", "M_TP_Town" };
+                                                    "M_TP_Ballast", "M_TP_Town", "M_TP_FloorPaint" };
     static readonly string[] Inputs =
     {
         SourceScene, "ArtSource/TrainPlatform/TrainPlatform.blend",
@@ -391,7 +394,7 @@ public static class TrainPlatformGame
     // ------------------------------------------------------------------ captures
     // No map yet (user 2026-12-08 "테마만 넣기"): the 21 x 12 maps' shots as the other 0.2.0 themes were approved with
     // (SkyIslandGame.Shots, map_005 on 2026-12-03). ThemeStageKit.MapShots holds the maps' current cameras.
-    static readonly ThemeStageKit.Shot[] Shots =
+    internal static readonly ThemeStageKit.Shot[] Shots =
     {
         new("placement", 90f, 25f, 0f, .94f, .62f, .54f),
         new("battle", 55f, 22f, 24f, .96f, .64f, .54f, new Vector3(0f, -.34004748f, -.48199198f), new Vector3(-.00000012460447f, 0f, 0f)),

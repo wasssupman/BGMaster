@@ -29,7 +29,8 @@ PROPS = {
     # high-face GLB finished to the low branch's triangle count in Blender (collapse) or by Tripo (Smart Low Poly)
     # polish (user 2026-12-08 "1 진행"): Tripo's soft hose window gets Codex's painted one (Textures/src/hose_window.png)
     # as a disc where Tripo painted the beige hose on the front
-    "FireCabinet": dict(name="SM_TP_FireCabinet", size=("z", 2.05), yaw=-90, tex=1024, use="low",
+    # 2026-12-11 unity pass: the loudest prop (chroma 64 after the 0.85 default, target ~50): a deeper, quieter red
+    "FireCabinet": dict(name="SM_TP_FireCabinet", size=("z", 2.05), yaw=-90, tex=1024, use="low", grade=dict(sat=0.65),
                         decal=dict(mat="M_TP_HoseWindow", tex="T_TP_HoseWindow.png", grow=1.12,
                                    match=lambda r, g, b: r > 0.45 and g > 0.36 and b > 0.22 and r - g < 0.25
                                    and g - b < 0.32),
@@ -67,7 +68,9 @@ PROPS = {
 VARIANT_OVERRIDE = {}
 # Tripo's textures come out soft and pale next to the painted sheets (Unity capture 20261208-104254): every Tripo
 # texture gets more contrast and saturation and an unsharp mask; a prop's own "grade" overrides these keys
-DEFAULT_GRADE = dict(contrast=1.3, sat=1.2, sharpen=0.8)
+# 2026-12-11 (user "스타일과 톤이 통일감있다고 보이나" -> "ㄱㄱㄱㄱ"): after the floor was painted, the props read as pure
+# primaries floating on a grey floor (red cabinet chroma 76 vs the concept's 44, floor 8 vs 32): saturation 1.2 -> 0.85
+DEFAULT_GRADE = dict(contrast=1.3, sat=0.85, sharpen=0.8)
 
 
 def tri_count(me):

@@ -58,6 +58,9 @@ MATS = {
     # NYC restyle (user 2026-12-08, concept_nyc_20261208-001501): Codex sheets for the New York props and graffiti
     "M_TP_NYCSheet": ((0.20, 0.30, 0.25), "T_TP_NYCSheet.png", None),
     "M_TP_TrainGraffiti": ((0.78, 0.79, 0.81), "T_TP_TrainGraffiti.png", None),
+    # 2026-12-11 the painted floor (theme-production/references/painted-look.md, user "ㄱㄱㄱ"): one unique texture over
+    # the floor the shots see, made by Tools/FloorPaint from Codex's painting of the battle view (floorpaint.json)
+    "M_TP_FloorPaint": ((0.80, 0.74, 0.66), "T_TP_FloorPaint.png", None),
     "M_TP_Brick": ((0.55, 0.30, 0.24), "T_TP_Brick.png", 3.0),
     "M_TP_Ties": ((0.36, 0.24, 0.17), "T_TP_Ties.png", 0.8),
     # HQ pass (concept_nyc_hq_20261208-005231): slab atlas (4 x 4 painted slabs), prop sheet 2, its unlit copy
@@ -1228,6 +1231,9 @@ def build(sc):
     build_trees(c_world)
     build_brick_row(c_world)
     build_graffiti_walls(c_world)
+    # the painted floor: the floor meshes get the FloorPaintUV set, and inside the rect the paint once it exists
+    FP = _load("floorpaint_blender", ROOT / "Tools" / "FloorPaint" / "floorpaint_blender.py")
+    FP.apply(FP.load_spec(SRC / "floorpaint.json"), material("M_TP_FloorPaint"))
 
     cars = {"A": build_car(lib, "A"), "B": build_car(lib, "B")}
     leaf_l, leaf_r = build_door_leaf(lib, "L"), build_door_leaf(lib, "R")

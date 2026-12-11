@@ -1,0 +1,665 @@
+{
+ "arena": {
+  "width": 21.0,
+  "depth": 12.0
+ },
+ "camera": {
+  "position": [
+   21.8696,
+   42.2766,
+   37.8793
+  ],
+  "note": "theme-local iso camera, cd_blockout.iso_camera"
+ },
+ "props": [
+  {
+   "name": "SM_CD_Ground",
+   "prefab": "SM_CD_Ground",
+   "zone": "World",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "name": "SM_CD_RoadPaint",
+   "prefab": "SM_CD_RoadPaint",
+   "zone": "World",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "name": "SM_CD_Manholes",
+   "prefab": "SM_CD_Manholes",
+   "zone": "World",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "name": "SM_CD_BuildingsN",
+   "prefab": "SM_CD_BuildingsN",
+   "zone": "World",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "name": "SM_CD_BuildingsFar",
+   "prefab": "SM_CD_BuildingsFar",
+   "zone": "World",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "name": "SM_CD_ParkFence",
+   "prefab": "SM_CD_ParkFence",
+   "zone": "World",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "name": "SM_CD_SubwayEntrance",
+   "prefab": "SM_CD_SubwayEntrance",
+   "zone": "World",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "name": "SM_CD_Trees",
+   "prefab": "SM_CD_Trees",
+   "zone": "World",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "name": "BUS_Body",
+   "prefab": "SM_CD_Bus",
+   "zone": "Hero",
+   "position": [
+    2.5,
+    0.0,
+    -8.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BUS_Door0_L",
+   "prefab": "SM_CD_BusDoor",
+   "zone": "Hero",
+   "position": [
+    8.075,
+    0.32,
+    -10.06
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BUS_Door0_R",
+   "prefab": "SM_CD_BusDoor",
+   "zone": "Hero",
+   "position": [
+    6.525,
+    0.32,
+    -10.06
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BUS_Door1_L",
+   "prefab": "SM_CD_BusDoor",
+   "zone": "Hero",
+   "position": [
+    2.675,
+    0.32,
+    -10.06
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "BUS_Door1_R",
+   "prefab": "SM_CD_BusDoor",
+   "zone": "Hero",
+   "position": [
+    1.125,
+    0.32,
+    -10.06
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Basket0",
+   "prefab": "SM_CD_Basket",
+   "zone": "Dressing",
+   "position": [
+    10.55,
+    0.15,
+    -11.2
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Basket1",
+   "prefab": "SM_CD_Basket",
+   "zone": "Dressing",
+   "position": [
+    0.4,
+    0.15,
+    8.2
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Bench",
+   "prefab": "SM_CD_Bench",
+   "zone": "Dressing",
+   "position": [
+    -2.0,
+    0.15,
+    14.8
+   ],
+   "yaw": 180.0
+  },
+  {
+   "name": "PRP_Cone0",
+   "prefab": "SM_CD_Cone",
+   "zone": "Dressing",
+   "position": [
+    16.0,
+    0.0,
+    6.4
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Cone1",
+   "prefab": "SM_CD_Cone",
+   "zone": "Dressing",
+   "position": [
+    14.9,
+    0.0,
+    5.7
+   ],
+   "yaw": -37.0
+  },
+  {
+   "name": "PRP_Cone2",
+   "prefab": "SM_CD_Cone",
+   "zone": "Dressing",
+   "position": [
+    13.8,
+    0.0,
+    5.1
+   ],
+   "yaw": -74.0
+  },
+  {
+   "name": "PRP_Cone3",
+   "prefab": "SM_CD_Cone",
+   "zone": "Dressing",
+   "position": [
+    12.4,
+    0.0,
+    4.85
+   ],
+   "yaw": -111.0
+  },
+  {
+   "name": "PRP_Cone4",
+   "prefab": "SM_CD_Cone",
+   "zone": "Dressing",
+   "position": [
+    11.1,
+    0.0,
+    5.3
+   ],
+   "yaw": -148.0
+  },
+  {
+   "name": "PRP_Cone5",
+   "prefab": "SM_CD_Cone",
+   "zone": "Dressing",
+   "position": [
+    11.3,
+    0.0,
+    6.8
+   ],
+   "yaw": 175.0
+  },
+  {
+   "name": "PRP_HaloGlobe0",
+   "prefab": "SM_CD_Halo",
+   "zone": "Dressing",
+   "position": [
+    -5.95,
+    2.93,
+    10.6
+   ],
+   "yaw": 30.0
+  },
+  {
+   "name": "PRP_HaloGlobe1",
+   "prefab": "SM_CD_Halo",
+   "zone": "Dressing",
+   "position": [
+    -5.95,
+    2.93,
+    8.8
+   ],
+   "yaw": 30.0
+  },
+  {
+   "name": "PRP_HaloLamp0",
+   "prefab": "SM_CD_Halo",
+   "zone": "Dressing",
+   "position": [
+    32.9314,
+    5.0037,
+    -10.0755
+   ],
+   "yaw": 30.0
+  },
+  {
+   "name": "PRP_HaloLamp1",
+   "prefab": "SM_CD_Halo",
+   "zone": "Dressing",
+   "position": [
+    15.7314,
+    5.0037,
+    -10.0755
+   ],
+   "yaw": 30.0
+  },
+  {
+   "name": "PRP_HaloLamp2",
+   "prefab": "SM_CD_Halo",
+   "zone": "Dressing",
+   "position": [
+    -6.2686,
+    5.0037,
+    -10.0755
+   ],
+   "yaw": 30.0
+  },
+  {
+   "name": "PRP_HaloLamp3",
+   "prefab": "SM_CD_Halo",
+   "zone": "Dressing",
+   "position": [
+    -30.0686,
+    5.0037,
+    -10.0755
+   ],
+   "yaw": 30.0
+  },
+  {
+   "name": "PRP_HaloLamp4",
+   "prefab": "SM_CD_Halo",
+   "zone": "Dressing",
+   "position": [
+    -44.0686,
+    5.0037,
+    -10.0755
+   ],
+   "yaw": 30.0
+  },
+  {
+   "name": "PRP_Haze0",
+   "prefab": "SM_CD_Haze",
+   "zone": "Dressing",
+   "position": [
+    -23.7663,
+    4.3496,
+    1.2059
+   ],
+   "yaw": 30.0
+  },
+  {
+   "name": "PRP_Haze1",
+   "prefab": "SM_CD_Haze",
+   "zone": "Dressing",
+   "position": [
+    -31.2086,
+    4.159,
+    4.628
+   ],
+   "yaw": 30.0
+  },
+  {
+   "name": "PRP_Haze2",
+   "prefab": "SM_CD_Haze",
+   "zone": "Dressing",
+   "position": [
+    -17.0185,
+    4.8006,
+    6.5174
+   ],
+   "yaw": 30.0
+  },
+  {
+   "name": "PRP_Haze3",
+   "prefab": "SM_CD_Haze",
+   "zone": "Dressing",
+   "position": [
+    -15.133,
+    4.4627,
+    -4.4986
+   ],
+   "yaw": 30.0
+  },
+  {
+   "name": "PRP_Hydrant0",
+   "prefab": "SM_CD_Hydrant",
+   "zone": "Dressing",
+   "position": [
+    14.3,
+    0.15,
+    -11.05
+   ],
+   "yaw": -15.0
+  },
+  {
+   "name": "PRP_Hydrant1",
+   "prefab": "SM_CD_Hydrant",
+   "zone": "Dressing",
+   "position": [
+    2.6,
+    0.15,
+    8.25
+   ],
+   "yaw": 20.0
+  },
+  {
+   "name": "PRP_Lamp0",
+   "prefab": "SM_CD_LampTripo",
+   "zone": "Dressing",
+   "position": [
+    33.0,
+    0.15,
+    -10.95
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Lamp1",
+   "prefab": "SM_CD_LampTripo",
+   "zone": "Dressing",
+   "position": [
+    15.8,
+    0.15,
+    -10.95
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Lamp2",
+   "prefab": "SM_CD_LampTripo",
+   "zone": "Dressing",
+   "position": [
+    -6.2,
+    0.15,
+    -10.95
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Lamp3",
+   "prefab": "SM_CD_LampTripo",
+   "zone": "Dressing",
+   "position": [
+    -30.0,
+    0.15,
+    -10.95
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Lamp4",
+   "prefab": "SM_CD_LampTripo",
+   "zone": "Dressing",
+   "position": [
+    -44.0,
+    0.15,
+    -10.95
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_NewsboxB",
+   "prefab": "SM_CD_NewsboxB",
+   "zone": "Dressing",
+   "position": [
+    13.05,
+    0.15,
+    -11.35
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_NewsboxY",
+   "prefab": "SM_CD_NewsboxY",
+   "zone": "Dressing",
+   "position": [
+    11.85,
+    0.15,
+    -11.35
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Ped0",
+   "prefab": "SM_CD_PedSignal",
+   "zone": "Dressing",
+   "position": [
+    -11.3,
+    0.15,
+    8.1
+   ],
+   "yaw": 180.0
+  },
+  {
+   "name": "PRP_Ped1",
+   "prefab": "SM_CD_PedSignal",
+   "zone": "Dressing",
+   "position": [
+    -11.3,
+    0.15,
+    -11.1
+   ],
+   "yaw": -90.0
+  },
+  {
+   "name": "PRP_Ped2",
+   "prefab": "SM_CD_PedSignal",
+   "zone": "Dressing",
+   "position": [
+    -22.7,
+    0.15,
+    -11.1
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Ped3",
+   "prefab": "SM_CD_PedSignal",
+   "zone": "Dressing",
+   "position": [
+    -22.7,
+    0.15,
+    8.1
+   ],
+   "yaw": 90.0
+  },
+  {
+   "name": "PRP_Shelter",
+   "prefab": "SM_CD_Shelter",
+   "zone": "Dressing",
+   "position": [
+    6.0,
+    0.15,
+    -11.75
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Signal0",
+   "prefab": "SM_CD_SignalPole",
+   "zone": "Dressing",
+   "position": [
+    -11.3,
+    0.15,
+    8.1
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Signal1",
+   "prefab": "SM_CD_SignalPole",
+   "zone": "Dressing",
+   "position": [
+    -11.3,
+    0.15,
+    -11.1
+   ],
+   "yaw": 180.0
+  },
+  {
+   "name": "PRP_Signal2",
+   "prefab": "SM_CD_SignalPole",
+   "zone": "Dressing",
+   "position": [
+    -22.7,
+    0.15,
+    -11.1
+   ],
+   "yaw": 180.0
+  },
+  {
+   "name": "PRP_Signal3",
+   "prefab": "SM_CD_SignalPole",
+   "zone": "Dressing",
+   "position": [
+    -22.7,
+    0.15,
+    8.1
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Steam",
+   "prefab": "SM_CD_Steam",
+   "zone": "Dressing",
+   "position": [
+    12.6,
+    0.0,
+    6.0
+   ],
+   "yaw": 30.0
+  },
+  {
+   "name": "PRP_SteamStack",
+   "prefab": "SM_CD_SteamStack",
+   "zone": "Dressing",
+   "position": [
+    12.6,
+    0.0,
+    6.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "name": "PRP_Tree0",
+   "prefab": "SM_CD_TreeTripo",
+   "zone": "Dressing",
+   "position": [
+    16.0,
+    0.15,
+    18.0
+   ],
+   "yaw": -20.0
+  },
+  {
+   "name": "PRP_Tree1",
+   "prefab": "SM_CD_TreeTripo",
+   "zone": "Dressing",
+   "position": [
+    8.0,
+    0.15,
+    17.5
+   ],
+   "yaw": -87.0
+  },
+  {
+   "name": "PRP_Tree2",
+   "prefab": "SM_CD_TreeTripo",
+   "zone": "Dressing",
+   "position": [
+    -0.0,
+    0.15,
+    26.0
+   ],
+   "yaw": -154.0
+  },
+  {
+   "name": "PRP_Tree3",
+   "prefab": "SM_CD_TreeTripo",
+   "zone": "Dressing",
+   "position": [
+    -5.0,
+    0.15,
+    24.0
+   ],
+   "yaw": 139.0
+  },
+  {
+   "name": "PRP_Tree4",
+   "prefab": "SM_CD_TreeTripo",
+   "zone": "Dressing",
+   "position": [
+    -4.2,
+    0.15,
+    21.5
+   ],
+   "yaw": 72.0
+  },
+  {
+   "name": "PRP_Tree5",
+   "prefab": "SM_CD_TreeTripo",
+   "zone": "Dressing",
+   "position": [
+    3.5,
+    0.15,
+    21.0
+   ],
+   "yaw": 5.0
+  }
+ ]
+}
