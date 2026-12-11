@@ -5,7 +5,7 @@ Run in a background Blender (the live one may hold another session's scene):
         --python ArtSource/CityDream/Source/cd_blockout.py
 Builds scene 'CityDream', saves CityDream.blend, renders through CAM_Battle (the iso camera), plus the angle test
 (pitch 45, yaw 0/20/30/40) and the sun test (three sun directions). Coordinates are the world plan in
-../PRODUCTION.md (X east, Y north, Z up). Theme-local: no shared tool is changed (user, 2026-12-10).
+../PRODUCTION.md (X east, Y north, Z up). The camera comes from Source/composition.json (Tools/Composition).
 """
 import importlib.util
 import math
@@ -36,36 +36,23 @@ fest_kit = _load("fest_kit", ROOT / "ArtSource/StreetFestival/Source/fest_kit.py
 ARENA = (21.0, 12.0)                     # recommended default, user "니가 권장한대로" (2026-12-10)
 fest_kit.set_arena(*ARENA)
 
-# ---------------------------------------------------------------- iso camera (theme-local)
-# Mirror of the game's board framing (dreamsquad RuntimeMapVisualCameraFraming.CalculateGridFrame, read 2026-12-10)
-# with the rotation Euler(pitch, yaw, 0) instead of Euler(pitch, 0, 0). Shot values as the game's battle shots.
-ISO_PITCH, ISO_YAW = 45.0, 30.0          # start point (PRODUCTION.md); the angle test renders the alternatives
-FRAMING_FOV, LENS_FOV = 24.0, 22.0
-MARGIN, V_MARGIN, SCREEN_Y, SCREEN_X = 0.96, 0.64, 0.54, 0.5
+# ---------------------------------------------------------------- iso camera (shared composition, 2026-12-11)
+# The theme's pinned composition, Source/composition.json (a copy of Tools/Composition/iso.json), framed by the shared
+# module like the game frames a board. Until 2026-12-11 this file carried its own copy of the framing maths.
+composition = _load("composition", ROOT / "Tools/Composition/composition.py")
+COMP = composition.load(theme="CityDream")
+_SHOT = composition.shot(COMP, "battle")
+assert tuple(composition.board(COMP)) == ARENA, "composition board and ARENA differ"
+ISO_PITCH, ISO_YAW = float(_SHOT["pitch"]), float(_SHOT["yaw"])
+FRAMING_FOV, LENS_FOV = float(_SHOT["framingFov"]), float(_SHOT["fov"])
+MARGIN, V_MARGIN, SCREEN_Y, SCREEN_X = _SHOT["margin"], _SHOT["verticalMargin"], _SHOT["screenY"], _SHOT["screenX"]
 
 
 def iso_camera(pitch, yaw, aspect, width=ARENA[0], depth=ARENA[1]):
-    """Blender location and rotation of a camera south-west of the board (yaw > 0 turns it west), looking down
-    `pitch` deg, framing the width x depth board like the game does."""
-    rot = Euler((math.radians(90.0 - pitch), 0.0, math.radians(-yaw)), "XYZ")
-    m = rot.to_matrix()
-    right, up, fwd = m @ Vector((1, 0, 0)), m @ Vector((0, 1, 0)), m @ Vector((0, 0, -1))
-    tan_y = math.tan(math.radians(FRAMING_FOV) / 2)
-    tan_x = tan_y * aspect
-    off = (2 * SCREEN_Y - 1) * tan_y
-    top, bottom = off + tan_y * V_MARGIN, off - tan_y * V_MARGIN
-    off_x = (2 * SCREEN_X - 1) * tan_x
-    left, rgt = off_x - tan_x * MARGIN, off_x + tan_x * MARGIN
-    d = 0.1
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            c = Vector((sx * width / 2, sy * depth / 2, 0.0))
-            px, py, pz = c.dot(right), c.dot(up), c.dot(fwd)
-            d = max(d, 0.02 - pz, (px - rgt * pz) / (rgt - off_x), (left * pz - px) / (off_x - left),
-                    (py - top * pz) / (top - off), (bottom * pz - py) / (off - bottom))
-    d *= 1.001
-    pivot = -(right * off_x * d + up * off * d)
-    return pivot - fwd * d, rot
+    """Blender location and rotation of the battle camera (yaw > 0 stands it south-west of the board). Pitch and yaw
+    other than the composition's are the angle test's alternatives."""
+    loc, _, _ = composition.frame(dict(_SHOT, pitch=pitch, yaw=yaw), aspect, width, depth)
+    return Vector(loc), Euler((math.radians(90.0 - pitch), 0.0, math.radians(-yaw)), "XYZ")
 
 
 # ---------------------------------------------------------------- world plan values

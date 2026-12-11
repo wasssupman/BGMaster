@@ -12,9 +12,9 @@ using UnityEngine.SceneManagement;
 
 // CityDream: someone's dream of an empty New York avenue at dusk, about loneliness in the city; an empty bus pulls in
 // during the countdown and opens its doors, nobody gets off (ArtSource/CityDream/PRODUCTION.md). The iso-feel test map
-// (user 2026-12-10): the battle camera is turned 30 degrees so the avenue runs diagonally across the screen. That
-// camera is THEME-LOCAL (user: "현재 파이프라인이나 지침은 건드리지말고"): IsoFrame below mirrors the game's board framing
-// with a yaw; the shared builder, BattleCameraDefaults and ThemeStageKit are untouched.
+// (user 2026-12-10): the battle camera is turned 30 degrees so the avenue runs diagonally across the screen. Since
+// 2026-12-11 the camera is the iso composition (Tools/Composition): the theme's pinned copy
+// ArtSource/CityDream/Source/composition.json, framed by ThemeStageKit.FrameBoard like the game frames a board.
 // Blender side: ArtSource/CityDream/Source (cd_scene.py, cd_export.py). Battle area 21 x 12 m.
 public static class CityDreamBuilder
 {
@@ -23,9 +23,11 @@ public static class CityDreamBuilder
     internal const string Renders = "ArtSource/CityDream/Renders";
     internal const string Title = "City Dream";
 
-    // the iso battle camera (PRODUCTION.md "아이소 구도 규칙"; cd_blockout.iso_camera is the same in Blender)
-    public const float IsoPitch = 45f, IsoYaw = 30f, LensFov = 22f, FramingFov = 24f;
-    const float Margin = .96f, VerticalMargin = .64f, ScreenY = .54f, ScreenX = .5f;
+    // the iso battle camera: the pinned composition (cd_blockout.iso_camera reads the same file in Blender)
+    internal const string CompositionPath = "ArtSource/CityDream/Source/composition.json";
+    static ThemeStageKit.Composition? composition;
+    static ThemeStageKit.Composition Composition => composition ??= ThemeStageKit.LoadComposition(CompositionPath);
+    public static float LensFov => Composition["battle"].Fov;
 
     static ThemeSceneBuilder.ExtraMaterial X(string name, string tex = null, bool repeat = false) =>
         new() { mat = "M_CD_" + name, tex = "T_CD_" + (tex ?? name), wrap = repeat ? TextureWrapMode.Repeat : TextureWrapMode.Clamp };
@@ -134,6 +136,8 @@ public static class CityDreamBuilder
     public static string BuildAll(bool video)
     {
         AssetDatabase.Refresh();
+        composition = null;                                    // re-read the pinned composition on every build
+        ThemeStageKit.LogProfileDifference(CompositionPath);
         Theme.ExtraMaterials = Extras();
         ThemeSceneBuilder.Build(Theme);
         var scene = SceneManager.GetActiveScene();
@@ -197,29 +201,16 @@ public static class CityDreamBuilder
         return stamp;
     }
 
-    // ------------------------------------------------------------------ the theme-local iso camera
-    /// <summary>The game's board framing (dreamsquad RuntimeMapVisualCameraFraming.CalculateGridFrame) with the rotation
-    /// Euler(pitch, 180 + yaw, 0): BGMaster scenes look toward -Z, the board centred on the origin.</summary>
-    public static (Vector3 pos, Quaternion rot) IsoFrame(float aspect, float width = 21f, float depth = 12f)
+    // ------------------------------------------------------------------ the iso camera
+    /// <summary>The composition's battle shot framed like the game (ThemeStageKit.FrameBoard, game coordinates, cell (0,0)
+    /// at the origin), mapped into this scene: the board centred on the origin, the content turned 180 about y.</summary>
+    public static (Vector3 pos, Quaternion rot) IsoFrame(float aspect)
     {
-        var rot = Quaternion.Euler(IsoPitch, 180f + IsoYaw, 0f);
-        var inv = Quaternion.Inverse(rot);
-        float tanY = Mathf.Tan(FramingFov * Mathf.Deg2Rad * .5f), tanX = tanY * aspect;
-        float off = (2 * ScreenY - 1) * tanY, distance = .1f;
-        float top = off + tanY * VerticalMargin, bottom = off - tanY * VerticalMargin;
-        float offX = (2 * ScreenX - 1) * tanX, left = offX - tanX * Margin, right = offX + tanX * Margin;
-        var ext = new Vector3(width / 2f, 0f, depth / 2f);
-        for (int x = -1; x <= 1; x += 2)
-        for (int z = -1; z <= 1; z += 2)
-        {
-            var p = inv * Vector3.Scale(ext, new Vector3(x, 0, z));
-            distance = Mathf.Max(distance, .02f - p.z,
-                (p.x - right * p.z) / (right - offX), (left * p.z - p.x) / (offX - left),
-                (p.y - top * p.z) / (top - off), (bottom * p.z - p.y) / (off - bottom));
-        }
-        distance *= 1.001f;
-        var pivot = -(rot * new Vector3(offX * distance, off * distance, 0));
-        return (pivot - rot * Vector3.forward * distance, rot);
+        var c = Composition;
+        var f = ThemeStageKit.FrameBoard(c.BoardWidth, c.BoardHeight, aspect, c["battle"]);
+        var center = new Vector3((c.BoardWidth - 1) * .5f, 0f, (c.BoardHeight - 1) * .5f);
+        var back = Quaternion.Euler(0f, -180f, 0f);
+        return (back * (f.Position - center), back * f.Rotation);
     }
 
     public static void ApplyIso(Camera cam, float aspect)
@@ -482,7 +473,8 @@ public static class CityDreamBuilder
     // then "공격모션하게 해봐 그리고 지금 너무 작다 더 키워")
     // The game's units on the board: BGMaster's Spine characters (Assets/Characters) at the rig scales of dreamsquad
     // Configs/Units/Rigs (character_james = the Greatsword skeleton .0593, GreenElf .25: about 1.6 / 1.95 m), times a
-    // trial iso boost. x1.4 puts them at the screen size the standard game battle shot gives (66 / 46 px per m).
+    // viewing boost of x1.4, the screen size the standard game battle shot gives (66 / 46 px per m); user 2026-12-11:
+    // "캐릭터 배율은 1.4배로해 테스트로 그냥 보는것뿐임" (a BGMaster viewing value, not a game unit scale).
     // Standing on board cells, turned to the camera as the game turns its units (the camera's own rotation), the two
     // sides facing each other, looping their attack. Saved into the scene under its own root (Play mode loops the
     // attack); the next rebuild removes them. Not part of the theme.
@@ -521,15 +513,11 @@ public static class CityDreamBuilder
         void Size(float boost) { foreach (var m in made) m.rend.transform.localScale = Vector3.one * m.scale * boost; }
         void Advance(float dt) { foreach (var m in made) { m.anim.Update(dt); m.rend.LateUpdate(); } }
 
-        foreach (var (boost, aspects) in new[] { (Boost, new[] { (1920, 1080, "16x9"), (2520, 1080, "21x9"), (1440, 1080, "4x3") }),
-                                                 (1.7f, new[] { (1920, 1080, "16x9") }) })
+        Size(Boost);
+        foreach (var (w, h, tag) in new[] { (1920, 1080, "16x9"), (2520, 1080, "21x9"), (1440, 1080, "4x3") })
         {
-            Size(boost);
-            foreach (var (w, h, tag) in aspects)
-            {
-                ApplyIso(cam, (float)w / h);
-                Capture(cam, Path.Combine(Renders, $"citydream_units_attack_x{boost:0.0}_{tag}_{stamp}.png"), w, h);
-            }
+            ApplyIso(cam, (float)w / h);
+            Capture(cam, Path.Combine(Renders, $"citydream_units_attack_x{Boost:0.0}_{tag}_{stamp}.png"), w, h);
         }
 
         // a short clip at the chosen boost: 3.4 s at 20 fps, frames for ffmpeg

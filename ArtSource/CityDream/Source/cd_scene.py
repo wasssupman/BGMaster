@@ -40,28 +40,11 @@ BO = _load("cd_blockout", SRC / "cd_blockout.py")      # structure constants, is
 # ----------------------------------------------------------------------------------------------- the game shot
 # Precision goes where the game shot sees (CLAUDE.md §2): the iso battle camera at 21:9, 16:9 and 4:3. Elements no
 # shot sees get their cheap form (painted bay, no fire-escape balusters).
-def _shots():
-    out = []
-    for aspect in (21 / 9, 16 / 9, 4 / 3):
-        loc, rot = BO.iso_camera(BO.ISO_PITCH, BO.ISO_YAW, aspect)
-        out.append((loc, rot.to_matrix().transposed(), math.tan(math.radians(BO.LENS_FOV) / 2), aspect))
-    return out
-
-
-SHOTS = _shots()
-
-
+# The shared zone test (Tools/Composition) on the pinned composition. CityDream was built with a 4 % screen margin and
+# no ground margin and keeps that; new themes use the composition's ground margin (tolerance.zoneMargin, 4 m).
 def seen(points, margin=0.04):
     """True when any point lands inside any of the three shots (with a small margin)."""
-    for loc, rt, ty, aspect in SHOTS:
-        tx = ty * aspect
-        for pt in points:
-            q = rt @ (Vector(pt) - loc)
-            if q.z >= -0.1:
-                continue
-            if abs(q.x / -q.z) < tx * (1 + margin) and abs(q.y / -q.z) < ty * (1 + margin):
-                return True
-    return False
+    return BO.composition.seen(points, BO.COMP, margin_m=0.0, screen_margin=margin)
 
 
 # ----------------------------------------------------------------------------------------------- materials

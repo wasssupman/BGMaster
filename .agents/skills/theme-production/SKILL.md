@@ -1,6 +1,6 @@
 ---
 name: theme-production
-description: Use to build a new BGMaster battle-backdrop theme after scene-refine. Builds a 100 x 100 m world with the battle area inside it, painted 2k textures per asset, light, and a countdown entrance (5 s Timeline in the fixed battle view, held end state, looping props); shows the draft to the user and polishes it on the user's instructions. For changes to an existing theme use theme-revision.
+description: Use to build a new BGMaster battle-backdrop theme after scene-refine. Builds a 100 x 100 m world with the battle area inside it, painted 2k textures per asset, light, and a countdown entrance (5 s Timeline in the fixed battle view, held end state, looping props), in the map composition chosen at scene-refine (Standard, or Iso when the theme has Source/composition.json); shows the draft to the user and polishes it on the user's instructions. For changes to an existing theme use theme-revision.
 metadata:
   domain: blender
   role: orchestrator
@@ -11,12 +11,16 @@ metadata:
 
 The user judges by looking. Build the draft, show it, then polish on the user's instructions.
 
+**Composition:** if `ArtSource/<Theme>/Source/composition.json` exists, the theme is Iso: follow
+references/composition-iso.md wherever it differs from the steps below. Without it the theme is Standard.
+
 ## Steps
 
 1. **Blockout** in the live Blender (MCP), starting from the approved structure blockout of `scene-refine`
    (keep its structure): the 100 × 100 m world, the battle area as a hidden helper object
    (`HLP_BattleArea`, the user's size, centred on the origin), the battle camera `CAM_Battle`
-   (`fest_kit.battle_camera_location()` after `fest_kit.set_arena(W, D)`). Look through the battle camera; adjust
+   (`fest_kit.battle_camera_location()` after `fest_kit.set_arena(W, D)`; Iso: `composition.apply_blender`).
+   Look through the battle camera; adjust
    until the world reads. No user stop here unless something in
    the approved plan cannot work.
 2. **Assets.** Load `environment-artist`, `prop-artist` (and `vehicle-artist`, `vegetation-artist` where they fit),
@@ -25,7 +29,7 @@ The user judges by looking. Build the draft, show it, then polish on the user's 
    - Split the place inventory into Tripo and Blender with references/tripo-props.md ("나누는 순서"), and make each
      Tripo prop's shape there ("형태 만들기"). The calls in that file are yours to make; log them, don't ask.
    - 정밀도는 게임 샷 안에 씁니다(2026-12-04 사용자 동의).
-     - 대상 맵의 배치·전투·결과 샷(`ThemeStageKit.MapShots`, 맵이 없으면 21×12 기본 샷)이 보는 곳은 정밀하게 만듭니다.
+     - 대상 맵의 배치·전투·결과 샷(`ThemeStageKit.MapShots`, 맵이 없으면 구도 파일의 샷, 구도 파일도 없으면 21×12 기본 샷)이 보는 곳은 정밀하게 만듭니다. 아이소는 `composition.seen()`으로 정합니다.
      - 그 밖은 실루엣과 색 덩어리로만 둡니다. 땅은 끊김 없이 이어집니다.
    - Meshes the entrance moves (doors, vehicles, gates) and the looping props are separate objects with their
      pivots where they move (hanging things at their hanging point).

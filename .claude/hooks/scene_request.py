@@ -34,7 +34,8 @@ DEPLOY_REMINDER = ("This prompt may be about deploying a theme to the game proje
                    "change to the theme itself comes first through `theme-revision`. "
                    "See CLAUDE.md.")
 SCENE_REMINDER = ("This prompt may be a new theme or new scene request. If it is, start with the `scene-refine` skill "
-                  "(one batch of questions incl. the battle-area size, the world plan with its structure, a grey "
+                  "(one batch of questions incl. the battle-area size and the map composition (Standard or Iso), "
+                  "the world plan with its structure, a grey "
                   "structure blockout rendered through the battle camera, a Codex concept painted over it, one "
                   "approval) before any asset modelling, then `theme-production` (draft, the user looks, polish). If "
                   "it changes an existing theme, use `theme-revision` instead. See CLAUDE.md.")

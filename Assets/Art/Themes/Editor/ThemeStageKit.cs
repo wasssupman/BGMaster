@@ -17,18 +17,61 @@ public static class ThemeStageKit
 {
     // ------------------------------------------------------------------ the game's camera shots
     // A map camera shot (dreamsquad MapCameraShot / MapCameraStance). Values come from the map's camera settings.
+    // Yaw turns the camera about the vertical before the fit (compositions, Tools/Composition; 2026-12-11). 0 is every
+    // standard shot; the game's planned field is MapCameraShot yawDegrees (dreamsquad session, 2026-12-11).
     public readonly struct Shot
     {
         public readonly string Name;
-        public readonly float Pitch, Fov, FramingFov, Margin, VerticalMargin, ScreenY, ScreenX;
+        public readonly float Pitch, Fov, FramingFov, Margin, VerticalMargin, ScreenY, ScreenX, Yaw;
         public readonly Vector3 PositionOffset, RotationOffset;
         public Shot(string name, float pitch, float fov, float framingFov, float margin, float verticalMargin, float screenY,
-                    Vector3 positionOffset = default, Vector3 rotationOffset = default, float screenX = .5f)
+                    Vector3 positionOffset = default, Vector3 rotationOffset = default, float screenX = .5f, float yaw = 0f)
         {
             Name = name; Pitch = pitch; Fov = fov; FramingFov = framingFov == 0f ? fov : framingFov; Margin = margin;
-            VerticalMargin = verticalMargin; ScreenY = screenY; ScreenX = screenX;
+            VerticalMargin = verticalMargin; ScreenY = screenY; ScreenX = screenX; Yaw = yaw;
             PositionOffset = positionOffset; RotationOffset = rotationOffset;
         }
+    }
+
+    // ------------------------------------------------------------------ compositions (Tools/Composition/*.json)
+    // A theme built for a composition other than standard pins one at ArtSource/<Theme>/Source/composition.json; the
+    // Blender side reads it with Tools/Composition/composition.py. Shots are a named array so JsonUtility can read them.
+    [Serializable] class CompositionShotJson { public string name; public float pitch, yaw, fov, framingFov, margin, verticalMargin, screenY, screenX = .5f; }
+    [Serializable] class CompositionJson { public string id; public int version; public int[] board; public CompositionShotJson[] shots; }
+
+    public readonly struct Composition
+    {
+        public readonly string Id; public readonly int Version, BoardWidth, BoardHeight; public readonly Shot[] Shots;
+        public Composition(string id, int version, int w, int h, Shot[] shots) { Id = id; Version = version; BoardWidth = w; BoardHeight = h; Shots = shots; }
+        public Shot this[string name]
+        {
+            get
+            {
+                foreach (var s in Shots) if (s.Name == name) return s;
+                throw new KeyNotFoundException($"no shot {name} in composition {Id}");
+            }
+        }
+    }
+
+    public static Composition LoadComposition(string path)
+    {
+        var j = JsonUtility.FromJson<CompositionJson>(File.ReadAllText(path)) ?? throw new InvalidOperationException("no composition " + path);
+        var shots = j.shots.Select(s => new Shot(s.name, s.pitch, s.fov, s.framingFov, s.margin, s.verticalMargin, s.screenY,
+                                                 screenX: s.screenX, yaw: s.yaw)).ToArray();
+        return new Composition(j.id, j.version, j.board[0], j.board[1], shots);
+    }
+
+    public static Shot[] LoadShots(string path) => LoadComposition(path).Shots;
+
+    /// <summary>Logs (never fixes) a theme's pinned composition that differs in id or version from its profile.</summary>
+    public static void LogProfileDifference(string pinnedPath)
+    {
+        var pinned = LoadComposition(pinnedPath);
+        string profile = Path.Combine("Tools/Composition", pinned.Id + ".json");
+        if (!File.Exists(profile)) { Debug.LogWarning($"[Composition] {pinnedPath}: no profile {profile}"); return; }
+        var p = LoadComposition(profile);
+        if (p.Version != pinned.Version)
+            Debug.Log($"[Composition] {pinnedPath} is {pinned.Id} v{pinned.Version}; the profile is now v{p.Version} (kept as built)");
     }
 
     // The maps' own camera shots (dreamsquad Assets/_Project/Runtime/Features/Map/Presentations/map_00{4,5}.asset,
@@ -55,7 +98,8 @@ public static class ThemeStageKit
 
     // MIRRORED GAME CODE - keep in step with its source, or the authoring previews drift silently from the game:
     //   dreamsquad Assets/_Project/Runtime/Features/Map/Visuals/Scripts/RuntimeMapVisualCameraFraming.cs
-    //   (CalculateGridFrame + the offsets in Calculate) at master 15ec34af (2026-11-30); BoardCenter from
+    //   (CalculateGridFrame + the offsets in Calculate) at master 15ec34af (2026-11-30), plus Shot.Yaw (2026-12-11,
+    //   ahead of the game; checked by the dreamsquad session against 7bd842f1f with Euler(pitch, yaw, 0)); BoardCenter from
     //   MapVisualRules.FootprintCenter. Shot values: MapShots below. The game's own fill test and renders are the
     //   reference when they disagree.
     /// <summary>
@@ -67,7 +111,7 @@ public static class ThemeStageKit
         float fov = shot.FramingFov, margin = shot.Margin, screenY = shot.ScreenY;
         var center = new Vector3((width - 1) * .5f, 0f, (height - 1) * .5f);
         var grid = new Bounds(center, new Vector3(width, 0f, height));
-        var rotation = Quaternion.Euler(shot.Pitch, 0, 0);
+        var rotation = Quaternion.Euler(shot.Pitch, shot.Yaw, 0);
         var inverse = Quaternion.Inverse(rotation);
         float tanY = Mathf.Tan(fov * Mathf.Deg2Rad * .5f), tanX = tanY * aspect;
         float offset = (2 * screenY - 1) * tanY, distance = .1f, maxDepth = 0;

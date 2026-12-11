@@ -1,0 +1,10 @@
+{
+  "id": "iso",
+  "version": 1,
+  "about": "Iso composition (CityDream, user 2026-12-11: keep 45/30/22 on a 21x12 board, units look about 70 % size). Shots as the game's map camera shots plus yaw: game MapCameraShot yawDegrees (planned); framingFov = game framingFieldOfView; screenX has no map-shot field in the game (default .5). Placement and result shots: the game has not decided (a 90 deg top-down placement shot is outside the pitch tolerance and needs its own rule). Copy this file to ArtSource/<Theme>/Source/composition.json when a theme starts; never edit the copy to follow later profile changes.",
+  "board": [21, 12],
+  "shots": [
+    { "name": "battle", "pitch": 45, "yaw": 30, "fov": 22, "framingFov": 24, "margin": 0.96, "verticalMargin": 0.64, "screenY": 0.54, "screenX": 0.5 }
+  ],
+  "tolerance": { "pitch": 5, "yaw": 5, "zoneMargin": 4 }
+}
