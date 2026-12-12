@@ -428,9 +428,9 @@ public static class CityDreamGame
     // The iso composition's one shot: the game's map tool puts it into the map's placement, battle and result shots
     // (user 2026-12-11), so one set covers all three. Drawn with the game's render settings (GameMirror) at the map's
     // shadow distance (the mirror asset is changed in memory only).
-    // 2026-12-12 (user "ㄱㄱ 줄여서 진행해"): back to the approved look: map_007 returns to 0, the pipeline's 50 m, which
-    // the approved BGMaster view has (no cast shadow on screen); 100 m was the biggest single difference (parity 5.56/255)
-    const float MapShadowDistance = 50f;
+    // 2026-12-12: the theme's own value (CityDreamBuilder.ShadowDistance), which the scene's camera draws with too; the
+    // morning's 50 m (the shared pipeline's, "ㄱㄱ 줄여서 진행해") had taken out the shadows the user liked (user "ㄱㄱ")
+    const float MapShadowDistance = CityDreamBuilder.ShadowDistance;
 
     public static void Capture()
     {

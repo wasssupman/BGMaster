@@ -31,6 +31,11 @@ public static class CityDreamBuilder
     public static float LensFov => Composition["battle"].Fov;
     static Vector2 Arena { get { var c = ThemeStageKit.LoadComposition(CompositionPath); return new Vector2(c.BoardWidth, c.BoardHeight); } }
 
+    // the theme's shadow distance (user 2026-12-12 "ㄱㄱ"): the 12-11 shadow test's look (90 m from the 21 x 12 camera at
+    // 60.8 m) at the 29 x 12 camera (72.5 m, floor 60-89 m deep). The scene's camera draws with it (CityDreamShadowDistance),
+    // the game captures and map_007 use the same value; the shared PC_RPAsset keeps 50 m
+    internal const float ShadowDistance = 100f;
+
     static ThemeSceneBuilder.ExtraMaterial X(string name, string tex = null, bool repeat = false) =>
         new() { mat = "M_CD_" + name, tex = "T_CD_" + (tex ?? name), wrap = repeat ? TextureWrapMode.Repeat : TextureWrapMode.Clamp };
 
@@ -193,6 +198,9 @@ public static class CityDreamBuilder
         LitMaterials();
         var director = CityDreamEntrance.Create();
         ApplyIso(Camera.main, 16f / 9f);
+        if (!Camera.main.TryGetComponent(out CityDreamShadowDistance shadows))
+            shadows = Camera.main.gameObject.AddComponent<CityDreamShadowDistance>();
+        shadows.distance = ShadowDistance;
         EditorSceneManager.SaveScene(scene);
         var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
         string frames = CityDreamEntrance.Capture(director, stamp, video);

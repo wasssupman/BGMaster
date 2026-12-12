@@ -292,6 +292,18 @@
   - **배포(방법 1):** BGMaster 7c6e4e5 export(파일 83개: 새로 6, 바뀜 8, 그대로 69, 지워짐 0; THEME_MANIFEST c2c1d64 → 7c6e4e5).
   - **게임 세션의 답:** 로컬 커밋 34b47e3bd(테마), 0c9f2211c(map_007 그림자 100 m → 0 = 파이프라인 50 m, 아이소 그림자 0 경고 제거; 게임 쪽 사용자 승인). 둘 다 푸시 전(게임 쪽 사용자 지시 대기). EditMode 47개 통과(MapVisualRegistrationTests 7, MapThemeFillTests 38: map_007 세 샷과 등장 0·0.5, ThemeContentManifestTests 2).
   - **기기 측정:** 외곽선 패스(깊이·노멀 선행 패스), SMAA, 판 12장 덧그리기. 재료 `/Users/sy/orca/perf-handoff/citydream-20261212/`(HarborInkCamera, Harbor Ink, M_CD_Ink, README). 기기 연결 뒤 게임 세션이 측정.
+- 2026-12-12 Revision: 그림자를 장면에 정식으로 넣음. 사용자: "근데 다만, 이번 수정전에는 그림자가 지는 느낌이 좋았었는데 수정이후에 보니 그림자가 없어져있었음", "수정전에는 배경쪽 우상단 보면 그림자가 있었던거같은데", 원인 설명 뒤 "ㄱㄱ"
+  - **원인:** 사용자가 본 그림자는 12-11 폴리싱 7의 그림자 거리 시험(`Renders/citydream_shadowtest90_pc_16x9_20261211-123403.png`, 메모리에서만 90 m)이었다. 그 값은 장면에 들어가지 않고 게임 배포 규칙(아이소 맵 약 80 m → 29 × 12에서 100 m)으로만 게임에 갔다. 오늘 아침 게임을 장면(50 m)에 맞추면서 빠졌다.
+  - **바꾼 것:** 테마의 그림자 거리 `CityDreamBuilder.ShadowDistance` 100 m(29 × 12 카메라 72.5 m에서 시험 90 m와 같은 화면; 화면 바닥 시야 깊이 60–89 m).
+    - 새 `CityDreamShadowDistance.cs`: 장면 카메라에 붙음. 이 카메라와 이 장면의 Scene 화면이 그릴 때만 파이프라인 값을 바꾸고 바로 되돌린다. 공용 PC_RPAsset은 50 m 그대로.
+    - 게임 캡처 `CityDreamGame.MapShadowDistance`는 같은 값.
+    - 먼 건물 그림자(우상단)는 수정 전처럼 둠.
+  - **결과:** 장면 다시 빌드. 바뀐 것은 카메라 컴포넌트 하나(Volume·Timeline은 ID만 새로 매김, 내용 같음). 게임용 결과물은 바이트 그대로라 재배포 없음. 빈 픽셀 0(4:3, 16:9, 21:9). 예산 그대로(삼각형 56,688, 정점 82,994).
+  - 후보 비교(테마 밖 시험): `Renders/shadow_sweep_20261212-094338/`(50·65·75·85·100 m), `Renders/shadow_sweep_20261212-094437/`(100 m, 건물 묶음별 그림자 끔).
+  - Before: `Renders/citydream_battle_16x9_20261211-225136.png`, `Renders/game_citydream_iso_16x9_20261212-013449.png`  After: `Renders/citydream_battle_16x9_20261212-095329.png`(장면), `Renders/game_citydream_iso_{4x3,16x9,21x9}_20261212-095400.png`(게임 렌더)
+  - 남은 차이: 게임은 1단 딱딱한 그림자(게임 URP 전체 값), 외곽선, AA(기기 측정 뒤 결정).
+  - 사용자: "승인"
+  - 게임 쪽: map_007 그림자 거리 0 → 100 m(게임 세션, 그쪽 사용자 승인).
 
 ## Tripo
 
