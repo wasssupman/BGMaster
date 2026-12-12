@@ -3,14 +3,16 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
-// CityDream's own shadow distance (user 2026-12-12 "ㄱㄱ": the shadows of the 12-11 shadow test belong to the scene, and
-// the game follows the scene). The iso camera stands 72.5 m from the 29 x 12 board, so the visible floor lies 60-89 m deep,
-// past the shared pipeline's 50 m (PC_RPAsset, every theme): at 50 m no cast shadow reaches the frame. This camera, and the
-// Scene view while this scene is active, draw with `distance`; the game puts the same value on the map
-// (MapCameraSettings.shadowDistance). The pipeline asset changes only while such a camera renders and is put back right
-// after, never marked dirty or saved.
+// A theme scene's own shadow distance (user 2026-12-12: the shadows the user saw belong to the scene, and the game follows
+// the scene; CityDream first, made shared the same day, user "ㄱㄱ 1,2 권장대로 진행해"). URP draws cast shadows only up to
+// the shadow distance in view depth, and an iso camera sees the floor far past the shared pipeline's 50 m (PC_RPAsset,
+// GameMirror): at 50 m no cast shadow reaches its frame. The theme builder puts this on the scene's camera with
+// ThemeStageKit.ShadowDistanceFor(composition) (CityDream 29 x 12: 100 m); the game build captures and the game map
+// (MapCameraSettings.shadowDistance) use the same value. This camera, and the Scene view while this scene is active,
+// draw with `distance`; the pipeline asset changes only while such a camera renders and is put back right after, never
+// marked dirty or saved. BGMaster only: it does not go to the game (not in ThemeContent).
 [ExecuteAlways, DisallowMultipleComponent, RequireComponent(typeof(Camera))]
-public sealed class CityDreamShadowDistance : MonoBehaviour
+public sealed class ThemeShadowDistance : MonoBehaviour
 {
     public float distance = 100f;
     private Camera targetCamera;

@@ -53,18 +53,30 @@ references/composition-iso.md wherever it differs from the steps below. Without 
    - Then give the floor the painter's last pass (references/painted-look.md, user 2026-12-11): measure the same spots
      against the concept, set the light values, and have Codex paint the pools, contact darkness, surface variation
      and far air onto the floor texture (Tools/FloorPaint). Long cast shadows stay with the real-time sun.
+   - Shadow distance is the theme's (user 2026-12-12): Standard uses the shared 50 m; Iso puts the value computed from
+     its composition on the scene camera (references/composition-iso.md, "빛과 그림자"), so the draft already shows the
+     shadows the game will draw.
    - After placement, check each Tripo prop's position and shape in the battle camera against the concept, then
      finish it ("위치·모양 확인", "마무리" in references/tripo-props.md). The first theme that uses Tripo runs
      "첫 시험" there first.
 4. **Unity.** Export (FBX per asset + layout JSON), build with the shared builder
-   (`Assets/Art/Themes/Editor/ThemeSceneBuilder.cs` + a `<Theme>Builder.cs` config with `ArenaSize`), make the
+   (`Assets/Art/Themes/Editor/ThemeSceneBuilder.cs` + a `<Theme>Builder.cs` config with `ArenaSize` and
+   `HullInk = true`: the outline the game draws, user 2026-12-12; `NoInk` for floors and foliage), make the
    countdown entrance (a 5 s Timeline that plays on start in the battle view and holds its end state; no camera
    cuts) and the looping props, and capture: the battle view and frames of the entrance, time-stamped, plus a short
    video. Measure the mobile budget (CLAUDE.md §2) and look at the Tripo props' cel bands in the battle view.
+   - The game gets this scene as it is (CLAUDE.md §2 "게임에는 장면 그대로", `theme-deploy`): nothing is kept aside
+     for a game version. Every material is on a shader the game has: Theme Cel, Theme Unlit or a URP package shader
+     (Unlit, Particles). The shared builder's `Festival Glow` and `Festival Particle` materials do not go to the game:
+     switch them in the scene. A shader of the theme's own is allowed but has no way to the game yet (`theme-deploy`,
+     셰이더): say so in the draft report before using one.
 5. **Show the draft to the user**: the captures, what is still rough, the budget numbers next to the budget, Tripo
    credits used, and the list of calls you made (from the PRODUCTION.md Tripo table). The user decides what to
    polish.
 6. **Polish** what the user asks, recapture, show again. Repeat until the user says it is done.
+   - A look tried outside the scene (a value changed in memory, a test capture) is not the theme. When the user likes
+     it, put it in the builder or the source scripts, rebuild the scene and show it again; nothing reaches the game
+     that the scene does not have (user 2026-12-12, CityDream's shadows).
 7. **Offer the deploy.** When the user says it is done, ask: "게임(dreamsquad)에 배포할까요? 대상 맵: <map or 미정>".
    - On yes, follow `theme-deploy`.
 

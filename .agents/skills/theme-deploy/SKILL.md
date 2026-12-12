@@ -79,10 +79,13 @@ metadata:
      - 없으면 무엇이 있는지 알리고 `scene-refine`이나 `theme-production`을 권한다.
      - 장면이 없는 테마의 게임 빌더는 만들지 않는다.
    - **변경:** 바뀐 것이 파일에 있는지 본다(`git status`, `git diff`, 해시). 없으면 `theme-revision`으로 먼저 고친다.
-   - **게임 빌더는 자기 모습 값을 따로 가진다.**
-     - `<테마>Game.cs`가 재질 값을 직접 정한다.
-     - 해와 후처리는 테마가 가진다. 맵에는 자기 라이트와 후처리가 없다. 빌더가 BGMaster 장면의 라이트(해 `ThemeStageKit.Sun`, 보조광, 점광)와 후처리를 테마 프리팹에 넣어야 게임에 간다. 후처리는 BGMaster 파이프라인 후처리 위에 장면 Volume을 얹는다(`ThemeStageKit.Post`, `PostFrom`).
-     - 그래서 BGMaster 장면 쪽에서 바꾼 모습은 게임 빌더로 옮겨야 게임에 간다.
+   - **게임에는 장면 그대로 간다 (2026-12-12 사용자: "배경프로젝트에서 구현된 맵 그대로 게임쪽에서 임포트", "렌더러 세팅도 필요한것들은 동일한 세팅").**
+     - 게임용 빌드는 물체를 빼거나, 셰이더를 바꾸거나, 값을 따로 두지 않는다. 모습은 BGMaster 장면에서만 바꾼다(`theme-revision`).
+     - 공용 `ThemeGameBuild`(`Assets/Art/Themes/Editor/`)가 장면의 메시, 재질(셰이더·키워드·큐·패스·값 그대로), 해(장면의 그림자 바이어스), 후처리(BGMaster 파이프라인 후처리 위에 장면 Volume), 점광, 반복 연출을 옮긴다. 테마 빌더가 더하는 것은 `MapTheme`, 등장 연출(앵커), 캡처뿐이다.
+     - 해와 후처리는 테마가 가진다. 맵에는 자기 라이트와 후처리가 없다.
+     - 맵 분위기에 필요하면 테마가 자체 셰이더·조명을 가질 수 있다. 단 게임에도 그대로 가야 한다("모든 빌더가 지킬 것"의 셰이더).
+     - **남은 예외, 외곽선:** 2026-12-12 전에 만든 테마의 장면은 화면 외곽선(`HarborInkCamera`)으로 그리고 게임은 모델 외곽선(Theme Cel 껍질)으로 그린다. 그 테마의 게임 빌더만 모델 외곽선 값을 준다(`ThemeGameBuild.HullInk`, 본보기 `CityDreamGame`). 새 테마는 장면부터 모델 외곽선(`ThemeSceneBuilder.Theme.HullInk`)이라 예외가 없다. 화면 외곽선을 공통 틀로 옮기는 일은 기기 측정 뒤다(`reports/테마 내보내기 원칙 복원 개선안.md` 4.3).
+     - **이전 빌더:** 항구, 하늘섬, TrainPlatform의 게임 빌더는 아직 장면을 따로 조립한다(판 빼기, 셰이더 바꾸기, 메시 줄이기). 그 테마를 다시 배포할 때는 사용자에게 무엇이 장면과 다른지 알리고, `ThemeGameBuild`로 옮길지 사용자가 정한다(어느 화면이 승인본인지도).
 2. **게임 루트:** 0번에서 찾았거나 기억해 둔 경로다. 도구에 `--game <루트>`를 주거나 빼면 기억해 둔 경로를 쓴다.
 3. **공통 틀:** `python3 Tools/ThemeContent/sync_theme_content.py check`를 돌리고 버전 줄을 읽는다.
    - "원본과 같음": 계속한다.
@@ -94,17 +97,16 @@ metadata:
    - "게임 사본이 이 원본보다 새것": 이 BGMaster가 뒤처져 있다. 보내지 않고 사용자에게 알린다.
    - "게임 사본을 손으로 고쳤습니다": 게임 세션과 사용자에게 알린다. 그 위에 보내지 않는다.
 4. **맵과 보드:** 맵은 사용자가 고른다. 게임 세션은 맵 목록, 보드 크기, 쓰는 테마를 알려 줄 수 있다.
-   - 게임 보드는 지금 21×12다.
-   - 더 넓은 전투영역으로 만든 테마는 둘 중 하나가 필요하다:
-     - 넓은 보드 설정: `MapTheme`의 보드 크기와 좁은 가로를 함께 준다. dreamsquad `docs/map-editor/level-designer-guide.md`에 있다.
-     - 다시 맞추기.
-     - 어느 쪽으로 할지 사용자에게 묻는다.
+   - 게임 보드의 가로는 맵마다 정한다(1–128칸, 맵 정의의 가로 한 칸; 2026-12-11 게임 세션). 테마가 새 크기를 `MapTheme`에 먼저 선언한다.
+   - 21×12가 아닌 테마는 그 크기의 맵이 필요하다. 기존 맵을 그 크기로 바꿀지, 새 맵을 만들지 사용자에게 묻는다.
+   - 판을 한쪽으로만 늘린 아이소 테마(구도 파일의 `boardCenter`)는 `compactBoardWidth`를 쓰지 않는다. 가운데 맞춤이라 판이 어긋난다(예: CityDream 29 × 12).
    - 빈 맵이 없으면 사용자가 정한다: 어느 맵의 테마를 바꿀지, 게임에서 새 맵을 만들지.
    - **구도:** `ArtSource/<테마>/Source/composition.json`이 있는 테마(아이소)는 이렇게 간다(게임 master `7d41a3f20`부터).
      - 게임용 빌드의 `EXPORT.json`에 구도 객체를 넣고, `export_game_theme.py`가 THEME_MANIFEST로 옮겨 적는다. 모양: `"composition": {"id", "version", "shot": {pitch, yaw, fov, framingFov, margin, verticalMargin, screenY, screenX}, "pitchTolerance", "yawTolerance"}`(구도 파일의 `tolerance.pitch/yaw`; `board`와 `zoneMargin`은 넣지 않는다).
      - 빌더는 `ThemeStageKit.CompositionForExport(<구도 파일>)`을 자기 `EXPORT.json` 목록의 `composition`에 넣는다(본보기 `CityDreamGame.cs`). 미리보기 첫머리에 "구도: iso v1 …" 줄이 나와야 한다. 없으면 게임 맵툴이 그 테마를 스탠다드(수평 회전 ±5°)로 보고, 30° 맵의 배포를 막는다.
-     - 아이소 테마의 게임 캡처는 구도 샷 하나(배치·전투·결과 공통)를 맵의 그림자 거리(21 × 12는 80 m)로 찍는다(본보기 `CityDreamGame.Capture`).
-     - 테마가 들어간 뒤 게임 세션이 대상 맵에서 "테마 구도로 맞추기"(배치·전투·결과 세 샷에 `shot`을 넣음)를 하고, 그 맵의 그림자 거리(약 80 m)를 넣는다. 샷 각도가 허용 범위를 벗어나면 게임이 맵 배포를 막는다.
+     - **그림자 거리는 테마 값이다 (2026-12-12 사용자).** 테마 빌더가 구도 파일에서 계산해(`ThemeStageKit.ShadowDistanceFor`: 화면 맨 위 바닥의 시야 깊이 ÷ 0.9, 10 m 단위 올림; 21 × 12 = 90 m, 29 × 12 = 100 m) 장면 카메라에 둔다(`ThemeShadowDistance`). 승인 화면이 그 거리로 그려진다.
+     - 아이소 테마의 게임 캡처는 구도 샷 하나(배치·전투·결과 공통)를 장면 카메라의 그림자 거리로 찍는다(`ThemeStageKit.SceneShadowDistance()`, 본보기 `CityDreamGame`). 빌드 로그 끝줄에 "the map's shadow distance" 값이 나온다.
+     - 테마가 들어간 뒤 게임 세션이 대상 맵에서 "테마 구도로 맞추기"(배치·전투·결과 세 샷에 `shot`을 넣음)를 하고, 그 맵의 그림자 거리에 테마 값을 넣는다. 게임에는 아직 테마가 이 값을 선언하는 기능이 없으므로(보고서 4.5), 넘길 때 메시지에 값을 적는다. 샷 각도가 허용 범위를 벗어나면 게임이 맵 배포를 막는다.
      - 새 아이소 맵은 게임 세션과 메시지로 정한다(사용자, 2026-12-11).
 
 ## 단계
@@ -112,28 +114,30 @@ metadata:
 1. **게임용 빌드:** `Assets/Art/<테마>/Editor/<테마>Game.cs`가 `Assets/Art/<테마>/Game/`을 만든다. 들어가는 것은 프리팹, Timeline, 재질, 메시, `EXPORT.json`이다.
    - **바뀐 것이 텍스처뿐이어도 다시 빌드한다.** 결정적이라 바뀌지 않은 파일은 바이트 그대로다.
    - **새 빌더는 본보기를 복사한다.**
-     - 본보기:
-       - `SkyIslandGame.cs`: 부품을 조립하고 모바일 메시 처리가 있는 테마.
-       - `ApricotHarborPlazaGame.cs`: 장면을 통째로 옮긴 테마.
+     - 본보기: `CityDreamGame.cs`. 장면을 `ThemeGameBuild`로 그대로 옮기고, 등장 연출과 캡처만 자기 것이다.
+       - 새 테마(장면이 모델 외곽선)는 `HullInk`와 `NoInk`, `InkWidth`, `InkColor`를 지운다.
+       - 스탠다드 테마는 `WriteExportList()`를 구도 없이 부르고, 캡처는 맵 샷(`ThemeStageKit.MapShots`, 맵이 없으면 21×12 기본 샷)으로 찍는다.
+       - `SkyIslandGame.cs`, `ApricotHarborPlazaGame.cs`, `TrainPlatformGame.cs`는 장면을 따로 조립하던 이전 방식이다. 복사하지 않는다.
      - 바꿀 상수:
        - 클래스 이름
        - 테마 키
        - `Renders`: 테마의 ArtSource 폴더다. 키와 다를 수 있다. 예: ApricotHarborPlaza → `ArtSource/ApricotHarbor`.
-       - 샷 배열
-       - `BoardCenter`
-       - export 목록
+       - 옮길 장면 묶음(`Groups`)과 장면 뿌리 이름
+       - 내용 위치(아이소: 구도의 `OriginCell`), `groundY`와 `Lift`
+       - export 목록(`Inputs`)
      - `GamePrefabGuid`는 새로 만든다(`uuidgen | tr -d - | tr A-F a-f`). 본보기 것을 쓰면 GUID가 겹쳐 export가 거부한다.
    - **모든 빌더가 지킬 것:**
      - **게임 좌표:** 원점은 보드 칸 (0,0)의 중심이다. 1칸 = 1 m, X+ 오른쪽, Z+ 화면 위쪽.
      - **MapTheme:** 테마 키, 보드 크기, `groundY`(−0.19)를 넣는다.
-     - **셰이더:** 공용 셰이더만 쓴다(`BGMaster/Theme Cel`, `BGMaster/Theme Unlit`, 둘 다 `ThemeContent/Shaders`).
+     - **셰이더:** 장면 재질이 그대로 가므로, 장면 재질의 셰이더가 게임에 있어야 한다.
+       - 게임에 있는 것: 공용 셰이더(`BGMaster/Theme Cel`, `BGMaster/Theme Unlit`, 둘 다 `ThemeContent/Shaders`)와 URP 패키지 셰이더(Unlit, Particles 등; CityDream의 발광 재질과 더하기 판).
+       - 그 밖의 셰이더는 `EXPORT.json`을 쓸 때 빌드가 멈춘다("depends on a file outside its game set"). 공용 장면 빌더가 만드는 `Festival Glow`, `Festival Particle` 재질이 그렇다. 장면에서 Theme Unlit이나 URP Unlit으로 바꿔 승인받는다.
+       - 테마 고유 셰이더(테마 폴더의 `.shader`)는 허용되지만(사용자 2026-12-12), 게임에 보내는 길이 아직 없다. 처음 쓰는 테마가 게임 세션과 그 길부터 만든다(보고서 4.4: 테마 Addressables 묶음, 셰이더 변형 비용).
      - **해:** 그림자를 드리우는 Directional Light 하나(`ThemeStageKit.Sun`)가 메인 라이트다. 보조광은 그림자 없이 둘 수 있다. 그림자 바이어스를 해가 직접 가진다. `Theme Cel`을 쓰는데 해가 없으면 검사가 막는다.
-     - **외곽선:** 외곽선이 없는 재질은 `SetShaderPassEnabled("SRPDefaultUnlit", false)`로 외곽선 단계를 끈다. 켜 두면 검사가 경고한다.
-     - **그림자:** 실시간이다. BGMaster 장면에서처럼 드리운다. 움직이는 물체도 그림자가 따라간다.
-     - **모바일 메시:** 게임 카메라에서 안 보이는 만큼만 줄인다.
-       - 기준: 전투 샷, 세로 1440줄 화면에서 1 m = 112 px.
-       - 기준값은 `ArtSource/SkyIsland/Source/sky_mobile.py`에 있다.
-       - 내용 서명이 바뀐 메시만 복사한다.
+     - **외곽선:** 장면의 값 그대로다. 외곽선이 없는 재질은 외곽선 단계(`SRPDefaultUnlit`)가 꺼져 있어야 한다. 켜 두면 검사가 경고한다. 새 테마는 장면 빌드가 해 둔다(`ThemeSceneBuilder.ApplyHullInk`).
+     - **그림자:** 실시간이다. BGMaster 장면에서처럼 드리운다. 움직이는 물체도 그림자가 따라간다. 거리는 테마 값이다(확인 4의 구도; 스탠다드는 공용 50 m).
+     - **모바일 메시:** 게임용 빌드에서 메시를 줄이지 않는다(그대로 원칙). 예산은 장면에서 맞춘다(CLAUDE.md §2).
+       - 하늘섬만 예전 방식으로 게임용 빌드에서 안 보이는 면을 줄인다(`ArtSource/SkyIsland/Source/sky_mobile.py`). 이것을 예외로 남길지는 사용자 결정 대기다(2026-12-12 점검).
      - **연출:** `ThemeStage`에 둔다.
        - 등장 Timeline은 5초이고 카운트다운 동안 돈다.
        - 반복 Timeline은 없어도 된다.
@@ -155,6 +159,12 @@ metadata:
 2. **캡처:** 빌더의 `Capture`가 고정한 샷으로 `<Renders>/game_*_<시각>.png`를 찍는다.
    - 찍는 것: 배치·전투·결과 × 4:3·16:9·21:9, 그리고 빌더가 정한 등장 프레임.
    - 게임의 URP 설정 사본(`Assets/Settings/GameMirror`)으로, 후처리를 켜고 찍는다(`ThemeStageKit.GameRendering`). 게임이 그 설정을 바꿨으면 먼저 `python3 Tools/ThemeExport/mirror_game_render.py`를 돌린다.
+   - **승인 화면과 아직 다른 것(렌더 설정, 기기 측정 뒤 맞춤; 보고서 4.7).** 장면 캡처와 나란히 보이고 이 차이를 말한다:
+     - 렌더 경로: 장면 Forward+, 게임 Forward(물체마다 보조광 4개까지).
+     - 그림자: 장면 4단 부드러운 그림자, 게임 1단 딱딱한 그림자.
+     - AA: 장면 SMAA, 게임 없음.
+     - 바닥 높이: 게임은 테마를 `groundY` −0.19 m에 놓아 화면이 약 5 px 내려간다.
+     - 이전 테마는 외곽선 방식(확인 1의 예외).
    - 배경은 자홍색(1,0,1)이다. 자홍 화소가 곧 빈 곳이고, 0이어야 한다. 후처리(톤매핑, 비네트)로 자홍이 조금 바래므로, 빨강과 파랑이 높고 초록이 낮은 화소로 센다.
    - **보여 주기 전에 비교한다.**
      - 새 테마: BGMaster 초안, 컨셉과 비교한다.
@@ -247,7 +257,9 @@ metadata:
 | 실수 | 대신 |
 |---|---|
 | 완성되지 않은 테마의 게임 빌더를 만든다 | "확인" 1 |
-| BGMaster 장면의 모습만 바꾸고 게임에도 바뀌리라 여긴다 | `<테마>Game.cs`로 옮긴다 |
+| 게임용 빌드에서 물체를 빼거나 셰이더·값을 바꾼다 | 장면에서 바꾸고 승인받는다. 게임용 빌드는 `ThemeGameBuild`로 그대로 옮긴다 |
+| 시험으로만 본 모습(메모리에서 바꾼 그림자 거리 등)을 게임 규칙으로 넘긴다 | 사용자가 좋아한 값은 테마 빌더에 넣어 장면을 다시 빌드하고 승인받는다(CityDream 그림자, 2026-12-12) |
+| 게임 쪽 값을 지우거나 장면에 맞춘다 | 먼저 사용자가 BGMaster 시험 캡처에서 그 모습을 봤는지 확인하고, 화면에서 무엇이 사라지는지 말한다 |
 | 커밋 안 된 변경도 게임에 가리라 여긴다 | export는 커밋에서 읽는다. 먼저 커밋한다 |
 | 게임 저장소가 없는데 배포를 시도한다 | 방법 2로 커밋·푸시까지 하고 넘긴다 |
 | 게임 세션이 있는데 새로 또 띄운다 | 있는 세션과 일한다 |

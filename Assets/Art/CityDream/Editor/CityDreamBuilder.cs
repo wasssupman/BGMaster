@@ -32,9 +32,10 @@ public static class CityDreamBuilder
     static Vector2 Arena { get { var c = ThemeStageKit.LoadComposition(CompositionPath); return new Vector2(c.BoardWidth, c.BoardHeight); } }
 
     // the theme's shadow distance (user 2026-12-12 "ㄱㄱ"): the 12-11 shadow test's look (90 m from the 21 x 12 camera at
-    // 60.8 m) at the 29 x 12 camera (72.5 m, floor 60-89 m deep). The scene's camera draws with it (CityDreamShadowDistance),
-    // the game captures and map_007 use the same value; the shared PC_RPAsset keeps 50 m
-    internal const float ShadowDistance = 100f;
+    // 60.8 m) at the 29 x 12 camera (72.5 m, floor 60-89 m deep): 100 m, from the pinned composition
+    // (ThemeStageKit.ShadowDistanceFor). The scene's camera draws with it (ThemeShadowDistance), the game captures and
+    // map_007 use the same value; the shared PC_RPAsset keeps 50 m
+    internal static float ShadowDistance => ThemeStageKit.ShadowDistanceFor(Composition);
 
     static ThemeSceneBuilder.ExtraMaterial X(string name, string tex = null, bool repeat = false) =>
         new() { mat = "M_CD_" + name, tex = "T_CD_" + (tex ?? name), wrap = repeat ? TextureWrapMode.Repeat : TextureWrapMode.Clamp };
@@ -128,7 +129,6 @@ public static class CityDreamBuilder
         {
             var args = Environment.GetCommandLineArgs();
             var stamp = BuildAll(args.Contains("-cityDreamVideo"));
-            if (args.Contains("-cityDreamShadowTest")) ShadowTest(stamp);
             if (args.Contains("-cityDreamFloorBase")) FloorBase(stamp);
             if (args.Contains("-cityDreamUnits")) UnitTest(stamp);
             EditorApplication.Exit(0);
@@ -198,9 +198,7 @@ public static class CityDreamBuilder
         LitMaterials();
         var director = CityDreamEntrance.Create();
         ApplyIso(Camera.main, 16f / 9f);
-        if (!Camera.main.TryGetComponent(out CityDreamShadowDistance shadows))
-            shadows = Camera.main.gameObject.AddComponent<CityDreamShadowDistance>();
-        shadows.distance = ShadowDistance;
+        ThemeStageKit.SceneShadowDistance(Camera.main, ShadowDistance);
         EditorSceneManager.SaveScene(scene);
         var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
         string frames = CityDreamEntrance.Capture(director, stamp, video);
@@ -396,50 +394,8 @@ public static class CityDreamBuilder
         }
     }
 
-    // ------------------------------------------------------------------ shadow-distance test (2026-12-11, user "ㄱㄱ")
-    // The iso camera stands ~60.8 m from the board, so the whole visible floor lies 50-74 m deep, past the shared 50 m
-    // shadow distance (PC_RPAsset, GameMirror): no cast shadow reaches the frame. This captures the same frame at 90 m
-    // without saving anything shared: the pipeline asset is changed in memory only (no SetDirty, no SaveAssets) and
-    // restored in finally; the scene was saved before. Three files: the PC settings (4 cascades, soft), the game's
-    // (GameMirror: 1 cascade, 2048, hard), and the PC settings with the polish 2 NoShadow props casting again.
-    static void ShadowTest(string stamp)
-    {
-        var urp = (UniversalRenderPipelineAsset)GraphicsSettings.currentRenderPipeline;
-        float distance = urp.shadowDistance;
-        int cascades = urp.shadowCascadeCount;
-        var sun = RenderSettings.sun;
-        var sunShadows = sun.shadows;
-        var renderers = UnityEngine.Object.FindObjectsByType<MeshRenderer>();
-        var casting = renderers.ToDictionary(r => r, r => r.shadowCastingMode);
-        string Shot(string tag) => Path.Combine(Renders, $"citydream_shadowtest90_{tag}_16x9_{stamp}.png");
-        try
-        {
-            ApplyIso(Camera.main, 16f / 9f);
-            urp.shadowDistance = 90f;
-            Capture(Camera.main, Shot("pc"), 1920, 1080);
-            urp.shadowCascadeCount = 1;
-            sun.shadows = LightShadows.Hard;
-            Capture(Camera.main, Shot("game"), 1920, 1080);
-            urp.shadowCascadeCount = cascades;
-            sun.shadows = sunShadows;
-            var keepOff = new[] { "SM_CD_RoadPaint", "SM_CD_Manholes", "SM_CD_Steam", "SM_CD_Haze", "SM_CD_Halo", "SM_CD_Ground" };
-            foreach (var r in renderers)
-            {
-                string prefab = Path.GetFileNameWithoutExtension(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(r.gameObject) ?? "");
-                if (string.IsNullOrEmpty(prefab) || r.shadowCastingMode == ShadowCastingMode.On) continue;
-                if (!keepOff.Contains(prefab)) r.shadowCastingMode = ShadowCastingMode.On;
-            }
-            Capture(Camera.main, Shot("pc_allcast"), 1920, 1080);
-        }
-        finally
-        {
-            urp.shadowDistance = distance;
-            urp.shadowCascadeCount = cascades;
-            sun.shadows = sunShadows;
-            foreach (var kv in casting) if (kv.Key) kv.Key.shadowCastingMode = kv.Value;
-        }
-        Debug.Log($"[CityDream] shadow test done; pipeline restored to {urp.shadowDistance} m, {urp.shadowCascadeCount} cascades");
-    }
+    // (the 12-11 shadow-distance test, -cityDreamShadowTest, went on 2026-12-12: the scene camera now draws with the
+    // theme's own distance, ThemeShadowDistance; a look tried only in memory had reached the game without the scene)
 
     // ------------------------------------------------------------------ the painted floor's base (2026-12-11, research option 1)
     // Two 16:9 captures for Codex's floor painting (cd_floorpaint.py): the battle view with the floor's point-light pools

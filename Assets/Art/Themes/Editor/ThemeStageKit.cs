@@ -200,6 +200,50 @@ public static class ThemeStageKit
         cam.farClipPlane = f.Far;
     }
 
+    // ------------------------------------------------------------------ the theme's shadow distance
+    // The game's pipeline (GameMirror) draws one shadow cascade and fades it over its last 10 % (cascade border .1).
+    const float GameCascadeBorder = .1f;
+
+    /// <summary>
+    /// The shadow distance a composition's board needs (user 2026-12-12: the theme owns its shadow distance, the game
+    /// follows): the farthest floor in frame (the top edge of the shot, the same view depth all along it) over the three
+    /// aspects 4:3-21:9, past the fade, rounded up to 10 m. CityDream 29 x 12: 88.8 m -> 100 m; 21 x 12: 74 m -> 90 m
+    /// (the 12-11 shadow test the user liked). A theme puts it on its scene camera (SceneShadowDistance) and hands the same
+    /// value to the game map.
+    /// </summary>
+    public static float ShadowDistanceFor(Composition c, string shotName = "battle")
+    {
+        float far = 0f;
+        foreach (float aspect in new[] { 4f / 3f, 16f / 9f, 21f / 9f })
+        {
+            var f = FrameBoard(c.BoardWidth, c.BoardHeight, aspect, c[shotName]);
+            float ty = Mathf.Tan(f.Fov * .5f * Mathf.Deg2Rad), tx = ty * aspect;
+            foreach (float x in new[] { -tx, 0f, tx })
+            {
+                var ray = f.Rotation * new Vector3(x, ty, 1f);       // view depth 1 per unit of t
+                if (ray.y >= -1e-4f) throw new InvalidOperationException($"composition {c.Id}: the top of the frame sees the horizon");
+                far = Mathf.Max(far, f.Position.y / -ray.y);        // the board's floor, game y 0
+            }
+        }
+        return Mathf.Ceil(far / (1f - GameCascadeBorder) / 10f) * 10f;
+    }
+
+    /// <summary>Puts the theme's shadow distance on its scene camera (ThemeShadowDistance) and returns it.</summary>
+    public static float SceneShadowDistance(Camera cam, float distance)
+    {
+        if (!cam.TryGetComponent(out ThemeShadowDistance shadows)) shadows = cam.gameObject.AddComponent<ThemeShadowDistance>();
+        shadows.distance = distance;
+        return distance;
+    }
+
+    /// <summary>The shadow distance the open scene's main camera draws with: its ThemeShadowDistance, else the pipeline's.</summary>
+    public static float SceneShadowDistance()
+    {
+        var cam = Camera.main;
+        if (cam && cam.TryGetComponent(out ThemeShadowDistance shadows)) return shadows.distance;
+        return ((UniversalRenderPipelineAsset)GraphicsSettings.currentRenderPipeline).shadowDistance;
+    }
+
     // ------------------------------------------------------------------ staging Timelines (reused, so rebuilds are byte-stable)
     // A build session per Timeline: Entrance/Ambience open it, Track/TrackFrom reuse tracks and clips by name (their
     // sub-asset IDs stay), FinishTimelines prunes what this build no longer made. Bindings point at the fresh build;

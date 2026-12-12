@@ -42,6 +42,14 @@ public static class ThemeSceneBuilder
         public Color[] ConfettiColors; public float ConfettiRate = 16f;
         public string MotesName; public Color MoteA, MoteB; public float MoteBoost = 3.2f;
         public Color InkColor; public float InkWidth, InkCrease;
+        // the outline (user 2026-12-12, "(가)": new themes are made and approved with the outline the game draws).
+        // HullInk true: the scene draws Theme Cel's inverted-hull outline (_InkColor = InkColor, _InkWidth = HullInkWidth
+        // px at 1080 lines, off on the NoInk materials) and the camera has no screen outline (HarborInkCamera; InkMat,
+        // InkWidth and InkCrease are not used). Every theme made from 2026-12-12 sets it, so the approved scene and the
+        // game draw the same outline; the themes made before keep the screen outline until it goes to ThemeContent
+        // (reports/테마 내보내기 원칙 복원 개선안.md 4.3), and their game builders give the game the hull outline.
+        // A theme builder that makes or retunes Theme Cel materials after Build calls ApplyHullInk again.
+        public bool HullInk; public float HullInkWidth = 2.1f; public HashSet<string> NoInk = new();
         // cel shader of the theme's painted materials. "BGMaster/Theme Cel" is the shared shader every theme is moving
         // to (docs/style-improvement-plan.md section 4); a theme switches by setting this, one theme-revision each.
         public string CelShader = "BGMaster/Theme Cel";
@@ -228,15 +236,46 @@ public static class ThemeSceneBuilder
         motes.renderQueue = (int)RenderQueue.Transparent;
         result[t.ConfettiMat] = confetti;
         result[t.MotesMat] = motes;
-        var inkShader = Shader.Find("BGMaster/Harbor Ink");
-        if (!inkShader) throw new Exception("BGMaster/Harbor Ink shader not found (Apricot Harbor art missing?)");
-        var ink = Mat(t, t.InkMat, inkShader, null);
-        ink.SetColor("_Ink", t.InkColor);
-        ink.SetFloat("_Width", t.InkWidth);
-        ink.SetFloat("_Crease", t.InkCrease);
-        result[t.InkMat] = ink;
+        if (!t.HullInk)
+        {
+            var inkShader = Shader.Find("BGMaster/Harbor Ink");
+            if (!inkShader) throw new Exception("BGMaster/Harbor Ink shader not found (Apricot Harbor art missing?)");
+            var ink = Mat(t, t.InkMat, inkShader, null);
+            ink.SetColor("_Ink", t.InkColor);
+            ink.SetFloat("_Width", t.InkWidth);
+            ink.SetFloat("_Crease", t.InkCrease);
+            result[t.InkMat] = ink;
+        }
         AssetDatabase.SaveAssets();
+        if (t.HullInk) ApplyHullInk(t);
         return result;
+    }
+
+    /// <summary>
+    /// HullInk themes: every Theme Cel material of the theme (its .mat files, not its Game/ copies) gets the outline the
+    /// game draws, or none on the NoInk materials (with the outline pass off, as ThemeContentRules asks).
+    /// </summary>
+    public static void ApplyHullInk(Theme t)
+    {
+        if (!t.HullInk) return;
+        var cel = Shader.Find("BGMaster/Theme Cel") ?? throw new Exception("BGMaster/Theme Cel not found");
+        if (t.CelShader != "BGMaster/Theme Cel") throw new Exception($"[{t.Key}] HullInk needs CelShader BGMaster/Theme Cel, not {t.CelShader}");
+        int on = 0, off = 0;
+        foreach (var guid in AssetDatabase.FindAssets("t:Material", new[] { t.Root }))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            if (!path.EndsWith(".mat") || path.StartsWith(t.Root + "/Game/")) continue;
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (!m || m.shader != cel) continue;
+            bool ink = !t.NoInk.Contains(m.name);
+            m.SetColor("_InkColor", t.InkColor);
+            m.SetFloat("_InkWidth", ink ? t.HullInkWidth : 0f);
+            m.SetShaderPassEnabled("SRPDefaultUnlit", ink);
+            EditorUtility.SetDirty(m);
+            AssetDatabase.SaveAssetIfDirty(m);
+            if (ink) on++; else off++;
+        }
+        Debug.Log($"[{t.Key}] hull outline {t.HullInkWidth} px on {on} Theme Cel materials, off on {off}");
     }
 
     // Re-applies the theme's material settings (shader, tints, outline values) to its material assets without
@@ -418,10 +457,13 @@ public static class ThemeSceneBuilder
         camData.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
         camGo.AddComponent<AudioListener>();
         camGo.AddComponent<CinemachineBrain>();
-        var ink = camGo.AddComponent<HarborInkCamera>();
-        var so = new SerializedObject(ink);
-        so.FindProperty("ink").objectReferenceValue = mats[t.InkMat];
-        so.ApplyModifiedPropertiesWithoutUndo();
+        if (!t.HullInk)
+        {
+            var ink = camGo.AddComponent<HarborInkCamera>();
+            var so = new SerializedObject(ink);
+            so.FindProperty("ink").objectReferenceValue = mats[t.InkMat];
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
 
         var vcamGo = new GameObject("Battle overview");
         var vcam = vcamGo.AddComponent<CinemachineCamera>();
@@ -585,9 +627,13 @@ public static class ThemeSceneBuilder
         {
             var ink = cam.GetComponent<HarborInkCamera>();
             var data = cam.GetComponent<UniversalAdditionalCameraData>();
-            ink.enabled = false;
-            Render(t, cam, path.Replace(".png", "_noink.png"), 960, 540);
-            ink.enabled = true; data.renderPostProcessing = false;
+            if (ink)
+            {
+                ink.enabled = false;
+                Render(t, cam, path.Replace(".png", "_noink.png"), 960, 540);
+                ink.enabled = true;
+            }
+            data.renderPostProcessing = false;
             Render(t, cam, path.Replace(".png", "_nopost.png"), 960, 540);
             data.renderPostProcessing = true;
         }

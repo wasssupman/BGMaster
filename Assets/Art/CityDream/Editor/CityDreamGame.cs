@@ -1,35 +1,27 @@
 using System;
-using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.RegularExpressions;
-using Somnia.Features.Map;
-using Somnia.Features.Map.ThemeContent;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using Somnia.Features.Map.ThemeContent;
 
 // CityDream (someone's dream of an empty New York avenue at dusk, ArtSource/CityDream/PRODUCTION.md; 29 x 12 since
 // 2026-12-11, grown from 21 x 12 toward the upper right with the city left in place) as the
 // game's map theme, the first theme in the iso composition (Tools/Composition/iso.json; the theme's pinned copy
-// ArtSource/CityDream/Source/composition.json). After TrainPlatformGame: the BGMaster scene (Assets/Scenes/CityDream.unity,
-// built by CityDreamBuilder) is carried over whole.
-//  * meshes, textures and materials copied into Game/ with their own stable GUIDs;
-//  * materials: Theme Cel with the scene's values; every other material (the URP Unlit glows: lit windows, shopfronts,
-//    the bus glass, lamp heads; the additive cards: steam, haze, lamp halos) as the scene has it, same shader, same
-//    values (user 2026-12-12: the game shows the scene as it is, reports/테마 내보내기 원칙 복원 개선안.md). The game
-//    draws Theme Cel's inverted-hull outline, so every Theme Cel material gets _InkWidth / _InkColor (BGMaster width
-//    2.6 x 0.81, as the other themes) until the screen outline goes to the game (pending the device measurement);
-//  * the scene's sun (its own shadow bias 1 / 1) and post (BGMaster's pipeline profile under the scene's Volume), the
-//    light sockets, the pedestrian signals' blink (ThemeMotion);
+// ArtSource/CityDream/Source/composition.json). The BGMaster scene (Assets/Scenes/CityDream.unity, built by
+// CityDreamBuilder) goes over as it is through the shared ThemeGameBuild (user 2026-12-12: the game shows the scene as it
+// is, reports/테마 내보내기 원칙 복원 개선안.md):
+//  * meshes, textures and materials copied into Game/; every material as the scene has it (Theme Cel, the URP Unlit
+//    glows, the additive cards: steam, haze, lamp halos);
+//  * one exception: the scene draws BGMaster's screen outline (HarborInkCamera) and the game draws Theme Cel's
+//    inverted-hull outline, so every Theme Cel material gets _InkWidth / _InkColor (BGMaster width 2.6 x 0.81, as the
+//    other themes) until the screen outline goes to the game (pending the device measurement);
+//  * the scene's sun (its own shadow bias 1 / 1) and post, the light sockets, the pedestrian signals' blink (ThemeMotion);
 //  * left out: the battle area helper (BGMaster only);
-//  * the prefab: MapTheme (21 x 12, ground -0.19), the scene turned 180 deg onto the board centre, ThemeStage with the
-//    countdown entrance (the empty bus pulls in, kneels and opens its doors, 5 s, as CityDreamEntrance), saved in the
-//    end pose;
+//  * the prefab: MapTheme (the pinned composition's board, ground -0.19), the scene turned 180 deg onto the board,
+//    ThemeStage with the countdown entrance (the empty bus pulls in, kneels and opens its doors, 5 s, as
+//    CityDreamEntrance), saved in the end pose;
 //  * EXPORT.json carries the composition (ThemeStageKit.CompositionForExport); export_game_theme.py copies it into
 //    THEME_MANIFEST.json, where the game's map tool reads it and fits the map's three shots to it.
 // User 2026-12-11 "ㄱㄱ 배포 진행해" (CityDream as it is, the first iso map).
@@ -39,14 +31,9 @@ public static class CityDreamGame
     const string Theme = "CityDream";
     const string Art = "Assets/Art/CityDream";
     const string Game = Art + "/Game";
-    const string Meshes = Game + "/Meshes";
-    const string Textures = Game + "/Textures";
-    const string Mats = Game + "/Materials";
     const string PrefabPath = Game + "/" + Theme + ".prefab";
     const string TimelinePath = Game + "/" + Theme + "Entrance.playable";
-    const string Shaders = "Assets/Art/Themes/ThemeContent/Shaders";
     const string SourceScene = CityDreamBuilder.ScenePath;
-    const string SourceRoot = CityDreamBuilder.Title;
     const string Renders = CityDreamBuilder.Renders;
     const string GamePrefabGuid = "20780d0c0fd949248ea5ff8f24631148";     // new theme (uuidgen 2026-12-11)
     const float GroundY = -.19f;
@@ -59,8 +46,8 @@ public static class CityDreamGame
     static readonly Color InkColor = new(.20f, .15f, .25f, 1f);
     // no outline: the ground layers and the painted floor over them (a hull would trace their far edges), the road
     // paint, the foliage
-    static readonly HashSet<string> NoInk = new() { "M_CD_FloorPaint", "M_CD_Asphalt", "M_CD_Sidewalk", "M_CD_Lawn",
-                                                    "M_CD_Paint", "M_CD_PaintYellow", "M_CD_Foliage", "M_CD_TreeTripo" };
+    static readonly System.Collections.Generic.HashSet<string> NoInk = new() { "M_CD_FloorPaint", "M_CD_Asphalt", "M_CD_Sidewalk",
+        "M_CD_Lawn", "M_CD_Paint", "M_CD_PaintYellow", "M_CD_Foliage", "M_CD_TreeTripo" };
     static readonly string[] Inputs =
     {
         SourceScene, "ArtSource/CityDream/CityDream.blend", CityDreamBuilder.CompositionPath,
@@ -85,222 +72,39 @@ public static class CityDreamGame
 
     public static void Build(bool captures)
     {
-        foreach (var d in new[] { Meshes, Textures, Mats }) Directory.CreateDirectory(d);
+        var build = new ThemeGameBuild(Theme, Art, Inputs)
+        {
+            HullInk = m =>
+            {
+                bool ink = !NoInk.Contains(m.name);
+                m.SetColor("_InkColor", InkColor);
+                m.SetFloat("_InkWidth", ink ? InkWidth : 0f);
+                m.SetShaderPassEnabled("SRPDefaultUnlit", ink);
+            },
+        };
         EditorSceneManager.OpenScene(SourceScene, OpenSceneMode.Single);
+        // the shadow distance the scene is drawn with (its camera's ThemeShadowDistance): the captures use it, and the
+        // game map takes the same value
+        float shadowDistance = ThemeStageKit.SceneShadowDistance();
+        if (!Mathf.Approximately(shadowDistance, CityDreamBuilder.ShadowDistance))
+            Debug.LogWarning($"[CityDreamGame] the scene draws shadows to {shadowDistance} m, the composition asks " +
+                             $"{CityDreamBuilder.ShadowDistance} m: rebuild the scene (CityDreamBuilder)");
         var scene = EditorSceneManager.NewPreviewScene();
-        var inputs = new SortedSet<string>(Inputs);
         try
         {
-            var root = Assemble(scene, inputs, out var content);
+            var comp = Composition;
+            var root = build.Root(scene, comp.BoardWidth, comp.BoardHeight, GroundY);
+            // BGMaster's frame (the city's origin, the iso camera at the board's lower left after the turn) turned 180 deg
+            // onto the composition's OriginCell, the avenue at groundY
+            var content = build.CopyScene(root, CityDreamBuilder.Title, Groups, "City dream (BGMaster CityDream)",
+                                          ContentOffset, Quaternion.Euler(0, 180, 0));
             Entrance(root, content);
-            ThemeStageKit.FinishTimelines();
-            foreach (var w in ThemeStageKit.Validate(root)) Debug.LogWarning("[CityDreamGame] " + w);
-            Stats(root);
-            bool existed = File.Exists(PrefabPath);
-            ThemeStageKit.SavePrefabStable(root, PrefabPath);
-            if (!existed) KeepGamePrefabGuid();
-            CheckSaved();
+            build.Save(root, GamePrefabGuid);
         }
         finally { EditorSceneManager.ClosePreviewScene(scene); }
-        WriteExportList(inputs);
-        if (captures) Capture();
-        Debug.Log("[CityDreamGame] built " + PrefabPath);
-    }
-
-    // ------------------------------------------------------------------ files
-    static string StableGuid(string path)
-    {
-        using var md5 = MD5.Create();
-        return string.Concat(md5.ComputeHash(Encoding.UTF8.GetBytes("BGMaster/" + path)).Select(b => b.ToString("x2")));
-    }
-
-    // a source file copied into Game/ (only when its bytes differ) with the source's import settings and its own GUID
-    static string CopyIn(string src, string folder, SortedSet<string> inputs)
-    {
-        string dst = $"{folder}/{Path.GetFileName(src)}";
-        inputs.Add(src);
-        if (!File.Exists(dst) || !File.ReadAllBytes(dst).SequenceEqual(File.ReadAllBytes(src))) File.Copy(src, dst, true);
-        if (!File.Exists(dst + ".meta"))
-        {
-            string meta = File.ReadAllText(src + ".meta");
-            meta = Regex.Replace(meta, @"^guid: \w+", "guid: " + StableGuid(dst), RegexOptions.Multiline);
-            meta = Regex.Replace(meta, @"  externalObjects:\n(  - .*\n|      .*\n|    .*\n)+", "  externalObjects: {}\n");
-            meta = Regex.Replace(meta, @"materialImportMode: \d", "materialImportMode: 0");
-            File.WriteAllText(dst + ".meta", meta);
-        }
-        AssetDatabase.ImportAsset(dst);
-        return dst;
-    }
-
-    static readonly Dictionary<string, Dictionary<string, Mesh>> fbxMeshes = new();
-
-    static Mesh GameMesh(Mesh m, SortedSet<string> inputs)
-    {
-        string path = AssetDatabase.GetAssetPath(m);
-        if (!path.EndsWith(".fbx", StringComparison.OrdinalIgnoreCase)) return null;
-        if (!fbxMeshes.TryGetValue(path, out var d))
-        {
-            string dst = CopyIn(path, Meshes, inputs);
-            d = AssetDatabase.LoadAllAssetsAtPath(dst).OfType<Mesh>().ToDictionary(x => x.name);
-            fbxMeshes[path] = d;
-        }
-        return d.TryGetValue(m.name, out var to) ? to : null;
-    }
-
-    static readonly Dictionary<Texture, Texture> textures = new();
-
-    static Texture GameTexture(Texture t, SortedSet<string> inputs)
-    {
-        if (!t) return null;
-        if (textures.TryGetValue(t, out var to)) return to;
-        string path = AssetDatabase.GetAssetPath(t);
-        if (!path.StartsWith(Art + "/")) throw new InvalidOperationException("texture outside the theme: " + path);
-        to = AssetDatabase.LoadAssetAtPath<Texture>(CopyIn(path, Textures, inputs));
-        textures[t] = to;
-        return to;
-    }
-
-    // ------------------------------------------------------------------ materials
-    static readonly Dictionary<Material, Material> materials = new();
-
-    static Material Mat(string name, Shader shader)
-    {
-        string path = $"{Mats}/{name}.mat";
-        var m = AssetDatabase.LoadAssetAtPath<Material>(path);
-        if (!m) { m = new Material(shader); AssetDatabase.CreateAsset(m, path); }
-        m.shader = shader;
-        ThemeStageKit.OnlyShaderProperties(m);
-        return m;
-    }
-
-    static Material GameMaterial(Material src, SortedSet<string> inputs)
-    {
-        if (materials.TryGetValue(src, out var m)) return m;
-        var cel = AssetDatabase.LoadAssetAtPath<Shader>($"{Shaders}/ThemeCel.shader");
-        if (!cel) throw new InvalidOperationException("ThemeContent shaders missing");
-        inputs.Add(AssetDatabase.GetAssetPath(src));
-        if (src.shader == cel)
-        {
-            m = Mat(src.name, cel);
-            m.CopyPropertiesFromMaterial(src);
-            ThemeStageKit.OnlyShaderProperties(m);             // nothing the source kept from earlier shaders
-            for (int i = 0; i < ShaderUtil.GetPropertyCount(cel); i++)
-            {
-                if (ShaderUtil.GetPropertyType(cel, i) != ShaderUtil.ShaderPropertyType.TexEnv) continue;
-                string prop = ShaderUtil.GetPropertyName(cel, i);
-                m.SetTexture(prop, GameTexture(src.GetTexture(prop), inputs));
-            }
-            bool ink = !NoInk.Contains(src.name);
-            m.SetColor("_InkColor", InkColor);
-            m.SetFloat("_InkWidth", ink ? InkWidth : 0f);
-            m.SetShaderPassEnabled("SRPDefaultUnlit", ink);
-        }
-        else if (src.shader && src.shader.isSupported)
-        {
-            // everything else goes as the scene has it (the URP Unlit glows, the additive cards): same shader, keywords,
-            // queue, passes and values; only its textures move into Game/
-            var shader = src.shader;
-            m = Mat(src.name, shader);
-            m.CopyPropertiesFromMaterial(src);
-            ThemeStageKit.OnlyShaderProperties(m);
-            m.shaderKeywords = src.shaderKeywords;
-            m.renderQueue = src.renderQueue;
-            for (int i = 0; i < shader.passCount; i++)
-            {
-                string tag = shader.FindPassTagValue(i, new ShaderTagId("LightMode")).name;
-                if (!string.IsNullOrEmpty(tag)) m.SetShaderPassEnabled(tag, src.GetShaderPassEnabled(tag));
-            }
-            for (int i = 0; i < ShaderUtil.GetPropertyCount(shader); i++)
-            {
-                if (ShaderUtil.GetPropertyType(shader, i) != ShaderUtil.ShaderPropertyType.TexEnv) continue;
-                string prop = ShaderUtil.GetPropertyName(shader, i);
-                m.SetTexture(prop, GameTexture(src.GetTexture(prop), inputs));
-            }
-        }
-        else throw new InvalidOperationException($"{src.name}: shader {src.shader?.name} is missing or unsupported");
-        EditorUtility.SetDirty(m);
-        AssetDatabase.SaveAssetIfDirty(m);
-        materials[src] = m;
-        return m;
-    }
-
-    // ------------------------------------------------------------------ assembly
-    static string PathOf(Transform t) => t.parent ? PathOf(t.parent) + "/" + t.name : t.name;
-
-    static GameObject Assemble(UnityEngine.SceneManagement.Scene scene, SortedSet<string> inputs, out Transform content)
-    {
-        fbxMeshes.Clear(); textures.Clear(); materials.Clear();
-        var root = new GameObject(Theme);
-        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, scene);
-        var theme = root.AddComponent<MapTheme>();
-        var so = new SerializedObject(theme);
-        so.FindProperty("themeKey").stringValue = Theme;
-        var comp = Composition;
-        so.FindProperty("boardWidth").intValue = comp.BoardWidth;
-        so.FindProperty("boardHeight").intValue = comp.BoardHeight;
-        so.FindProperty("compactBoardWidth").intValue = 0;
-        so.FindProperty("groundY").floatValue = GroundY;
-        so.ApplyModifiedPropertiesWithoutUndo();
-
-        // BGMaster's frame (the city's origin, the iso camera at the board's lower left after the turn) turned 180 deg onto
-        // the composition's OriginCell, the avenue at groundY
-        content = new GameObject("City dream (BGMaster CityDream)").transform;
-        content.SetParent(root.transform, false);
-        content.localPosition = ContentOffset;
-        content.localRotation = Quaternion.Euler(0, 180, 0);
-        var srcRoot = GameObject.Find(SourceRoot) ?? throw new InvalidOperationException("missing " + SourceRoot);
-        foreach (string name in Groups)
-        {
-            var src = srcRoot.transform.Find(name) ?? throw new InvalidOperationException("missing group " + name);
-            var copy = UnityEngine.Object.Instantiate(src.gameObject, content);
-            copy.name = name;
-        }
-        // meshes, renderers, the point lights and the loops stay; nothing else (the bus's Animator goes: the entrance
-        // below binds its own anchor)
-        for (int pass = 0; pass < 4; pass++)
-            foreach (var c in content.GetComponentsInChildren<Component>(true))
-                if (!(c is Transform || c is MeshFilter || c is MeshRenderer || c is ThemeMotion ||
-                      c is Light l && l.type != LightType.Directional))
-                    UnityEngine.Object.DestroyImmediate(c);
-
-        // the scene's sun: the map has no light of its own (user 2026-12-07), with the theme's own shadow bias (1 / 1)
-        var sceneSun = RenderSettings.sun ? RenderSettings.sun
-            : UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None).FirstOrDefault(x => x.type == LightType.Directional)
-              ?? throw new InvalidOperationException("the source scene has no sun");
-        var sun = ThemeStageKit.Sun(content, "Sun", sceneSun.transform.rotation, sceneSun.color, sceneSun.intensity, LightShadows.Soft);
-        sun.shadowBias = sceneSun.shadowBias;
-        sun.shadowNormalBias = sceneSun.shadowNormalBias;
-        // the post the scene is drawn with: BGMaster's pipeline profile under the scene's Volume
-        var sceneVolume = UnityEngine.Object.FindObjectsByType<Volume>(FindObjectsSortMode.None).FirstOrDefault(v => v.isGlobal)
-                          ?? throw new InvalidOperationException("the source scene has no global Volume");
-        inputs.Add(AssetDatabase.GetAssetPath(sceneVolume.sharedProfile));
-        ThemeStageKit.Post(content, "Post", $"{Game}/{Theme}Post.asset",
-            p => ThemeStageKit.PostFrom(p, ThemeStageKit.AuthoringPipelinePost, sceneVolume.sharedProfile));
-
-        var problems = new StringBuilder();
-        foreach (var mf in content.GetComponentsInChildren<MeshFilter>(true))
-        {
-            var m = mf.sharedMesh;
-            var to = m ? GameMesh(m, inputs) : null;
-            if (to) mf.sharedMesh = to;
-            else problems.AppendLine($"  no game mesh for {PathOf(mf.transform)} ({m?.name} from {AssetDatabase.GetAssetPath(m)})");
-        }
-        foreach (var mr in content.GetComponentsInChildren<MeshRenderer>(true))
-        {
-            var list = mr.sharedMaterials;
-            for (int i = 0; i < list.Length; i++)
-            {
-                if (!list[i]) { problems.AppendLine($"  empty material slot on {PathOf(mr.transform)}"); continue; }
-                list[i] = GameMaterial(list[i], inputs);
-            }
-            mr.sharedMaterials = list;
-            mr.receiveShadows = true;
-            mr.sortingOrder = 0;
-            mr.lightProbeUsage = LightProbeUsage.Off;
-            mr.reflectionProbeUsage = ReflectionProbeUsage.Off;
-        }
-        if (problems.Length > 0) throw new InvalidOperationException("assembly problems:\n" + problems);
-        return root;
+        build.WriteExportList(CityDreamBuilder.CompositionPath);
+        if (captures) Capture(shadowDistance);
+        Debug.Log($"[CityDreamGame] built {PrefabPath}; the map's shadow distance {shadowDistance} m");
     }
 
     // ------------------------------------------------------------------ the countdown entrance (CityDreamEntrance)
@@ -362,77 +166,13 @@ public static class CityDreamGame
         AssetDatabase.SaveAssetIfDirty(director.playableAsset);
     }
 
-    static void CheckSaved()
-    {
-        var check = EditorSceneManager.NewPreviewScene();
-        try
-        {
-            var inst = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath), check);
-            foreach (var w in ThemeStageKit.Validate(inst)) Debug.LogWarning("[CityDreamGame] saved: " + w);
-            var stage = inst.GetComponent<ThemeStage>();
-            if (!stage.Entrance) throw new InvalidOperationException("saved prefab lost its entrance");
-            Debug.Log($"[CityDreamGame] saved prefab checked: entrance {stage.EntranceLength:0.00} s");
-        }
-        finally { EditorSceneManager.ClosePreviewScene(check); }
-    }
-
-    // ------------------------------------------------------------------ prefab GUID, export list
-    static void KeepGamePrefabGuid()
-    {
-        string meta = PrefabPath + ".meta";
-        string text = File.ReadAllText(meta);
-        if (text.Contains("guid: " + GamePrefabGuid)) return;
-        File.WriteAllText(meta, Regex.Replace(text, @"^guid: \w+", "guid: " + GamePrefabGuid, RegexOptions.Multiline));
-        AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
-    }
-
-    [Serializable] class ExportFile { public string source, role, path; }
-    [Serializable] class ExportList
-    {
-        public string theme; public List<ExportFile> files = new(); public List<string> platform = new();
-        public List<string> inputs = new();
-        public ThemeStageKit.ExportComposition composition;
-    }
-
-    static void WriteExportList(SortedSet<string> inputs)
-    {
-        var list = new ExportList { theme = Theme, inputs = inputs.ToList(),
-                                    composition = ThemeStageKit.CompositionForExport(CityDreamBuilder.CompositionPath) };
-        foreach (var dep in AssetDatabase.GetDependencies(PrefabPath, true).OrderBy(p => p))
-        {
-            if (dep == PrefabPath) list.files.Add(new ExportFile { source = dep, role = "prefab", path = Theme + ".prefab" });
-            else if (dep.StartsWith("Assets/Art/Themes/ThemeContent/")) list.platform.Add(dep);
-            else if (dep.StartsWith(Game + "/")) list.files.Add(new ExportFile { source = dep, role = "art", path = dep.Substring(Game.Length + 1) });
-            else if (dep.StartsWith("Packages/")) continue;
-            else throw new InvalidOperationException("the game theme depends on a file outside its game set: " + dep);
-        }
-        File.WriteAllText($"{Game}/EXPORT.json", JsonUtility.ToJson(list, true));
-        AssetDatabase.ImportAsset($"{Game}/EXPORT.json");
-    }
-
-    static void Stats(GameObject root)
-    {
-        int tris = 0, verts = 0, renderers = 0, lights = root.GetComponentsInChildren<Light>(true).Length;
-        foreach (var mf in root.GetComponentsInChildren<MeshFilter>(true))
-        {
-            if (!mf.sharedMesh) continue;
-            renderers++;
-            verts += mf.sharedMesh.vertexCount;
-            for (int s = 0; s < mf.sharedMesh.subMeshCount; s++) tris += (int)mf.sharedMesh.GetIndexCount(s) / 3;
-        }
-        Debug.Log($"[CityDreamGame] {renderers} renderers, {tris} triangles, {verts} vertices, {lights} lights, " +
-                  $"{materials.Count} materials, {textures.Count} textures, {fbxMeshes.Count} meshes files");
-    }
-
     // ------------------------------------------------------------------ captures
     // The iso composition's one shot: the game's map tool puts it into the map's placement, battle and result shots
     // (user 2026-12-11), so one set covers all three. Drawn with the game's render settings (GameMirror) at the map's
     // shadow distance (the mirror asset is changed in memory only).
-    // 2026-12-12: the theme's own value (CityDreamBuilder.ShadowDistance), which the scene's camera draws with too; the
-    // morning's 50 m (the shared pipeline's, "ㄱㄱ 줄여서 진행해") had taken out the shadows the user liked (user "ㄱㄱ")
-    const float MapShadowDistance = CityDreamBuilder.ShadowDistance;
-
-    public static void Capture()
+    // 2026-12-12: the scene's own value (its camera's ThemeShadowDistance); the morning's 50 m (the shared pipeline's,
+    // "ㄱㄱ 줄여서 진행해") had taken out the shadows the user liked (user "ㄱㄱ")
+    public static void Capture(float mapShadowDistance)
     {
         string stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
         var comp = Composition;
@@ -444,7 +184,7 @@ public static class CityDreamGame
         var scene = EditorSceneManager.NewPreviewScene();
         try
         {
-            urp.shadowDistance = MapShadowDistance;
+            urp.shadowDistance = mapShadowDistance;
             var inst = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath), scene);
             var stage = inst.GetComponent<ThemeStage>();
             var cam = new GameObject("Capture camera").AddComponent<Camera>();
@@ -474,7 +214,7 @@ public static class CityDreamGame
             }
             stage.Entrance.Stop();
             Shader.SetGlobalFloat(ThemeStage.SettledTimeId, -1e4f);
-            Debug.Log($"[CityDreamGame] captures {stamp} (shadow distance {MapShadowDistance} m)");
+            Debug.Log($"[CityDreamGame] captures {stamp} (shadow distance {mapShadowDistance} m)");
         }
         finally
         {

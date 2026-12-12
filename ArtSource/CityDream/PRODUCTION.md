@@ -290,7 +290,7 @@
   - Before: `Renders/game_citydream_iso_16x9_20261211-225152.png`  After: `Renders/game_citydream_iso_16x9_20261212-013449.png`  승인: `Renders/parity_20261212-011652/A0_approved.png`
   - 사용자: "ㄱㄱㄱ"(배포)
   - **배포(방법 1):** BGMaster 7c6e4e5 export(파일 83개: 새로 6, 바뀜 8, 그대로 69, 지워짐 0; THEME_MANIFEST c2c1d64 → 7c6e4e5).
-  - **게임 세션의 답:** 로컬 커밋 34b47e3bd(테마), 0c9f2211c(map_007 그림자 100 m → 0 = 파이프라인 50 m, 아이소 그림자 0 경고 제거; 게임 쪽 사용자 승인). 둘 다 푸시 전(게임 쪽 사용자 지시 대기). EditMode 47개 통과(MapVisualRegistrationTests 7, MapThemeFillTests 38: map_007 세 샷과 등장 0·0.5, ThemeContentManifestTests 2).
+  - **게임 세션의 답:** 로컬 커밋 34b47e3bd(테마), 0c9f2211c(map_007 그림자 100 m → 0 = 파이프라인 50 m, 아이소 그림자 0 경고 제거; 게임 쪽 사용자 승인). 둘 다 푸시 전(게임 쪽 사용자 지시 대기). 푸시 때 해시가 바뀜(아래 그림자 기록의 "푸시"). EditMode 47개 통과(MapVisualRegistrationTests 7, MapThemeFillTests 38: map_007 세 샷과 등장 0·0.5, ThemeContentManifestTests 2).
   - **기기 측정:** 외곽선 패스(깊이·노멀 선행 패스), SMAA, 판 12장 덧그리기. 재료 `/Users/sy/orca/perf-handoff/citydream-20261212/`(HarborInkCamera, Harbor Ink, M_CD_Ink, README). 기기 연결 뒤 게임 세션이 측정.
 - 2026-12-12 Revision: 그림자를 장면에 정식으로 넣음. 사용자: "근데 다만, 이번 수정전에는 그림자가 지는 느낌이 좋았었는데 수정이후에 보니 그림자가 없어져있었음", "수정전에는 배경쪽 우상단 보면 그림자가 있었던거같은데", 원인 설명 뒤 "ㄱㄱ"
   - **원인:** 사용자가 본 그림자는 12-11 폴리싱 7의 그림자 거리 시험(`Renders/citydream_shadowtest90_pc_16x9_20261211-123403.png`, 메모리에서만 90 m)이었다. 그 값은 장면에 들어가지 않고 게임 배포 규칙(아이소 맵 약 80 m → 29 × 12에서 100 m)으로만 게임에 갔다. 오늘 아침 게임을 장면(50 m)에 맞추면서 빠졌다.
@@ -304,6 +304,15 @@
   - 남은 차이: 게임은 1단 딱딱한 그림자(게임 URP 전체 값), 외곽선, AA(기기 측정 뒤 결정).
   - 사용자: "승인"
   - 게임 쪽: map_007 그림자 거리 0 → 100 m(게임 세션, 그쪽 사용자 승인).
+  - **게임 세션의 답:** 로컬 커밋 98e98f401(map_007 그림자 0 → 100 m, 맵 정의와 게임용 연출 에셋; 0c9f2211c 위에), 푸시 전. 맵 EditMode 120개 통과(map_007 화면 채우기 포함), 플레이 확인 전. 아이소 그림자 경고는 되살리지 않음(그쪽 사용자 결정, 테마 값 선언이 생기면 "맵 값 ≠ 테마 값" 알림, follow-ups 53).
+    - 하트 프랍(Heart_3x4)은 그림자를 드리워 100 m에서 바닥에 그림자가 생김(승인 캡처에는 하트 없음).
+    - 유닛 그림자는 한 번뿐(몸은 CastShadows 0, 게임의 발밑 그림자만). 다만 발밑 그림자는 해 방향이 아니라 고정 기울기(BattleUnitShadowSettings.Lean)라 소품 그림자와 방향이 다를 수 있음. 플레이에서 사용자가 볼 것.
+  - **푸시(게임 세션, 그쪽 사용자가 플레이로 확인한 뒤 지시):** dreamsquad origin/master. 원격의 새 커밋 4개(Celeste 레이저, ed48bf162까지) 위로 옮겨 해시가 바뀜, 병합 커밋 없음. d625667ba(예전 0c9f2211c, map_007 그림자 0·경고 제거), 8f143bbe9(예전 34b47e3bd, CityDream 7c6e4e5 재배포), b4fadef69(예전 98e98f401, map_007 그림자 100 m). 옮긴 뒤 맵 EditMode 120개 통과. 서버(somnia-game-server)는 이미 최신(0a08cc40), 바뀐 것 없음.
+
+- 2026-12-12 공용화(파이프라인 점검 뒤, 사용자 "ㄱㄱ 1,2 권장대로 진행해"): CityDream에서 만든 장치를 다음 테마가 쓰도록 공용으로 옮김. 모습은 그대로.
+  - `CityDreamShadowDistance` → 공용 `Assets/Art/Themes/ThemeShadowDistance.cs`(같은 GUID라 장면은 다시 빌드하지 않음). 거리는 구도 파일에서 계산(`ThemeStageKit.ShadowDistanceFor`, 29 × 12 = 100 m). 12-11 그림자 시험(`-cityDreamShadowTest`)은 지움.
+  - 게임용 빌드의 장면 옮기기 → 공용 `ThemeGameBuild`. `CityDreamGame`은 외곽선 예외(`HullInk`), 등장 연출, 캡처만 가짐. 게임 캡처의 그림자 거리는 장면 카메라 값을 읽음.
+  - 확인: 게임용 빌드 다시 돌림, `Game/` 파일 바이트 그대로(재배포 없음), 그림자 100 m. 캡처 `Renders/game_citydream_iso_{4x3,16x9,21x9}_20261212-125133.png`, 09:54 캡처 대비 평균 차 0.01–0.03/255(같은 조건 반복 잡음 수준).
 
 ## Tripo
 
