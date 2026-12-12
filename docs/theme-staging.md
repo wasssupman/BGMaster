@@ -89,7 +89,7 @@ BGMaster에서 만든 맵(테마)의 모든 콘텐츠를 게임(dreamsquad)으�
   - 두 샷 모두에서 읽히게 만들고, 미리보기도 맵의 실제 샷으로 본다.
 - **BGMaster 미리보기:** 게임의 URP 설정 사본(`Assets/Settings/GameMirror`, `Tools/ThemeExport/mirror_game_render.py`)으로, 후처리를 켜고 맵 카메라 샷으로 찍는다(`ThemeStageKit.GameRendering`).
   - BGMaster 장면의 설정(Forward+, SSAO, 그림자 4단, 파이프라인 후처리)은 게임에 없다. 필요한 것은 게임과 같게 맞추는 것이 원칙이고(사용자 2026-12-12), 기기 측정 뒤 맞춘다. 그때까지 남은 차이는 `theme-deploy` 단계 2에 있다.
-  - 그림자 거리는 테마 값이다. 아이소 테마는 구도 파일에서 계산한 값을 장면 카메라에 두고(`ThemeShadowDistance`), 게임 캡처와 게임 맵이 같은 값을 쓴다.
+  - 그림자 거리는 테마 값이다. 아이소 테마는 구도 파일에서 계산한 값을 장면 카메라에 두고(`ThemeShadowDistance`), 게임 캡처가 같은 값을 쓴다. 게임 맵툴은 이 값(THEME_MANIFEST `shadowDistance`)과 구도 샷을 맵의 기본값으로 받고, 허용 범위 안에서 조정할 수 있으며, 다르면 표시한다(2026-12-12).
 - **저장과 내보내기:**
   - 프리팹은 등장이 끝난 상태로 저장한다.
   - 프리팹, .playable, 에셋은 항상 함께 내보낸다. 트랙을 지우고 다시 만들면 fileID가 바뀌어 바인딩이 끊기기 때문이다.

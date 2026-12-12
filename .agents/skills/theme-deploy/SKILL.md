@@ -104,9 +104,12 @@ metadata:
    - **구도:** `ArtSource/<테마>/Source/composition.json`이 있는 테마(아이소)는 이렇게 간다(게임 master `7d41a3f20`부터).
      - 게임용 빌드의 `EXPORT.json`에 구도 객체를 넣고, `export_game_theme.py`가 THEME_MANIFEST로 옮겨 적는다. 모양: `"composition": {"id", "version", "shot": {pitch, yaw, fov, framingFov, margin, verticalMargin, screenY, screenX}, "pitchTolerance", "yawTolerance"}`(구도 파일의 `tolerance.pitch/yaw`; `board`와 `zoneMargin`은 넣지 않는다).
      - 빌더는 `ThemeStageKit.CompositionForExport(<구도 파일>)`을 자기 `EXPORT.json` 목록의 `composition`에 넣는다(본보기 `CityDreamGame.cs`). 미리보기 첫머리에 "구도: iso v1 …" 줄이 나와야 한다. 없으면 게임 맵툴이 그 테마를 스탠다드(수평 회전 ±5°)로 보고, 30° 맵의 배포를 막는다.
-     - **그림자 거리는 테마 값이다 (2026-12-12 사용자).** 테마 빌더가 구도 파일에서 계산해(`ThemeStageKit.ShadowDistanceFor`: 화면 맨 위 바닥의 시야 깊이 ÷ 0.9, 10 m 단위 올림; 21 × 12 = 90 m, 29 × 12 = 100 m) 장면 카메라에 둔다(`ThemeShadowDistance`). 승인 화면이 그 거리로 그려진다.
+     - **그림자 거리는 테마 값이다 (2026-12-12 사용자).** 테마 빌더가 구도 파일에서 계산해(`ThemeStageKit.ShadowDistanceFor`: 화면 맨 위 바닥의 시야 깊이 ÷ 0.9, 10 m 단위 올림; 21 × 12 = 90 m, 29 × 12 = 100 m) 장면 카메라에 둔다(`ThemeShadowDistance`). 승인 화면이 그 거리로 그려진다. 게임용 빌드가 이 값을 `EXPORT.json`의 `shadowDistance`에 적고, `export_game_theme.py`가 `THEME_MANIFEST.json` 최상위로 옮긴다(미리보기에 "그림자 거리: … m" 줄).
      - 아이소 테마의 게임 캡처는 구도 샷 하나(배치·전투·결과 공통)를 장면 카메라의 그림자 거리로 찍는다(`ThemeStageKit.SceneShadowDistance()`, 본보기 `CityDreamGame`). 빌드 로그 끝줄에 "the map's shadow distance" 값이 나온다.
-     - 테마가 들어간 뒤 게임 세션이 대상 맵에서 "테마 구도로 맞추기"(배치·전투·결과 세 샷에 `shot`을 넣음)를 하고, 그 맵의 그림자 거리에 테마 값을 넣는다. 게임에는 아직 테마가 이 값을 선언하는 기능이 없으므로(보고서 4.5), 넘길 때 메시지에 값을 적는다. 샷 각도가 허용 범위를 벗어나면 게임이 맵 배포를 막는다.
+     - **테마 값은 게임 맵의 기본값이다 (2026-12-12 사용자, 게임 세션과 합의).** 게임 맵툴은 테마를 고르면 구도 샷(배치·전투·결과 세 샷)과 그림자 거리를 THEME_MANIFEST에서 채운다. 기획자는 허용 범위 안에서 고칠 수 있고, 맵툴이 테마 기본값과 다른 값을 표시한다("테마 값으로 되돌리기"). 게임이 쓰는 최종본은 맵 데이터다.
+       - 샷 각도가 허용 범위를 벗어나면 게임이 맵 배포를 막는다. 그림자 거리가 기본값과 다르거나, 맵의 실제 샷에 필요한 거리(같은 식)보다 작으면 알리기만 한다.
+       - BGMaster가 기본값을 바꿔 다시 배포해도 기존 맵은 자동으로 바뀌지 않는다. 맵툴이 "테마 기본값과 다른 맵"으로 알린다.
+       - 허용 범위 끝 각도의 화면 채우기와 그림자는 BGMaster가 검사하지 않는다. 맵툴과 기획이 맡고, 사람 눈이 최종 확인한다(사용자 2026-12-12).
      - 새 아이소 맵은 게임 세션과 메시지로 정한다(사용자, 2026-12-11).
 
 ## 단계

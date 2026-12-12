@@ -532,5 +532,6 @@
         },
         "pitchTolerance": 5.0,
         "yawTolerance": 5.0
-    }
+    },
+    "shadowDistance": 100.0
 }

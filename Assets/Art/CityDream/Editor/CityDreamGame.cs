@@ -83,8 +83,8 @@ public static class CityDreamGame
             },
         };
         EditorSceneManager.OpenScene(SourceScene, OpenSceneMode.Single);
-        // the shadow distance the scene is drawn with (its camera's ThemeShadowDistance): the captures use it, and the
-        // game map takes the same value
+        // the shadow distance the scene is drawn with (its camera's ThemeShadowDistance): the captures use it, and
+        // EXPORT.json carries it to the game's map tool as the map's default
         float shadowDistance = ThemeStageKit.SceneShadowDistance();
         if (!Mathf.Approximately(shadowDistance, CityDreamBuilder.ShadowDistance))
             Debug.LogWarning($"[CityDreamGame] the scene draws shadows to {shadowDistance} m, the composition asks " +
@@ -102,7 +102,7 @@ public static class CityDreamGame
             build.Save(root, GamePrefabGuid);
         }
         finally { EditorSceneManager.ClosePreviewScene(scene); }
-        build.WriteExportList(CityDreamBuilder.CompositionPath);
+        build.WriteExportList(CityDreamBuilder.CompositionPath, shadowDistance);
         if (captures) Capture(shadowDistance);
         Debug.Log($"[CityDreamGame] built {PrefabPath}; the map's shadow distance {shadowDistance} m");
     }

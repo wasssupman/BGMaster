@@ -208,8 +208,12 @@ public static class ThemeStageKit
     /// The shadow distance a composition's board needs (user 2026-12-12: the theme owns its shadow distance, the game
     /// follows): the farthest floor in frame (the top edge of the shot, the same view depth all along it) over the three
     /// aspects 4:3-21:9, past the fade, rounded up to 10 m. CityDream 29 x 12: 88.8 m -> 100 m; 21 x 12: 74 m -> 90 m
-    /// (the 12-11 shadow test the user liked). A theme puts it on its scene camera (SceneShadowDistance) and hands the same
-    /// value to the game map.
+    /// (the 12-11 shadow test the user liked). A theme puts it on its scene camera (SceneShadowDistance); the game build
+    /// exports that value and the game's map tool takes it as the map's default (same rule for its own warning).
+    /// Caution (game session's review, 2026-12-12, kept as the rule by the user): URP 17.6 fades the main light's shadow by
+    /// the straight distance from the camera to the pixel (Shadows.hlsl GetMainLightShadowFade), not by view depth, so the
+    /// top corners of a wide screen still fade: CityDream at 100 m about 32 % (4:3), 53 % (16:9), 89 % (21:9) at the
+    /// top corners, about 4 % at the top centre. The approval captures show the same.
     /// </summary>
     public static float ShadowDistanceFor(Composition c, string shotName = "battle")
     {

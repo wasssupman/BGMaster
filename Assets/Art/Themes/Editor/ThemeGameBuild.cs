@@ -147,6 +147,15 @@ public sealed class ThemeGameBuild
                 string prop = ShaderUtil.GetPropertyName(shader, i);
                 m.SetTexture(prop, GameTexture(src.GetTexture(prop)));
             }
+            // the scene's override tags (RenderType) and switched-off passes (depth, shadow caster, motion vectors) as
+            // they are: OnlyShaderProperties clears both and URP fills them only when a material is first created, so a
+            // rebuild that relied on that dropped them (2026-12-12: the haze, steam and halo cards would have cast
+            // shadows and written depth)
+            var to = new SerializedObject(m);
+            var from = new SerializedObject(src);
+            to.CopyFromSerializedProperty(from.FindProperty("stringTagMap"));
+            to.CopyFromSerializedProperty(from.FindProperty("disabledShaderPasses"));
+            to.ApplyModifiedPropertiesWithoutUndo();
         }
         else throw new InvalidOperationException($"{src.name}: shader {src.shader?.name} is missing or unsupported");
         EditorUtility.SetDirty(m);
@@ -302,15 +311,20 @@ public sealed class ThemeGameBuild
         public string theme; public List<ExportFile> files = new(); public List<string> platform = new();
         public List<string> inputs = new();
         public ThemeStageKit.ExportComposition composition;
+        public float shadowDistance;
     }
 
     /// <summary>
     /// Game/EXPORT.json: the prefab's files, the ThemeContent files it uses, the sources read, and for an iso theme its
-    /// composition (export_game_theme.py copies it into THEME_MANIFEST.json). A dependency outside Game/, ThemeContent
-    /// and the URP package stops the build: the game would not have it.
+    /// composition and its shadow distance (the scene camera's, ThemeStageKit.SceneShadowDistance()). export_game_theme.py
+    /// copies both into THEME_MANIFEST.json, where the game's map tool takes them as the map's defaults (user 2026-12-12:
+    /// the theme gives the approved defaults, the map tool may adjust them and shows where a map differs). A dependency
+    /// outside Game/, ThemeContent and the URP package stops the build: the game would not have it.
     /// </summary>
-    public void WriteExportList(string compositionPath = null)
+    public void WriteExportList(string compositionPath = null, float shadowDistance = 0f)
     {
+        if (compositionPath != null && !(shadowDistance > 0f))
+            throw new InvalidOperationException($"{Theme}: an iso theme exports its scene camera's shadow distance (ThemeShadowDistance)");
         var files = new List<ExportFile>();
         var platform = new List<string>();
         foreach (var dep in AssetDatabase.GetDependencies(PrefabPath, true).OrderBy(p => p))
@@ -324,7 +338,8 @@ public sealed class ThemeGameBuild
         string json = compositionPath == null
             ? JsonUtility.ToJson(new ExportList { theme = Theme, files = files, platform = platform, inputs = Inputs.ToList() }, true)
             : JsonUtility.ToJson(new IsoExportList { theme = Theme, files = files, platform = platform, inputs = Inputs.ToList(),
-                                                     composition = ThemeStageKit.CompositionForExport(compositionPath) }, true);
+                                                     composition = ThemeStageKit.CompositionForExport(compositionPath),
+                                                     shadowDistance = shadowDistance }, true);
         File.WriteAllText($"{Game}/EXPORT.json", json);
         AssetDatabase.ImportAsset($"{Game}/EXPORT.json");
     }

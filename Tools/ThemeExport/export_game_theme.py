@@ -34,6 +34,9 @@
       맵의 배치·전투·결과 샷을 맞추고 허용 범위를 검사한다. 없으면 게임은 스탠다드로 본다.
       모양(게임 세션과 합의, 2026-12-11): {"id", "version", "shot": {pitch, yaw, fov, framingFov, margin,
       verticalMargin, screenY, screenX}, "pitchTolerance", "yawTolerance"}. 보드 크기는 넣지 않는다(게임의 MapTheme).
+    - shadowDistance: EXPORT.json에 그림자 거리가 있는 테마만(m, 0보다 큰 숫자; 아이소 테마). 출처는 장면 카메라의
+      값(ThemeShadowDistance, 승인 화면이 그린 거리). 최상위에 둔다(composition 밖). 게임 맵툴이 맵의 기본값으로
+      채우고, 맵이 다르면 표시한다(게임 세션과 합의, 2026-12-12). 없으면 선언 없음 = 게임 URP 기본.
   * 같은 입력이면 같은 바이트가 나온다.
 
 --dry-run은 쓰지 않고 다음을 보여 준다: 새로·바뀜·그대로·지워짐, THEME_MANIFEST 변화, 경고.
@@ -42,6 +45,7 @@
 import argparse
 import hashlib
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -256,6 +260,12 @@ def main():
         if problem:
             problems.append(f"{export_path}: {problem}")
 
+    # 7b. 그림자 거리(아이소 등): 장면 카메라의 값. 숫자이고 0보다 커야 한다. 없으면 적지 않는다(선언 없음)
+    shadow = export.get("shadowDistance")
+    if shadow is not None and (isinstance(shadow, bool) or not isinstance(shadow, (int, float))
+                               or not math.isfinite(shadow) or shadow <= 0):
+        problems.append(f"{export_path}: shadowDistance는 0보다 큰 숫자여야 합니다({shadow!r})")
+
     manifest = {"theme": a.theme, "bgmaster": source[:7], "bgmasterCommit": source,
                 "themeContent": src_platform["version"],
                 "files": {str(d.relative_to(game)): sha(data) for _, d, data, _ in plan},
@@ -267,6 +277,8 @@ def main():
             return {k: short(x) for k, x in v.items()} if isinstance(v, dict) else (
                 float(f"{v:.6g}") if isinstance(v, float) else v)
         manifest["composition"] = short(composition)
+    if shadow is not None and not problems:
+        manifest["shadowDistance"] = float(f"{shadow:.6g}")
     manifest_text = json.dumps(manifest, indent=1) + "\n"
 
     print(f"{a.theme}: 파일 {len(plan)}개 → {art.relative_to(game)}; 공통 틀 {src_platform['version']}; "
@@ -276,6 +288,8 @@ def main():
         print(f"구도: {composition.get('id')} v{composition.get('version')} (내려다보는 각 {s.get('pitch')}°, "
               f"수평 회전 {s.get('yaw')}°, 렌즈 {s.get('fov')}°; 허용 ±{composition.get('pitchTolerance')}° / "
               f"±{composition.get('yawTolerance')}°) → {MANIFEST}")
+    if "shadowDistance" in manifest:
+        print(f"그림자 거리: {manifest['shadowDistance']:g} m(장면 카메라, 맵툴 기본값) → {MANIFEST}")
     for w in warnings:
         print("경고: " + w)
     if game_dirty:
@@ -306,6 +320,9 @@ def main():
             was = old_manifest.get("bgmaster") if old_manifest else None
             extra = "" if (old_manifest or {}).get("metaFiles") else " (+ .meta 해시를 처음 기록)"
             print(f"  {MANIFEST}: bgmaster {was} → {manifest['bgmaster']}{extra}")
+            if (old_manifest or {}).get("shadowDistance") != manifest.get("shadowDistance"):
+                print(f"  {MANIFEST}: shadowDistance {(old_manifest or {}).get('shadowDistance', '(없음)')} → "
+                      f"{manifest.get('shadowDistance', '(없음)')}")
         for label, items in (("새로", new), ("바뀜", changed), ("지워짐", removed)):
             for i in items:
                 print(f"  {label}: {i}")
